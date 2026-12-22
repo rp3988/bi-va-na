@@ -1,0 +1,28 @@
+{
+  "id": "field",
+  "tileset": "field",
+  "rows": [
+    "TTTTTTTTTT",
+    "TrrrrrrrrT",
+    "TrrrrrrrrT",
+    "TGGGGGGGGT",
+    "TGGGGGPPPP",
+    "TGcGGwGPGT",
+    "TGGGGGGPGT",
+    "TLGGGGGPGT",
+    "TGGGGGPPgT",
+    "TGGGGGgggT",
+    "TrrrrrrrrT",
+    "TTTTTTTTTT"
+  ],
+  "solid": "TrcwL",
+  "start": {"at": [8, 4], "dir": "d"},
+  "objects": [
+    {"id": "hide_spot", "at": [7, 9], "kind": "hideSpot", "sprite": "hidespot"},
+    {"id": "sign_ga", "at": [3, 5], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_bo", "at": [5, 6], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_la", "at": [2, 7], "kind": "wordSign", "sprite": "word_sign"}
+  ],
+  "exits": [{"at": [9, 4], "to": "village", "toAt": [1, 8], "opensOnDay": 1}],
+  "npcs": [{"id": "farmer", "at": [8, 3], "sprite": "farmer", "talk": {"default": ["d2_hint"]}}]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "d006",
+  "week": 1,
+  "title": {"vi": "Đỉnh đồi", "en": "The hilltop"},
+  "weather": "wind",
+  "outfitChoices": ["jacket", "swim", "sunhat"],
+  "lines": {
+    "weather": "d6_weather",
+    "dress": "dr_d6",
+    "recap": "pm_recap_d6",
+    "intro": "d6_intro",
+    "task": "d6_task",
+    "end": "d6_end"
+  },
+  "letter": {
+    "lines": ["d6_letter"],
+    "slots": ["w_la_sac", "w_ga_huyen", "w_co_hoi", "w_sua_nga", "w_vit_nang"],
+    "after": []
+  },
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "hilltop",
+  "encounter": null,
+  "talks": [
+    {"npc": "wind", "lines": ["d6_wind_1", "d6_wind_2", "d6_task"], "when": "beforeFixes"},
+    {"npc": "wind", "lines": ["d6_wind_3"], "when": "afterFixes"}
+  ],
+  "joinCollection": "gio",
+  "fixes": [
+    {"slot": "w_la_sac", "base": "w_la", "at": [10, 3], "choices": ["sac", "huyen", "hoi", "nga", "nang"]},
+    {"slot": "w_ga_huyen", "base": "w_ga", "at": [3, 3], "choices": ["sac", "huyen", "hoi", "nga", "nang"]},
+    {"slot": "w_co_hoi", "base": "w_co", "at": [3, 5], "choices": ["sac", "huyen", "hoi", "nga", "nang"]},
+    {"slot": "w_sua_nga", "base": "w_sua", "at": [9, 4], "choices": ["sac", "huyen", "hoi", "nga", "nang"]},
+    {"slot": "w_vit_nang", "base": "w_vit", "at": [11, 5], "choices": ["sac", "huyen", "hoi", "nga", "nang"]}
+  ],
+  "reply": {"line": "rp_d6", "tiles": ["w_gio_sac", "w_la_huyen", "w_ban_nang", "w_be_sac"]},
+  "wins": {"sticker": "wind", "feeds": 5}
+}

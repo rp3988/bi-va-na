@@ -1,0 +1,36 @@
+{
+  "id": "d005",
+  "week": 1,
+  "title": {"vi": "Ao vịt", "en": "The duck pond"},
+  "weather": "hot",
+  "outfitChoices": ["swim", "raincoat", "jacket"],
+  "lines": {
+    "weather": "d5_weather",
+    "dress": "dr_d5",
+    "recap": "pm_recap_d5",
+    "intro": "d5_intro",
+    "task": "d5_task",
+    "end": "d5_end"
+  },
+  "letter": {"lines": ["d5_letter"], "slots": ["w_vit_nang", "w_ngua_nang", "w_ma_nang"], "after": []},
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "pool",
+  "encounter": {
+    "friend": "nang",
+    "at": [10, 4],
+    "rounds": [
+      {"word": "w_vit_nang", "options": ["w_vit_nang", "w_ga_huyen"]},
+      {"word": "w_ngua_nang", "options": ["w_ngua_nang", "w_ca_sac"]},
+      {"word": "w_ma_nang", "options": ["w_ma_nang", "w_bo_huyen"]}
+    ],
+    "shuffle": true
+  },
+  "fixes": [
+    {"slot": "w_vit_nang", "base": "w_vit", "at": [6, 4], "choices": ["sac", "huyen", "hoi", "nga", "nang"]},
+    {"slot": "w_ngua_nang", "base": "w_ngua", "at": [11, 5], "choices": ["sac", "huyen", "hoi", "nga", "nang"]},
+    {"slot": "w_ma_nang", "base": "w_ma", "at": [2, 8], "choices": ["sac", "huyen", "hoi", "nga", "nang"]}
+  ],
+  "reply": {"line": "rp_d5", "tiles": ["w_vit_nang", "w_boi", "w_o_hoi", "w_ao"]},
+  "wins": {"sticker": "duck", "feeds": 3}
+}

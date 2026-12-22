@@ -1,0 +1,363 @@
+# id: field/G
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGdGGGGGGGGGGG
+GGGdGdGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGdGGG
+GGGGGGGGGGGdGdGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: field/P
+# size: 16x16
+# legend: s=#e8d29a l=#c9945a
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssslssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+sssssssssslsssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+sssssslsssssssss
+ssssssssssssslss
+ssssssssssssssss
+ssssssssssssssss
+
+# id: field/T
+# size: 16x16
+# legend: G=#7cc46a o=#20182a t=#2f8a3a g=#3aa35b d=#5aa84e n=#8a5a2a
+GGGGGGooooGGGGGG
+GGGGoottttooGGGG
+GGGottttttttoGGG
+GGotggggtttttoGG
+GottggggttttttoG
+GottggggttttttoG
+GottggggttttttoG
+GottttttttttttoG
+GottttttttttttoG
+GottttttttttttoG
+GGottttttttttoGG
+GGGottttttttodGG
+GGGGoottttooGGGG
+GGGGGGooooGGGGGG
+GGGGGGnnnnGGGGGG
+GGGGGGnnnnGGGGGG
+
+# id: field/g
+# size: 16x16
+# legend: d=#5aa84e t=#2f8a3a
+dddddddddddddddd
+dddddddddddddddd
+ddtdddddddtddddd
+ddtdddddddtddddd
+dtdtdddddtdtdddd
+dtdtdddddtdtdddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+ddddddtdddddddtd
+ddddddtdddddddtd
+dddddtdtdddddtdt
+dddddtdtdddddtdt
+dddddddddddddddd
+dddddddddddddddd
+
+# id: field/F
+# size: 16x16
+# legend: G=#7cc46a w=#fff8e8 O=#f28c28 y=#ffd23f d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGwGGGGGGGGGGG
+GGGwOwGGGGGGGGGG
+GGGGwGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGyGGGG
+GGGGGGGGGGyOyGGG
+GGGGGGGGGGGyGdGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: field/r
+# size: 16x16
+# legend: a=#4aa8e8 g=#3aa35b t=#2f8a3a
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaagaaaaaagaaaaa
+aagggaaaagggaaaa
+aaataaaaaataaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaagaaaaaagaa
+aaaaagggaaaaggga
+aaaaaataaaaaataa
+aaaaaaaaaaaaaaaa
+aaagaaaaaagaaaaa
+aagggaaaagggaaaa
+aaataaaaaataaaaa
+aaaaaaaaaaaaaaaa
+
+# id: field/c
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e o=#20182a q=#e2463b w=#fff8e8 y=#ffd23f O=#f28c28
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGdGGGGoqqoGGG
+GGodGdGGowwwwoGG
+GowoGGGoowwowoGG
+GowwooowwwwwwyyG
+GGowwwwwwwwwwoGG
+GGowwwwwwwwqwoGG
+GGowwwwwwwwwoGGG
+GGowwwwwwwwwoGGG
+GGowwwwwwwwwodGG
+GGGowwwwwwwoGGGG
+GGGGooOwoOoGGGGG
+GGGGGGOoGOGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: field/w
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e n=#8a5a2a o=#20182a w=#fff8e8 k=#f4c09a
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGdGGGGnooonGG
+GGGdGdGGowwwwwoG
+GGGGGGGGowwwwwoG
+GGooooooowwowwoG
+GownnwwwwwwwwwoG
+GowwnnnwwwwkokoG
+GowwnnnwwwwkkkoG
+GowwwwwwwwwoooGG
+GowwwwwwwwwoGdGG
+GowwoooowwoGGGGG
+GowwoGGowwoGGGGG
+GGooGGGGooGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: field/L
+# size: 16x16
+# legend: G=#7cc46a o=#20182a g=#3aa35b t=#2f8a3a n=#8a5a2a d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGoGGGGGGG
+GGGGGGGogoGGGGGG
+GGooooogtgoooooG
+Gogtggggtggggtgo
+GoggtgggtgggtgoG
+GGogttggtggttgoG
+GGoggtggtggtgoGG
+GGGoggtttttggoGG
+GGGogggtttggoGGG
+GGGGooonnooodGGG
+GGGGGGonnoGdGdGG
+GGGGGGonnoGGGGGG
+GGGGGGonnoGGGGGG
+GGGGGGonnoGGGGGG
+GGGGGGGooGGGGGGG
+
+# id: farmer
+# size: 16x16
+# legend: .=none o=#20182a c=#f2e6c8 l=#c9945a h=#3a2418 k=#f4c09a r=#c83a3a n=#8a5a2a N=#5a3010
+......occco.....
+....ooccccco....
+...occccccccoo..
+.ooccccccccccco.
+ollllllllllllllo
+.ooohkkkkkkhooo.
+...okkokkokko...
+...okkkkkkkko...
+....okkrrkko....
+....oooooooo....
+...onnnnnnnno...
+..oknnnnnnnnko..
+...onnnnnnnno...
+....oNNNNNNo....
+....oNNooNNo....
+....ooo..ooo....
+
+# id: pic_chicken
+# size: 32x32
+# legend: .=none q=#e2463b o=#20182a w=#fff8e8 y=#ffd23f l=#c9945a O=#f28c28
+................................
+................................
+...................q..q..q......
+..................qqqqqqqqq.....
+..................qqqqqqqqq.....
+..................qqqqqqqqq.....
+..................oqwwqwwqo.....
+...o.............owwwwwwwwwo....
+..owo...........owwwwwwwwwwwo...
+..owwoo.........owwwwwwowwwwo...
+..owwwwo.....o..owwwwwooowwwo...
+...owwwwooooowoowwwwwwwowwwyyo..
+...owwwwwwwwwwwwwwwwwwwwwwwyyyy.
+...owwwwwwwwwwwwwwwwwwwwwwwyyyyy
+...owwwwwwwwwwwwwwwwwwwwwwwyyy..
+....owwwwwwwwwwwwwwwwwwwwwqo....
+...owwwwwwwwwwwwwwwwwwwwwqqq....
+...owwwwwwwwwwwwwwwwwwwwwqqq....
+...owwwwwllwwwwwwwwwwwwwwqqq....
+..owwwwwwwlwwwwwwwwwwwwwooq.....
+...owwwwwwlllwwwwllwwwwo........
+...owwwwwwwwlwlllwwwwwwo........
+...owwwwwwwwlllwwwwwwwwo........
+....owwwwwwwwwwwwwwwwwo.........
+.....owwwwwwwwwwwwwwwo..........
+......owwwwwwwwwwwwwo...........
+.......oowwwwwwwwwoo............
+.........oOoowoooO..............
+..........O..o...O..............
+..........O......O..............
+..........OOOO...OOOO...........
+................................
+
+# id: pic_cow
+# size: 32x32
+# legend: .=none o=#20182a l=#c9945a w=#fff8e8 k=#f4c09a n=#8a5a2a N=#5a3010
+................................
+................................
+...................o............
+..................olo..o....o...
+..................olooowoooolo..
+.................olllwwwwwwolo..
+.................olllwwwwwwllo..
+.................owwwwwwwwlllo..
+................owwwowwwwwowwwo.
+................owwooowwwooowwo.
+................owwwowwwwwowwwo.
+...............owwwwwwwwwwwwwwwo
+...oooooooooooooowwwwkkkkkkkwwo.
+..owwwwwwnwwwwwwwwwwkkkkkkkkkwo.
+..oowwwnnnnnwwwwwwwkkkkkkkkkkko.
+..oowwnnnnnnnwwwwwkkkkNkkkNkkkk.
+..owwnnnnnnnnnwwwwwkkkkkkkkkkk..
+..owwwnnnnnnnwwwwwwwkkkkkkkkk...
+..owwwwnnnnnwwwwwwwwwkkkkkkk....
+.oowwwwwwnwwwwwwnwwwwo.o........
+.oowwwwwwwwwwwnnnnnwwo..........
+.oowwwwwwwwwwnnnnnnnwo..........
+..owwwwwwwwwwwnnnnnwwo..........
+..owwwwwwwwwwwwwnwwwwo..........
+...owwwoowwwooowwwowwwo.........
+...owwwoowwwo.owwwowwwo.........
+...owwwoowwwo.owwwowwwo.........
+...owwwoowwwo.owwwowwwo.........
+...oNNNooNNNo.oNNNoNNNo.........
+....ooo..ooo...ooo.ooo..........
+................................
+................................
+
+# id: pic_leaf
+# size: 32x32
+# legend: .=none t=#2f8a3a o=#20182a g=#3aa35b n=#8a5a2a
+................................
+................................
+......................t..ooooo..
+....................ootoogggggo.
+..................ooggtggggtggo.
+................ooggggtgggtttgo.
+..............ooggggggttgtttggo.
+............oogggtgggggttttgggo.
+...........ogggggtgggggtttggggo.
+...........ogggggtggggtttttgggo.
+..........oggggggttggtttggttttt.
+.........oggggggggtgtttgggggggo.
+........ogggtgggggttttggggggggo.
+.......oggggtgggggtttgggggggggo.
+......ogggggtggggttttttggggggo..
+.....oggggggtgggtttgggttttgggo..
+.....oggggggttgtttggggggggggo...
+.....ogggggggttttgggggggggggo...
+.....ogggggggtttgggggggggggo....
+.....oggggggtttttggggggggggo....
+.....ogggggtttggtttttgggggo.....
+.....oggggtttggggggggggggo......
+.....ogggtttggggggggggggo.......
+....ogggtttgggggggggggoo........
+.....ootttgggggggggggo..........
+.....onntgggggggggggo...........
+....onnnoooooooooooo............
+...onnno........................
+..onnno.........................
+.onnno..........................
+onnno...........................
+.ono............................
+
+# id: pic_rice
+# size: 32x32
+# legend: .=none o=#20182a w=#fff8e8 z=#9aa4ae n=#8a5a2a l=#c9945a
+................................
+................................
+................................
+................................
+................................
+................................
+................................
+...........oooooooooo...........
+.........oowwwwwwwwwwoo.........
+.......oowwwwwzwwwwwwwwoo.......
+......owwwwwwzzwwwzzwwwwwo......
+.....owwwwwwwwwwwwzwwwwwwwo.....
+.....owwwwzwwwwwwwwwwwwwwwo.....
+....owwwwzwwwwwwwwwwwwwzwwwo....
+....owwwwwwwwwwwzwwwwwzwwwwo....
+...owwwwwwwwzwwzwwwwwzwwwwwwo...
+..oowwwwwwwzzwwwwwwwzwwwwwwwoo..
+.onnnnnnnnnnnnnnnnnnnnnnnnnnnno.
+.onnnnnnnnnnnnnnnnnnnnnnnnnnnno.
+..olllllllllllllllllllllllllllo.
+..ollllllllllllllllllllllllllo..
+...olllllllllllllllllllllllllo..
+...ollllllllllllllllllllllllo...
+....onnnnnnnnnnnnnnnnnnnnnnlo...
+....ollllllllllllllllllllllo....
+.....olllllllllllllllllllllo....
+.....ollllllllllllllllllllo.....
+......olllllllllllllllllllo.....
+.......ooonnnnnnnnnnnnoooo......
+.........onnnnnnnnnnnno.........
+.........onnnnnnnnnnnno.........
+..........oooooooooooo..........
+
+# id: gate_sun
+# size: 16x16
+# legend: .=none o=#20182a y=#ffd23f O=#f28c28 l=#c9945a n=#8a5a2a
+......oyyo......
+...OO.yyyy.OO...
+......yyyy......
+..ooO.yyyy.Ooo..
+.ollo.ollo.ollo.
+ollllollllollllo
+ollllollllollllo
+ollllollllollllo
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+ollllollllollllo
+ollllollllollllo
+nnnnnnnnnnnnnnnn
+ollllollllollllo
+ollllollllollllo
+.oooo.oooo.oooo.

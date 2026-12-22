@@ -1,0 +1,32 @@
+{
+  "id": "d001",
+  "week": 1,
+  "title": {"vi": "Bờ sông", "en": "The river"},
+  "weather": "rain",
+  "outfitChoices": ["raincoat", "sunhat", "party"],
+  "lines": {
+    "weather": "d1_weather",
+    "dress": "dr_d1",
+    "recap": "pm_recap_d1",
+    "intro": "d1_intro",
+    "task": "d1_task",
+    "end": "d1_end"
+  },
+  "letter": {
+    "lines": ["d1_letter_1", "d1_letter_2", "d1_letter_3"],
+    "slots": ["w_ca_sac"],
+    "after": ["d1_wind"]
+  },
+  "morning": "bedroom_v1",
+  "special": [{"do": "hatchPet", "lines": ["st_egg", "rg_hatch", "rg_hi", "rg_hungry"]}],
+  "place": "river",
+  "encounter": {
+    "friend": "sac",
+    "at": [6, 9],
+    "rounds": [{"word": "w_ca_sac", "options": ["w_ca_sac", "w_ca_huyen"]}, {"word": "w_ca_huyen", "options": ["w_ca_sac", "w_ca_huyen"]}, {"word": "w_be_sac", "options": ["w_be_sac", "w_be_huyen"]}],
+    "shuffle": true
+  },
+  "fixes": [{"slot": "w_ca_sac", "base": "w_ca", "at": [6, 11], "choices": ["sac"]}],
+  "reply": {"line": "rp_d1", "tiles": ["w_ca_sac", "w_vui"]},
+  "wins": {"sticker": "fish", "feeds": 1}
+}

@@ -1,0 +1,307 @@
+# id: hill/G
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGdGGGGGGGGGGG
+GGGdGdGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGdGGG
+GGGGGGGGGGGdGdGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: hill/P
+# size: 16x16
+# legend: s=#e8d29a l=#c9945a
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssslssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+sssssssssslsssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+sssssslsssssssss
+ssssssssssssslss
+ssssssssssssssss
+ssssssssssssssss
+
+# id: hill/T
+# size: 16x16
+# legend: G=#7cc46a o=#20182a t=#2f8a3a g=#3aa35b d=#5aa84e n=#8a5a2a
+GGGGGGooooGGGGGG
+GGGGoottttooGGGG
+GGGottttttttoGGG
+GGotggggtttttoGG
+GottggggttttttoG
+GottggggttttttoG
+GottggggttttttoG
+GottttttttttttoG
+GottttttttttttoG
+GottttttttttttoG
+GGottttttttttoGG
+GGGottttttttodGG
+GGGGoottttooGGGG
+GGGGGGooooGGGGGG
+GGGGGGnnnnGGGGGG
+GGGGGGnnnnGGGGGG
+
+# id: hill/g
+# size: 16x16
+# legend: d=#5aa84e t=#2f8a3a
+dddddddddddddddd
+dddddddddddddddd
+ddtdddddddtddddd
+ddtdddddddtddddd
+dtdtdddddtdtdddd
+dtdtdddddtdtdddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+ddddddtdddddddtd
+ddddddtdddddddtd
+dddddtdtdddddtdt
+dddddtdtdddddtdt
+dddddddddddddddd
+dddddddddddddddd
+
+# id: hill/F
+# size: 16x16
+# legend: G=#7cc46a w=#fff8e8 O=#f28c28 y=#ffd23f d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGwGGGGGGGGGGG
+GGGwOwGGGGGGGGGG
+GGGGwGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGyGGGG
+GGGGGGGGGGyOyGGG
+GGGGGGGGGGGyGdGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: hill/h
+# size: 16x16
+# legend: e=#a8e0ff d=#5aa84e G=#7cc46a
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeddddddddeeee
+eeeddddddddddeee
+eedddGGGGGGdddee
+eddGGGGGGGGGGdde
+dddGGGGGGGGGGddd
+ddGGGGGGGGGGGGdd
+ddGGGGGGGGGGGGdd
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: hill/R
+# size: 16x16
+# legend: G=#7cc46a o=#20182a w=#fff8e8 k=#f4c09a d=#5aa84e p=#f06aa6
+GGGGGooGGooGGGGG
+GGGGowwoowwoGGGG
+GGGGokwoowkoGGGG
+GGGGokwoowkoGGGG
+GGGdokwoowkoGGGG
+GGGGokwoowkoGGGG
+GGGGowwwwwwoGGGG
+GGGowwwwwwwwoGGG
+GGGowwowwowwoGGG
+GGGowwwppwwwoGGG
+GGGGowwwwwwodGGG
+GGGowwwwwwwwodGG
+GGGowwwwwwwwoGGG
+GGGowwwwwwwwoGGG
+GGGGowwwwwwoGGGG
+GGGGGooooooGGGGG
+
+# id: hill/c
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e o=#20182a t=#2f8a3a g=#3aa35b
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGdGGGGGGGGGGG
+GGGdGoGGGoGGGGGG
+GGGGotoGotoGGGGG
+GGGGotoGogoGGGGG
+GGoGogootgoGoGGG
+GotoogtotgootoGG
+GotoogtotgootoGG
+GottoggttgottoGG
+GGotttgttgottoGG
+GGotttgttgtttoGG
+GGotttgttgtttoGG
+GGottttttttttoGG
+GGGooooooooooGGG
+
+# id: hill/b
+# size: 16x16
+# legend: G=#7cc46a o=#20182a d=#5aa84e u=#2f7de1 w=#fff8e8 O=#f28c28 z=#9aa4ae
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGooooGGGGG
+GoGGdGouuuuoGGGG
+ouodoouuuwuuoGGG
+ouuouuuuuouOOGGG
+GouuuuuuuuuOOOOG
+GouuuuuuuuuOOOOG
+GouuuuuuuuuoGGGG
+GouuuuuuuuuoGGGG
+GGouuuuuuuoGdGGG
+GGGouuuuuozzGdGG
+GGoooOuoOoooozGG
+GozzzzzzzzzzzoGG
+GozzzzzzzzzzzoGG
+GGoooooooooooGGG
+
+# id: pic_rabbit
+# size: 32x32
+# legend: .=none o=#20182a w=#fff8e8 k=#f4c09a z=#9aa4ae p=#f06aa6
+.........owo.........owo........
+........owwwo.......owwwo.......
+........owwwo.......owwwo.......
+.......owwkwwo.....owwkwwo......
+.......owwkwwo.....owwkwwo......
+.......owwkwwo.....owwkwwo......
+.......owkkkwo.....owkkkwo......
+.......owkkkwo.....owkkkwo......
+......owwkkkwwo...owwkkkwwo.....
+.......owkkkwo.....owkkkwo......
+.......owkkkwo..o..owkkkwo......
+.......owwkwwooowooowwkwwo......
+.......owwkwwwwwwwwwwwkwwo......
+.......owwkwwwwwwwwwwwkwwo......
+........owwwwwwwwwwwwwwwo.......
+.......owwwwwwwwwwwwwwwwwo......
+......owwwwwwwwwwwwwwwwwwwo.....
+......owwwwooowwwwwooowwwwo.....
+......owwwwooowwwwwooowwwwo.....
+.....owwwwwooowwwwwooowwwwwo....
+...zzzzwwwwwwwwwwwwwwwwwwwzzzz..
+......zzzzwwwwwpppwwwwwzzzz.....
+......owwwwwwwwpppwwwwwwwwo.....
+.......owwwwwwwooowwwwwwwo......
+........zzwwwoowwwoowwwzz.......
+.....zzzowwwwwwwwwwwwwwwozzz....
+...zz...owwwwwwwwwwwwwwwo...zz..
+.....ooowwwwwwwwwwwwwwwwwooo....
+....owwwwwwwwwwwwwwwwwwwwwwwo...
+....owwwwwwwwwwwwwwwwwwwwwwwo...
+....owwwwwwwwwwwwwwwwwwwwwwwo...
+.....ooowoooowwwwwwwoooowooo....
+
+# id: pic_grass
+# size: 32x32
+# legend: .=none o=#20182a g=#3aa35b t=#2f8a3a n=#8a5a2a
+................................
+................................
+................o...............
+...............ogo..............
+...............ogo..............
+........o......ogo..............
+.......ogo.....oto..............
+.......ogo.....oto..............
+.......ogo.....oto......o.......
+.......oto....ogto.....ogo......
+.......otgo...ogto.....oto......
+.......otgoo..ogtgo....oto......
+.......otgogo.ogtgo..oogto......
+.......otgogo.ogtgo.ogotgo......
+.......ogtggo.ogtgo.ogotgo......
+...o...ogtgggoggtgo.oggtgo...o..
+..ogo..ogtgggogttgoogggtgo..ogo.
+..ogo..ogtgggogtggoogggtgo..ogo.
+..oggo.ogtgggggtggooggtggo.oggo.
+..oggo.ogtgggggtgggoggtggoogggo.
+..ogggoogtgggggtggggggtggoogggo.
+...oggooggtggggtggggggtggogggo..
+...ogggoggtggggtggggggtggogggo..
+...ogggoggtggggtgggggtgggggggo..
+...oggggggtggggtgggggtgggggggo..
+...oggggggtggggtgggggtgggggggo..
+...ogggggggggggggggggggggggggo..
+...oggggggggggggggggggggggggo...
+..nnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+..nnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+..nnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+................................
+
+# id: pic_beak
+# size: 32x32
+# legend: .=none q=#e2463b o=#20182a w=#fff8e8 O=#f28c28 N=#5a3010 Q=#c8641a
+................................
+................................
+........................qqq.....
+........................qqq.....
+........................qqq.....
+........................qqq.....
+........................qqq.....
+...........o............qqq.....
+.......oooowoooo.....qqqqqqqq...
+......owwwwwwwwwo.....qqqqqqq...
+.....owwwwwwwwwwwo.....qqqqq....
+....owwwwwwwwwwwwwo.....qqq.....
+...owwwwwwwwowwwwwwo.....q......
+..owwwwwwwwowowwwoowo...........
+..owwwwwwwwooowwwwoooo..........
+..owwwwwwwwooowwwOOOO.ooo.......
+..owwwwwwwwwowwwwOOOOOOOooo.....
+.owwwwwwwwwwwwwwwOOOONOOOOOoooo.
+..owwwwwwwwwwwwwwOOOOOOOOOOOOOoo
+..owwwwwwwwwwwwwwOQQQQQQQQQQQQQo
+..owwwwwwwwwwwwwwOOOOOOOOOOOOO.o
+..owwwwwwwwwwwwwwOOOOOOOOOO...oo
+...owwwwwwwwwwwwwOOOOOOO..oooo..
+....owwwwwwwwwwwwOOOO.ooooo.....
+.....owwwwwwwwwwwo.oooo.........
+.....owwwwwwwwwwooo.............
+.....owwwwwwwwwwo...............
+.....owwwwwwwwwwo...............
+.....owwwwwwwwwwo...............
+.....owwwwwwwwwwo...............
+.....owwwwwwwwwwo...............
+......oooooooooo................
+
+# id: gate_cold
+# size: 16x16
+# legend: .=none a=#4aa8e8 o=#20182a l=#c9945a n=#8a5a2a
+.....a..........
+.aaaa.a....a....
+.....a....a.a...
+..oo...oaaaaoo..
+.ollo.ollo.ollo.
+ollllollllollllo
+ollllollllollllo
+ollllollllollllo
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+ollllollllollllo
+ollllollllollllo
+nnnnnnnnnnnnnnnn
+ollllollllollllo
+ollllollllollllo
+.oooo.oooo.oooo.

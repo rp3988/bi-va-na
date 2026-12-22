@@ -1,0 +1,29 @@
+{
+  "id": "school",
+  "tileset": "school",
+  "rows": [
+    "TTTTTTTTTTTTTT",
+    "TrrrrrGGGGGGGT",
+    "THhXhHfGmGkGuT",
+    "TGGPGGGGGGGGGT",
+    "PPPPPPPPPPPPGT",
+    "TGGGGGPGGGGGGT",
+    "TGFGGGPGGGgggT",
+    "TGGGGGPPPPgggT",
+    "TGGGFGGGGGGFGT",
+    "TTTTTTTTTTTTTT"
+  ],
+  "solid": "TrHhXfmku",
+  "start": {"at": [1, 4], "dir": "d"},
+  "objects": [
+    {"id": "hide_spot", "at": [11, 6], "kind": "hideSpot", "sprite": "hidespot"},
+    {"id": "sign_mu", "at": [8, 3], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_sua", "at": [10, 3], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_dua", "at": [12, 3], "kind": "wordSign", "sprite": "word_sign"}
+  ],
+  "exits": [{"at": [0, 4], "to": "village", "toAt": [18, 8], "opensOnDay": 1}],
+  "npcs": [
+    {"id": "teacher", "at": [2, 3], "sprite": "teacher", "talk": {"default": ["d4_hint"]}},
+    {"id": "seller", "at": [11, 2], "sprite": "seller", "talk": {"default": ["d4_intro"]}}
+  ]
+}

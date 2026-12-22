@@ -1,0 +1,199 @@
+# id: river/G
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGdGGGGGGGGGGG
+GGGdGdGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGdGGG
+GGGGGGGGGGGdGdGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: river/g
+# size: 16x16
+# legend: d=#5aa84e t=#2f8a3a
+dddddddddddddddd
+dddddddddddddddd
+ddtdddddddtddddd
+ddtdddddddtddddd
+dtdtdddddtdtdddd
+dtdtdddddtdtdddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+ddddddtdddddddtd
+ddddddtdddddddtd
+dddddtdtdddddtdt
+dddddtdtdddddtdt
+dddddddddddddddd
+dddddddddddddddd
+
+# id: river/F
+# size: 16x16
+# legend: G=#7cc46a q=#e2463b y=#ffd23f w=#fff8e8 d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGqGGGGGGGGGGG
+GGGqyqGGGGGGGGGG
+GGGGqGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGwGGGG
+GGGGGGGGGGwywGGG
+GGGGGGGGGGGwGdGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: river/P
+# size: 16x16
+# legend: s=#e8d29a l=#c9945a
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssslssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+sssssssssslsssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+sssssslsssssssss
+ssssssssssssslss
+ssssssssssssssss
+ssssssssssssssss
+
+# id: river/Z
+# size: 16x16
+# legend: N=#5a3010 l=#c9945a n=#8a5a2a
+NNllllllllllllNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNnnnnnnnnnnnnNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNnnnnnnnnnnnnNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNnnnnnnnnnnnnNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNnnnnnnnnnnnnNN
+
+# id: river/T
+# size: 16x16
+# legend: G=#7cc46a o=#20182a t=#2f8a3a g=#3aa35b d=#5aa84e N=#5a3010 n=#8a5a2a
+GGGGGGooooGGGGGG
+GGGGoottttooGGGG
+GGGottttttttoGGG
+GGotggggtttttoGG
+GottggggttttttoG
+GottggggttttttoG
+GottggggttttttoG
+GottttttttttttoG
+GottttttttttttoG
+GottttttttttttoG
+GGottttttttttoGG
+GGGottttttttodGG
+GGGGoottttooGGGG
+GGGGGGooooGGGGGG
+GGGGGGNnnNGGGGGG
+GGGGGGNnnNGGGGGG
+
+# id: river/k
+# size: 16x16
+# legend: s=#e8d29a w=#fff8e8 l=#c9945a
+ssssssssssssssss
+ssssssssssssssss
+sssssssssssswsss
+sswsssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssswssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssswssss
+sssswsssssssssss
+ssssssssssssssss
+llllllllllllllll
+llllllllllllllll
+
+# id: river/A
+# size: 16x16
+# legend: a=#4aa8e8 e=#a8e0ff
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aeeeeaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaeeeeaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+
+# id: river/A#1
+# size: 16x16
+# legend: a=#4aa8e8 e=#a8e0ff
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaeeeeaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaeeee
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+
+# id: river/i
+# size: 16x16
+# legend: a=#4aa8e8 e=#a8e0ff O=#f28c28 Q=#c8641a o=#20182a
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aeeeeaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaOaaaaaaQa
+aaaaOOOOOOOaaQQa
+aaaOoOOOOOOOQQQa
+aaaOOOOOOOQQQQQa
+aaaOOOOOOOOQQQQa
+aaaaOOOOOOOaQQQa
+aaaaaaaOaeeeeQQa
+aaaaaaaaaaaaaaQa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa

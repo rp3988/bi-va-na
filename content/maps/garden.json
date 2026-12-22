@@ -1,0 +1,24 @@
+{
+  "id": "garden",
+  "tileset": "garden",
+  "rows": [
+    "rrrrrrrrrrrr",
+    "bhbbbXbbbhbb",
+    "TFGGGGGGGGFT",
+    "TLGG12C3GGLT",
+    "TGGGGGGGGGGT",
+    "JFGGPGGGGGFJ",
+    "TGGGPGGGGGGT",
+    "KKKKPKKKKKKK"
+  ],
+  "solid": "rbhXTJ123CLK",
+  "start": {"at": [4, 6], "dir": "u"},
+  "objects": [],
+  "exits": [{"at": [4, 7], "to": "village", "toAt": [7, 1], "opensOnDay": 1}],
+  "npcs": [
+    {"id": "neighbour_a", "at": [7, 4], "sprite": "neighbour_a", "talk": {"default": ["d7_intro"]}},
+    {"id": "neighbour_b", "at": [8, 2], "sprite": "neighbour_b", "talk": {"default": ["d7_intro"]}},
+    {"id": "swallow_gift", "at": [4, 4], "sprite": "swallow_gift", "talk": {"default": ["d7_intro"]}},
+    {"id": "me", "at": [4, 2], "sprite": "me", "talk": {"default": ["d7_weather"]}}
+  ]
+}

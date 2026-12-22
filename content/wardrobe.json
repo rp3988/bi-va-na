@@ -1,0 +1,20 @@
+{
+  "palettes": {
+    "boy": [{"id": "blue", "hex": "#2f7de1", "line": "c_blue"}, {"id": "green", "hex": "#3aa35b", "line": "c_green"}, {"id": "red", "hex": "#e2463b", "line": "c_red"}],
+    "girl": [{"id": "pink", "hex": "#f06aa6", "line": "c_pink"}, {"id": "purple", "hex": "#9b5fd6", "line": "c_purple"}, {"id": "yellow", "hex": "#f5c02c", "line": "c_yellow"}]
+  },
+  "items": [
+    {"id": "raincoat_boy", "kind": "raincoat", "gender": "boy", "gateAbility": "rain", "art": "raincoat_boy", "line": "o_raincoat"},
+    {"id": "raincoat_girl", "kind": "raincoat", "gender": "girl", "gateAbility": "rain", "art": "raincoat_girl", "line": "o_raincoat"},
+    {"id": "sunhat_boy", "kind": "sunhat", "gender": "boy", "gateAbility": "sun", "art": "sunhat_boy", "line": "o_sunhat"},
+    {"id": "sunhat_girl", "kind": "sunhat", "gender": "girl", "gateAbility": "sun", "art": "sunhat_girl", "line": "o_sunhat"},
+    {"id": "jacket_boy", "kind": "jacket", "gender": "boy", "gateAbility": "cold", "art": "jacket_boy", "line": "o_jacket"},
+    {"id": "jacket_girl", "kind": "jacket", "gender": "girl", "gateAbility": "cold", "art": "jacket_girl", "line": "o_jacket"},
+    {"id": "swim_boy", "kind": "swim", "gender": "boy", "gateAbility": "swim", "art": "swim_boy", "line": "o_swim"},
+    {"id": "swim_girl", "kind": "swim", "gender": "girl", "gateAbility": "swim", "art": "swim_girl", "line": "o_swim"},
+    {"id": "uniform_boy", "kind": "uniform", "gender": "boy", "gateAbility": "school", "art": "uniform_boy", "line": "o_uniform", "colorTarget": "backpack"},
+    {"id": "uniform_girl", "kind": "uniform", "gender": "girl", "gateAbility": "school", "art": "uniform_girl", "line": "o_uniform", "colorTarget": "backpack"},
+    {"id": "party_boy", "kind": "party", "gender": "boy", "gateAbility": "party", "art": "party_boy", "line": "o_party"},
+    {"id": "party_girl", "kind": "party", "gender": "girl", "gateAbility": "party", "art": "party_girl", "line": "o_party"}
+  ]
+}

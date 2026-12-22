@@ -1,0 +1,69 @@
+// Offline cache (spec 8). The line below is rewritten by tools/make-precache.mjs.
+const VERSION = '7137744630da8027';
+
+const PREFIX = 'bivana-';
+const CACHE = `${PREFIX}${VERSION}`;
+const at = (rel) => new URL(rel, self.registration.scope).href;
+
+const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+async function store(cache, rel, expected) {
+  // 'reload' skips the browser's own cache, so an update really is the new file.
+  const response = await fetch(at(rel), { cache: 'reload' });
+  if (!response.ok || response.redirected) throw new Error(`precache failed: ${rel}`);
+  // sw.js is listed with the hash of its unstamped form, so it cannot be compared here.
+  if (rel !== 'sw.js') {
+    const got = hex(await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer()));
+    if (got !== expected) throw new Error(`precache changed while downloading: ${rel}`);
+  }
+  await cache.put(at(rel), response);
+}
+
+async function install() {
+  const response = await fetch(at('precache.json'), { cache: 'reload' });
+  if (!response.ok) throw new Error('precache list missing');
+  const list = await response.json();
+  if (list.version !== VERSION) throw new Error('precache list is from another version');
+  const cache = await caches.open(CACHE);
+  try {
+    // Every file or nothing: one failure fails the install and the old version stays.
+    await Promise.all(Object.entries(list.files).map(([rel, hash]) => store(cache, rel, hash)));
+  } catch (error) {
+    await caches.delete(CACHE);
+    throw error;
+  }
+}
+
+async function activate() {
+  const names = await caches.keys();
+  await Promise.all(names.filter((n) => n.startsWith(PREFIX) && n !== CACHE).map((n) => caches.delete(n)));
+  await self.clients.claim();
+}
+
+async function answer(request) {
+  const cache = await caches.open(CACHE);
+  const url = new URL(request.url);
+  url.search = '';
+  if (url.href === at('./')) url.href = at('index.html');
+  const hit = await cache.match(url.href);
+  if (hit) return hit;
+  try {
+    return await fetch(request);
+  } catch (error) {
+    if (request.mode === 'navigate') {
+      const home = await cache.match(at('index.html'));
+      if (home) return home;
+    }
+    throw error;
+  }
+}
+
+// No skipWaiting: a new version waits until the app is next launched, never reloading mid-play.
+self.addEventListener('install', (event) => event.waitUntil(install()));
+self.addEventListener('activate', (event) => event.waitUntil(activate()));
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  // Nothing from another site is ever requested.
+  if (new URL(request.url).origin !== self.location.origin) { event.respondWith(Response.error()); return; }
+  if (request.method === 'GET') event.respondWith(answer(request));
+});

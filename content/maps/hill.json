@@ -1,0 +1,26 @@
+{
+  "id": "hill",
+  "tileset": "hill",
+  "rows": [
+    "TTTTTTTTTTTT",
+    "ThhhhhhhhhhT",
+    "TGGGGGGGGGGT",
+    "TGGRGGGGbGGT",
+    "PPPPPPGGGGGT",
+    "TGGGGPGGGGGT",
+    "TGFGGPPGcGGT",
+    "TGGGGGPGGggT",
+    "TGFGGGGGGggT",
+    "TTTTTTTTTTTT"
+  ],
+  "solid": "ThRcb",
+  "start": {"at": [1, 4], "dir": "d"},
+  "objects": [
+    {"id": "hide_spot", "at": [10, 7], "kind": "hideSpot", "sprite": "hidespot"},
+    {"id": "sign_tho", "at": [4, 3], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_co", "at": [7, 6], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_mo", "at": [7, 3], "kind": "wordSign", "sprite": "word_sign"}
+  ],
+  "exits": [{"at": [0, 4], "to": "village", "toAt": [18, 3], "opensOnDay": 1}],
+  "npcs": []
+}

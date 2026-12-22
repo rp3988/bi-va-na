@@ -1,0 +1,491 @@
+# id: garden/G
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGdGGGGGGGGGGG
+GGGdGdGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGdGGG
+GGGGGGGGGGGdGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: garden/P
+# size: 16x16
+# legend: s=#e8d29a l=#c9945a
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+sssssssssssslsss
+ssslssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssslssssssss
+ssssssssssssssss
+ssssssssssssssls
+ssssssssssssssss
+ssssssssssssssss
+
+# id: garden/H
+# size: 16x16
+# legend: c=#f2e6c8 l=#c9945a
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+llllllllllllllll
+
+# id: garden/r
+# size: 16x16
+# legend: q=#e2463b r=#c83a3a N=#5a3010
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+rrrrrrrrrrrrrrrr
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+rrrrrrrrrrrrrrrr
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+rrrrrrrrrrrrrrrr
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+NNNNNNNNNNNNNNNN
+
+# id: garden/h
+# size: 16x16
+# legend: c=#f2e6c8 n=#8a5a2a e=#a8e0ff N=#5a3010 l=#c9945a
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccnnnnnnnnnnccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccnnnnnnnnnnccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccnnnnnnnnnnccc
+ccNNNNNNNNNNNNcc
+cccccccccccccccc
+cccccccccccccccc
+llllllllllllllll
+
+# id: garden/X
+# size: 16x16
+# legend: c=#f2e6c8 N=#5a3010 n=#8a5a2a y=#ffd23f l=#c9945a
+cccccccccccccccc
+cccccccccccccccc
+cccNNNNNNNNNNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnyyNccc
+cccNnnnnnnyyNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+lllNnnnnnnnnNlll
+
+# id: garden/b
+# size: 16x16
+# legend: c=#f2e6c8 N=#5a3010 q=#e2463b y=#ffd23f u=#2f7de1 g=#3aa35b l=#c9945a
+cccccccccccccccc
+cccccccccccccccc
+NNNccccccccccNNN
+cccNNNNNNNNNNccc
+qqqqyyyyuuuugggg
+qqqqyyyyuuuugggg
+cqqccyyccuuccggc
+cqqccyyccuuccggc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+llllllllllllllll
+
+# id: garden/T
+# size: 16x16
+# legend: t=#2f8a3a g=#3aa35b o=#20182a
+tttttttttttttttt
+tttttttttttttttt
+tttgtttttttttttt
+tgggggtttttttttt
+tgggggtttttttttt
+tgggggtttttttttt
+tttgtttttttgtttt
+tttttttttgggggtt
+tttttttttgggggtt
+tttttttttgggggtt
+tttttgtttttgtttt
+tttgggggtttttttt
+tttgggggtttttttt
+tttgggggtttttttt
+tttttgtttttttttt
+oooooooooooooooo
+
+# id: garden/J
+# size: 16x16
+# legend: t=#2f8a3a N=#5a3010 g=#3aa35b q=#e2463b y=#ffd23f u=#2f7de1 o=#20182a
+tttttttttttttttt
+tttttttttttttttt
+NNNgtttttttttNNN
+tggNNNNNNNNNNttt
+qqqqyyyyuuuugggg
+qqqqyyyyuuuugggg
+tqqgtyyttuugtggt
+tqqttyyttuuggggt
+tttttttttgggggtt
+tttttttttgggggtt
+tttttgtttttgtttt
+tttgggggtttttttt
+tttgggggtttttttt
+tttgggggtttttttt
+tttttgtttttttttt
+oooooooooooooooo
+
+# id: garden/F
+# size: 16x16
+# legend: G=#7cc46a q=#e2463b y=#ffd23f d=#5aa84e w=#fff8e8 v=#9b5fd6
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGqGGGGGGGGGGG
+GGGqyqGGGGGGGGGG
+GGGdqdGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGwGGGG
+GGGGGGGGGGwywGGG
+GGGGGGGGGGGwGGGG
+GGGGGvGGGGGGdGGG
+GGGGvGvGGGGdGGGG
+GGGGGvGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: garden/1
+# size: 16x16
+# legend: G=#7cc46a o=#20182a w=#fff8e8 x=#9a9aa8 n=#8a5a2a d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+oooooooooooooooo
+owwwwwwwwwwwwwww
+owwwwwwwwwwwwwww
+owwwwwwwwwwwwwww
+owwwwwwwwwwwwwww
+owwwwwwwwwwwwwww
+oxxxxxxxxxxxxxxx
+owwxwwwwxwwwwxww
+owwxwwwwxwwwwxww
+oooooooooooooooo
+GGnnGGGGGGGdGGGG
+GGnnGGGGGGGGGGGG
+GGnnGGGGGGGGGGGG
+
+# id: garden/2
+# size: 16x16
+# legend: G=#7cc46a o=#20182a w=#fff8e8 e=#a8e0ff y=#ffd23f q=#e2463b x=#9a9aa8 d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+oooooooooooooooo
+wwoooeooooyyyoww
+woeeqqyeeoyyyoww
+woeeeeeyeoyyyoww
+woeeeeeeeoyyyoww
+wwoooeooowooowww
+xxxxxoxxxxxxxxxx
+wwxwwwwxwwwwxwww
+wwxwwwwxwwwwxwww
+oooooooooooooooo
+GGGGGGGGGGGdGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: garden/3
+# size: 16x16
+# legend: G=#7cc46a o=#20182a w=#fff8e8 x=#9a9aa8 d=#5aa84e n=#8a5a2a
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+oooooooooooooooo
+wwwwwwwwwwwwwwwo
+wwwwwwwwwwwwwwwo
+wwwwwwwwwwwwwwwo
+wwwwwwwwwwwwwwwo
+wwwwwwwwwwwwwwwo
+xxxxxxxxxxxxxxxo
+wwxwwwwxwwwwxwwo
+wwxwwwwxwwwwxwwo
+oooooooooooooooo
+GGGGGGGGGGGdnnGG
+GGGGGGGGGGGGnnGG
+GGGGGGGGGGGGnnGG
+
+# id: garden/C
+# size: 16x16
+# legend: G=#7cc46a O=#f28c28 o=#20182a a=#4aa8e8 w=#fff8e8 q=#e2463b l=#c9945a x=#9a9aa8 e=#a8e0ff d=#5aa84e
+GGGGGGGOGGGGGGGG
+GGGGGGoaaoGGGGGG
+GGGooooaaooooGGG
+ooowwwwwwwwwwooo
+wwowqwwqwwqwwoww
+wwolllllllllloww
+wwolllllllllloww
+wwowwwwwwwwwwoww
+wwolllllllllloww
+xoooooooooooooox
+woeeeeeeeeeeeeow
+wwooooooooooooww
+oooooooooooooooo
+GGGGGGGGGGGdGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: garden/L
+# size: 16x16
+# legend: G=#7cc46a o=#20182a n=#8a5a2a O=#f28c28 Q=#c8641a d=#5aa84e N=#5a3010
+GGGGGonnnnoGGGGG
+GGGGGoooOoooGGGG
+GGGGoOOOQOOOoGGG
+GGGoOQOOQOOQOoGG
+GGGoOQOOQOOQOoGG
+GGoOOQOOQOOQOOoG
+GGGoOQOOQOOQOoGG
+GGGoOQOOQOOQOoGG
+GGGGoOOOQOOOoGGG
+GGGGGoooOoooGGGG
+GGGGGonnnnoGGGGG
+GGGGGGonnoGGGGGG
+GGGGGGGnnGGGdGGG
+GGGGGGGnnGGdGGGG
+GGGGGGGnnGGGGGGG
+GGGGGGNNNNGGGGGG
+
+# id: garden/K
+# size: 16x16
+# legend: G=#7cc46a o=#20182a w=#fff8e8 d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GooooGooooGooooG
+GowwoGowwoGowwoG
+GowwodowwoGowwoG
+oowwooowwooowwoo
+wowwowowwowowwow
+wowwowowwowowwow
+oowwooowwooowwoo
+GowwoGowwoGowwoG
+GowwoGowwoGowwoG
+GowwoGowwoGowwoG
+GooooGooooGooooG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: neighbour_a
+# size: 16x16
+# legend: .=none o=#20182a x=#9a9aa8 k=#f4c09a r=#c83a3a g=#3aa35b w=#fff8e8 n=#8a5a2a
+................
+.....oooooo.....
+....oxxxxxxo....
+...oxxxxxxxxo...
+...oxkkkkkkxo...
+...okkokkokko...
+...okkkkkkkko...
+....okkrrkko....
+.....oooooo.....
+...ooggwwggoo...
+..okoggggggoko..
+..okoggggggoko..
+....onnnnnno....
+....onnoonno....
+....onnoonno....
+....ooo..ooo....
+
+# id: neighbour_b
+# size: 16x16
+# legend: .=none o=#20182a h=#3a2418 k=#f4c09a r=#c83a3a y=#ffd23f m=#2b3a6a
+................
+......oooo......
+.....ohhhho.....
+....oohhhhoo....
+...ohhhhhhhho...
+...ohkkkkkkho...
+...okkokkokko...
+...okkkrrkkko...
+....ookkkkoo....
+...oyyooooyyo...
+..okyyyyyyyyko..
+..okyyyyyyyyko..
+...oyyyyyyyyo...
+...ommmmmmmmo...
+....okko.okko...
+....ooo...ooo...
+
+# id: cake
+# size: 16x16
+# legend: .=none y=#ffd23f O=#f28c28 o=#20182a a=#4aa8e8 w=#fff8e8 q=#e2463b l=#c9945a e=#a8e0ff
+................
+.......y........
+......yOy.......
+.......O........
+......oaao......
+...ooooaaoooo...
+..owwwwwwwwwwo..
+..owqwwqwwqwwo..
+..ollllllllllo..
+..ollllllllllo..
+..owwwwwwwwwwo..
+..ollllllllllo..
+.oooooooooooooo.
+.oeeeeeeeeeeeeo.
+..oooooooooooo..
+................
+
+# id: pic_cake
+# size: 32x32
+# legend: .=none o=#20182a y=#ffd23f O=#f28c28 a=#4aa8e8 w=#fff8e8 q=#e2463b l=#c9945a e=#a8e0ff
+...............oo...............
+..............oyyo..............
+.............oyyyyo.............
+.............oyOOyo.............
+.............oyOOyo.............
+..............oooo..............
+..............oaao..............
+..............oaao..............
+..............oaao..............
+..............oaao..............
+.........ooooooaaooooooo........
+......ooowwwwwwaawwwwwwwooo.....
+....oowwwqqwwwwwwwwwwwqqwwwoo...
+...owwwwwqqwwwwwwwwwwwqqwwwwwo..
+...owwwwwwwwwwwwwwwwwwwwwwwwo...
+...owwwwwwwwwwwwwwwwwwwwwwwwo...
+...owwwwwwwwwwwwwwwwwwwwwwwwo...
+...ollwllllwllllwllllwllllwlo...
+...ollwlllllllllwlllllllllwlo...
+...ollllllllllllllllllllllllo...
+...ollllllllllllllllllllllllo...
+...owwwwwwwwwwwwwwwwwwwwwwwwo...
+...owwwwwwwwwwwwwwwwwwwwwwwwo...
+...ollllllllllllllllllllllllo...
+...ollllllllllllllllllllllllo...
+...ollllllllllllllllllllllllo...
+...ollleeeeeeeeeeeeeeeeeeelloo..
+.ooeooooooooooooooooooooooooeeoo
+oeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+.ooeeeeeeeeeeeeeeeeeeeeeeeeeeeoo
+...ooooeeeeeeeeeeeeeeeeeeeoooo..
+.......ooooooooooooooooooo......
+
+# id: gate_party
+# size: 16x16
+# legend: .=none o=#20182a q=#e2463b y=#ffd23f w=#fff8e8 l=#c9945a N=#5a3010 n=#8a5a2a u=#2f7de1 g=#3aa35b
+..oqo......oyo..
+.owqqo....owyyo.
+.oqqqo....oyyyo.
+.oqqqo.oo.oyyyo.
+.oqqqo.llooyyyo.
+oloqoollllooyolo
+ollolollllolollo
+ollllollllollllo
+NNNNNNNNNNNNNNNN
+nqqqnyyynuuugggn
+olqlloylllullglo
+ollllollllollllo
+nnnnnnnnnnnnnnnn
+ollllollllollllo
+ollllollllollllo
+.oooo.oooo.oooo.
+
+# id: pic_heodat
+# size: 32x32
+# legend: .=none o=#20182a Q=#c8641a w=#fff8e8 N=#5a3010
+................................
+................................
+................................
+................................
+................................
+.....................oo.........
+....................oQQo........
+...................oQQQQo.......
+...........ooooooooQQQoQQo......
+.........ooQQQQQQQQQooooQo......
+.......oooooooooooQQQQooo.......
+..o...oQQoooooooooQQQQQQo.......
+.oQo.oQQQQQQQQQQQQQQQQQQQo......
+oQoQoQQQQwQQQQQQQQQQQQQQQQoo....
+oQooQQQQwQQQQQQQQQQQQQQwoQQQo...
+.oQoQQQwQQQQQQQQQQQQQQQooQQQQo..
+..oQQQQQQQQQQQQQQQQQQQQQQQQQQQo.
+..oQQQQQQQQQwwQQQQQQQQQQQoQQoQo.
+..oQQQQQQQQQwwQQQQQQQQQQQoQQoQQo
+..oQQQQQQQwwNNwwQQQQQQQQQQQQQQo.
+..oQQQQQQQwwNNwwQQQQQQQQQQQQQQo.
+...oQQQQQQQQwwQQQQQQQQQQQQQQQo..
+...oQQQQQQQQwwQQQQQQQQoQQoQQo...
+....oQQQQQQQQQQQQQQQQQQooQoo....
+.....oQQQQQQQQQQQQQQQQQQQo......
+......oQQQQQQQQQQQQQQQQQo.......
+.......oQQQQQQQQQQQQQQQQo.......
+.......oQQQQQQQQQQQQQQQQo.......
+.......oQQQQooooooooQQQQo.......
+........oooo........oooo........
+................................
+................................
+
+# id: swallow_gift
+# size: 16x16
+# legend: .=none o=#20182a m=#2b3a6a w=#fff8e8 O=#f28c28 q=#e2463b
+.o......m.......
+.oo.....mm......
+.ooo....mmm.....
+..oooo..mmmooo..
+..ooooo.mmooooo.
+...oooooooooowo.
+....ooooooooooOO
+.....ooooooooqo.
+oo....ooooqqqq..
+.oooooooowwwww..
+...ooooowwwwww..
+..ooo..wwwwww...
+.ooo....wwww....
+oo.......ww.....
+........O..O....
+.......OO.OO....

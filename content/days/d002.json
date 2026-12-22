@@ -1,0 +1,36 @@
+{
+  "id": "d002",
+  "week": 1,
+  "title": {"vi": "Cánh đồng lúa", "en": "The rice field"},
+  "weather": "sun",
+  "outfitChoices": ["sunhat", "swim", "jacket"],
+  "lines": {
+    "weather": "d2_weather",
+    "dress": "dr_d2",
+    "recap": "pm_recap_d2",
+    "intro": "d2_intro",
+    "task": "d2_task",
+    "end": "d2_end"
+  },
+  "letter": {"lines": ["d2_letter"], "slots": ["w_ga_huyen", "w_bo_huyen", "w_la_sac"], "after": []},
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "field",
+  "encounter": {
+    "friend": "huyen",
+    "at": [7, 9],
+    "rounds": [
+      {"word": "w_ga_huyen", "options": ["w_ga_huyen", "w_ca_sac"]},
+      {"word": "w_bo_huyen", "options": ["w_bo_huyen", "w_ca_sac"]},
+      {"word": "w_ca_sac", "options": ["w_ca_sac", "w_ga_huyen"]}
+    ],
+    "shuffle": true
+  },
+  "fixes": [
+    {"slot": "w_ga_huyen", "base": "w_ga", "at": [3, 5], "choices": ["sac", "huyen"]},
+    {"slot": "w_bo_huyen", "base": "w_bo", "at": [5, 6], "choices": ["sac", "huyen"]},
+    {"slot": "w_la_sac", "base": "w_la", "at": [2, 7], "choices": ["sac", "huyen"]}
+  ],
+  "reply": {"line": "rp_d2", "tiles": ["w_bo_huyen", "w_an", "w_la_sac"]},
+  "wins": {"sticker": "rice", "feeds": 3}
+}

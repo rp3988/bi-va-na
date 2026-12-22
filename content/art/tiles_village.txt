@@ -1,0 +1,259 @@
+# id: village/G
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGdGGGGGGGGGGG
+GGGdGdGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGdGGG
+GGGGGGGGGGGdGdGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: village/g
+# size: 16x16
+# legend: d=#5aa84e t=#2f8a3a
+dddddddddddddddd
+dddddddddddddddd
+ddtdddddddtddddd
+ddtdddddddtddddd
+dtdtdddddtdtdddd
+dtdtdddddtdtdddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+ddddddtdddddddtd
+ddddddtdddddddtd
+dddddtdtdddddtdt
+dddddtdtdddddtdt
+dddddddddddddddd
+dddddddddddddddd
+
+# id: village/F
+# size: 16x16
+# legend: G=#7cc46a q=#e2463b y=#ffd23f w=#fff8e8 d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGqGGGGGGGGGGG
+GGGqyqGGGGGGGGGG
+GGGGqGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGwGGGG
+GGGGGGGGGGwywGGG
+GGGGGGGGGGGwGdGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: village/P
+# size: 16x16
+# legend: s=#e8d29a l=#c9945a
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssslssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+sssssssssslsssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+sssssslsssssssss
+ssssssssssssslss
+ssssssssssssssss
+ssssssssssssssss
+
+# id: village/Z
+# size: 16x16
+# legend: N=#5a3010 l=#c9945a n=#8a5a2a
+NNllllllllllllNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNnnnnnnnnnnnnNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNnnnnnnnnnnnnNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNnnnnnnnnnnnnNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNllllllllllllNN
+NNnnnnnnnnnnnnNN
+
+# id: village/T
+# size: 16x16
+# legend: G=#7cc46a o=#20182a t=#2f8a3a g=#3aa35b d=#5aa84e N=#5a3010 n=#8a5a2a
+GGGGGGooooGGGGGG
+GGGGoottttooGGGG
+GGGottttttttoGGG
+GGotggggtttttoGG
+GottggggttttttoG
+GottggggttttttoG
+GottggggttttttoG
+GottttttttttttoG
+GottttttttttttoG
+GottttttttttttoG
+GGottttttttttoGG
+GGGottttttttodGG
+GGGGoottttooGGGG
+GGGGGGooooGGGGGG
+GGGGGGNnnNGGGGGG
+GGGGGGNnnNGGGGGG
+
+# id: village/k
+# size: 16x16
+# legend: s=#e8d29a w=#fff8e8 l=#c9945a
+ssssssssssssssss
+ssssssssssssssss
+sssssssssssswsss
+sswsssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssswssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssswssss
+sssswsssssssssss
+ssssssssssssssss
+llllllllllllllll
+llllllllllllllll
+
+# id: village/A
+# size: 16x16
+# legend: a=#4aa8e8 e=#a8e0ff
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aeeeeaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaeeeeaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+
+# id: village/A#1
+# size: 16x16
+# legend: a=#4aa8e8 e=#a8e0ff
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaeeeeaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaeeee
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+
+# id: village/r
+# size: 16x16
+# legend: q=#e2463b r=#c83a3a N=#5a3010
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+rrrrrrrrrrrrrrrr
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+rrrrrrrrrrrrrrrr
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+rrrrrrrrrrrrrrrr
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+NNNNNNNNNNNNNNNN
+
+# id: village/H
+# size: 16x16
+# legend: c=#f2e6c8 l=#c9945a
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+llllllllllllllll
+
+# id: village/h
+# size: 16x16
+# legend: c=#f2e6c8 n=#8a5a2a e=#a8e0ff l=#c9945a
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccnnnnnnnnnnccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccnnnnnnnnnnccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+llllllllllllllll
+
+# id: village/X
+# size: 16x16
+# legend: c=#f2e6c8 N=#5a3010 n=#8a5a2a y=#ffd23f l=#c9945a
+cccccccccccccccc
+cccccccccccccccc
+cccNNNNNNNNNNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnynNccc
+cccNnnnnnnynNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+cccNnnnnnnnnNccc
+lllNnnnnnnnnNlll

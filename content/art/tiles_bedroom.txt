@@ -1,0 +1,199 @@
+# id: bedroom/W
+# size: 16x16
+# legend: c=#f2e6c8 l=#c9945a n=#8a5a2a
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+llllllllllllllll
+nnnnnnnnnnnnnnnn
+
+# id: bedroom/n
+# size: 16x16
+# legend: c=#f2e6c8 w=#fff8e8 e=#a8e0ff a=#4aa8e8 l=#c9945a n=#8a5a2a
+cccccccccccccccc
+ccwwwwwwwwwwwwcc
+ccweeeewweeeewcc
+ccweeeewweeeewcc
+ccweeeewweeeewcc
+ccweeeewweeeewcc
+ccwaaaawwaaaawcc
+ccwaaaawwaaaawcc
+ccwaaaawwaaaawcc
+ccwaaaawwaaaawcc
+ccwwwwwwwwwwwwcc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+llllllllllllllll
+nnnnnnnnnnnnnnnn
+
+# id: bedroom/f
+# size: 16x16
+# legend: l=#c9945a n=#8a5a2a
+llllllllllllllll
+llllnlllllllllll
+llllllllllllllll
+nnnnnnnnnnnnnnnn
+llllllllllllllll
+llllllllllllllll
+llllllllllllllll
+nnnnnnnnnnnnnnnn
+llllllllllllllll
+lllllllllllnllll
+llllllllllllllll
+nnnnnnnnnnnnnnnn
+llllllllllllllll
+llllllllllllllll
+llllllllllllllll
+nnnnnnnnnnnnnnnn
+
+# id: bedroom/R
+# size: 16x16
+# legend: O=#f28c28 w=#fff8e8
+OOOOOOOOOOOOOOOO
+OOOOOOOOOOOOOOOO
+OOOOOOOOOOOOOOOO
+OOOwwOOOOOOwwOOO
+OOOwwOOOOOOwwOOO
+OOOOOOOOOOOOOOOO
+OOOOOOOOOOOOOOOO
+OOOOOOOwwOOOOOOO
+OOOOOOOwwOOOOOOO
+OOOOOOOOOOOOOOOO
+OOOOOOOOOOOOOOOO
+OOOwwOOOOOOwwOOO
+OOOwwOOOOOOwwOOO
+OOOOOOOOOOOOOOOO
+OOOOOOOOOOOOOOOO
+OOOOOOOOOOOOOOOO
+
+# id: bedroom/B
+# size: 16x16
+# legend: l=#c9945a N=#5a3010 w=#fff8e8 c=#f2e6c8 n=#8a5a2a Q=#c8641a O=#f28c28
+lNNNNNNNNNNNNNNl
+lNwwwwwwwwwwwwNl
+lNwccccccccccwNl
+nNwccccccccccwNn
+lNwccccccccccwNl
+lNwccccccccccwNl
+lNwccccccccccwNl
+nNwccccccccccwNn
+lNwwwwwwwwwwwwNl
+lNQQQQQQQQQQQQNl
+lNOOOOOOOOOOOONl
+nNOOOOOOOOOOOONn
+lNOOOOOOOOOOOONl
+lNOOOOOOOOOOOONl
+lNOOOOOOOOOOOONl
+nNOOOOOOOOOOOONn
+
+# id: bedroom/b
+# size: 16x16
+# legend: l=#c9945a N=#5a3010 O=#f28c28 n=#8a5a2a w=#fff8e8
+lNOOOOOOOOOOOONl
+lNOOOOOOOOOOOONl
+lNOOOOOOOOOOOONl
+nNOOwwOOOOwwOONn
+lNOOwwOOOOwwOONl
+lNOOOOOOOOOOOONl
+lNOOOOOOOOOOOONl
+nNOOOOOwwOOOOONn
+lNOOOOOwwOOOOONl
+lNOOOOOOOOOOOONl
+lNOOwwOOOOwwOONl
+nNOOwwOOOOwwOONn
+lNOOOOOOOOOOOONl
+lNOOOOOOOOOOOONl
+lNNNNNNNNNNNNNNl
+nnnnnnnnnnnnnnnn
+
+# id: bedroom/S
+# size: 16x16
+# legend: l=#c9945a n=#8a5a2a z=#9aa4ae o=#20182a w=#fff8e8 a=#4aa8e8 c=#f2e6c8
+llllllllllllllll
+llllnllzzzzlllll
+lllllllzzzzlllll
+nnnnnnnzznnnnnnn
+lllllllzzlllllll
+llooooooooooooll
+llowwwwwwwwwwoll
+nnowwaaaaaawwonn
+llowwwwwwwwwwoll
+llooooooooooooll
+lllcccccccccclll
+nnnccccccccccnnn
+lllcccccccccclll
+lllcccccccccclll
+lllcccccccccclll
+nnnccccccccccnnn
+
+# id: bedroom/D
+# size: 16x16
+# legend: l=#c9945a N=#5a3010 n=#8a5a2a y=#ffd23f
+lNNNNNNNNNNNNNNl
+lNnnnnnNNnnnnnNl
+lNnnnnnNNnnnnnNl
+nNnnnnnNNnnnnnNn
+lNnnnnnNNnnnnnNl
+lNnnnnnNNnnnnnNl
+lNnnnnnNNnnnnnNl
+nNnnnynNNnynnnNn
+lNnnnynNNnynnnNl
+lNnnnynNNnynnnNl
+lNnnnnnNNnnnnnNl
+nNnnnnnNNnnnnnNn
+lNnnnnnNNnnnnnNl
+lNnnnnnNNnnnnnNl
+lNNNNNNNNNNNNNNl
+nNNNNNNNNNNNNNNn
+
+# id: bedroom/K
+# size: 16x16
+# legend: l=#c9945a n=#8a5a2a N=#5a3010 w=#fff8e8 O=#f28c28
+llllllllllllllll
+llllnlllllllllll
+llllllllllllllll
+NNNNNNNNNNNNNNNN
+NllllwwwwwwllllN
+NllllwOOOOwllllN
+NllllwwwwwwllllN
+NllllllllllllllN
+NNNNNNNNNNNNNNNN
+llNNlllllllnNNll
+llNNllllllllNNll
+nnNNnnnnnnnnNNnn
+llNNllllllllNNll
+llNNllllllllNNll
+llNNllllllllNNll
+nnnnnnnnnnnnnnnn
+
+# id: bedroom/E
+# size: 16x16
+# legend: l=#c9945a n=#8a5a2a N=#5a3010 q=#e2463b w=#fff8e8
+llllllllllllllll
+llllnlllllllllll
+llllllllllllllll
+nNNNNNNNNNNNNNNn
+lNqqqqqqqqqqqqNl
+lNqqqqqqqqqqqqNl
+lNqqwwwwwwwwqqNl
+nNqqwqqqqqqwqqNn
+lNqqwqqqqqqwqqNl
+lNqqwqqqqqqwqqNl
+lNqqwwwwwwwwqqNl
+nNqqqqqqqqqqqqNn
+lNqqqqqqqqqqqqNl
+lNNNNNNNNNNNNNNl
+llllllllllllllll
+nnnnnnnnnnnnnnnn

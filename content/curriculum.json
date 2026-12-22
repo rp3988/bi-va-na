@@ -1,0 +1,9 @@
+{ "version": 1, "days": [
+  {"id": "d001", "week": 1, "file": "days/d001.json"},
+  {"id": "d002", "week": 1, "file": "days/d002.json"},
+  {"id": "d003", "week": 1, "file": "days/d003.json"},
+  {"id": "d004", "week": 1, "file": "days/d004.json"},
+  {"id": "d005", "week": 1, "file": "days/d005.json"},
+  {"id": "d006", "week": 1, "file": "days/d006.json"},
+  {"id": "d007", "week": 1, "file": "days/d007.json"}
+] }

@@ -1,0 +1,427 @@
+# id: hilltop/G
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGdGGGGGGGGGG
+GGGddGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGdGG
+GGGGGGGGGGGddGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: hilltop/P
+# size: 16x16
+# legend: s=#e8d29a l=#c9945a
+ssssssssssssssss
+ssssssssssssssss
+sssslsssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssslssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssslssssssssss
+ssssssssssssslss
+ssssssssssssssss
+ssssssssssssssss
+
+# id: hilltop/s
+# size: 16x16
+# legend: e=#a8e0ff
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+
+# id: hilltop/u
+# size: 16x16
+# legend: e=#a8e0ff w=#fff8e8
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeweeeeee
+eeeeeeewwwwweeee
+eeeeeeewwwwweeee
+eeeewwwwwwwwweee
+eeewwwwwwwwwwwwe
+eewwwwwwwwwwwwww
+eeewwwwwwwwwwwwe
+eeeewwwwweeeweee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+
+# id: hilltop/c
+# size: 16x16
+# legend: e=#a8e0ff o=#20182a l=#c9945a n=#8a5a2a G=#7cc46a
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+oooooooooooooooo
+lllnllllllllllll
+lllnllllllllllll
+lllnlllllllnllll
+lllnlllllllnllll
+lllllllllllnllll
+lllllllllllnllll
+nnnnnnnnnnnnnnnn
+oooooooooooooooo
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: hilltop/v
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e t=#2f8a3a
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGdddG
+GGGGGdddGGGdGGGG
+GGGGdGGGGGdGGtGG
+GGGdGGtGGdGttGGG
+GGdGttGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGd
+GGGGGGGGdddGGGdG
+GGGGGGGdGGGGGdGG
+GGGGGGdGGtGGdGtt
+GGGGGdGttGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: hilltop/r
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e o=#20182a x=#9a9aa8 w=#fff8e8 z=#6b6b78
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGdGGGGGGGGGG
+GGGddGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGoooooooGGGGG
+GGGoxxxxxxxooGGG
+GGoxwwxxwxxxxoGG
+GoxxxxxxxxxxxxoG
+GGoxxxxxxxxxxxoG
+Goxxxxxxxxxxzxxo
+GGoxxxxxxxzzxxoG
+GGoxxxxxxzxxxxoG
+GGGoxxxxxxxxxoGG
+GGGGooxxxxxooGGG
+GGGGGGoooooGGGGG
+
+# id: hilltop/F
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e y=#ffd23f w=#fff8e8
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGdGGGGGGGGGG
+GGGddGGGGGGGGGGG
+GGGGyGGGGGGGGGGG
+GGGywyGGGGGGGGGG
+GGGGyGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGyGdGG
+GGGGGGGGGGywyGGG
+GGGGGGGGGGGyGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: hilltop/T
+# size: 16x16
+# legend: G=#7cc46a o=#20182a t=#2f8a3a g=#3aa35b d=#5aa84e N=#5a3010 n=#8a5a2a
+GGGGGGGoooooGGGG
+GGGGGootttttooGG
+GGGGotttgtttttoG
+GGGdottgggttttoG
+GGGotttgggttttto
+GGGottttgtttttto
+GGGotttttttttttt
+GGGGottttttttttt
+GGGGottttttttttt
+GGGGGooNnnttttto
+GGGGGGGNnnootooG
+GGGGGGNnnnGdoGGG
+GGGGGGNnnGGGGGGG
+GGGGGNnnnGGGGGGG
+GGGGGNnnGGGGGGGG
+GGGGNnnnGGGGGGGG
+
+# id: hilltop/H
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e q=#e2463b o=#20182a w=#fff8e8 O=#f28c28 x=#9a9aa8
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGdGGGGqGGGGG
+GGGddGGGGGqqqGGG
+GGGGGGGGGowwwoGG
+GGoGGGGGowwowwoG
+GowoGoooowwwwwOG
+GowwowwwwwwwwwOO
+GGowwwwwwwwwwoGG
+GGowwwwwwwwwqGGG
+GowwwxxwwwwwwoGG
+GGowwwwxxwwwoGGG
+GGowwwwwwwwwoGGG
+GGGoowwwwwooGGGG
+GGGGGoOooOGGGGGG
+GGGGGOOGOOGGGGGG
+
+# id: hilltop/B
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e o=#20182a t=#2f8a3a g=#3aa35b n=#8a5a2a
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGdGGGGGGGGGG
+GGGddGoooooGGGGG
+GGGGootttttooGGG
+GGGottttgggggoGG
+GGoggggggGGGgtoG
+GotgGGGggggggtto
+Gotgggggttttttto
+Gottttttttttttto
+Gotttttgggggttto
+GotttttgGGGgttto
+GGottttgggggttoG
+GGGotttttttttoGG
+GGGGoottnntooGGG
+GGGGGGoonnoGGGGG
+
+# id: hilltop/g
+# size: 16x16
+# legend: G=#7cc46a t=#2f8a3a g=#3aa35b
+GGGGGGGttGGGGGGG
+GGGGtttggtGttGGG
+GGGtggtggttggtGG
+GGGtggtggttggtGG
+GGGtggtggttggtGG
+Gtttggtggttggttt
+tggtggtggGgggtgg
+tggtgGtggGggttgg
+tggggGgggGggtggg
+GtgggGgggGgggggt
+GtgggGgggGgggggt
+GtgggGggGtgggggt
+GtgggGggGgggggtG
+GGtggGggGgggggtG
+GGtggGggGggggtGG
+GGtggggggggggtGG
+
+# id: hilltop/M
+# size: 16x16
+# legend: G=#7cc46a o=#20182a u=#2f7de1 d=#5aa84e w=#fff8e8 e=#a8e0ff O=#f28c28
+GGGGGGooooGGGGGG
+GGGGGouuuuoGGGGG
+GGGGGouuuuoGGGGG
+GGGddowwwwoGGGGG
+GGGGGowwwwoGGGGG
+GGGGowwwwwwoGGGG
+GGGGowwwwwwoGGGG
+GGGGowwwwwwoGGGG
+GGGGoeeeeeeoGGGG
+GGGGoeeeeeeoGGGG
+GGGGoeeeeeeoGdGG
+GOOOowwwwwwowOOG
+GOOOowwwwwwowOOG
+GwwwOooooooOOwwG
+GwwwOOOwwwOOOwwG
+GGGGGGGGGGGGGGGG
+
+# id: hilltop/D
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e o=#20182a w=#fff8e8 O=#f28c28 a=#4aa8e8 e=#a8e0ff
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGdGGGGGGGGGG
+GGGddGGGGoooGGGG
+GGGGGGGGowwwoGGG
+GGGGGGGowwowwoGG
+GGGGGGGowwwwOOOG
+GGGooooowwwwOOOo
+GGowwwwwwwwwoGGG
+GGowwwwwwwwwoooG
+Goowwwwwwwwwoaao
+oaowwwwwwwwwoaaa
+oaaowwwwwwwoaaaa
+oaeeoooooooaaaaa
+Goaaaaaaaaaaaaao
+GGoooaaaaaaaoooG
+
+# id: wind
+# size: 16x16
+# legend: .=none o=#20182a w=#fff8e8 k=#f4c09a e=#a8e0ff
+................
+......oooo......
+....oowwwwoo....
+...owwwwwwwwo...
+..owwwwwwwwwwo..
+.owwwwwwwwwwwwo.
+.owwowwwwwwowwo.
+.owwowwwwwwowwo.
+.owkkwwwwwwkkwo.
+.owwwwowwowwwwo.
+..owwwwoowwwwo..
+oo.owwwwwwwwo...
+oeooeeewwwwo....
+oeeeeeeeeeeo....
+.ooooeeeeoo.....
+.....oooo.......
+
+# id: portrait_wind
+# size: 48x48
+# legend: .=none o=#20182a w=#fff8e8 k=#f4c09a e=#a8e0ff
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+.....................ooooooooo..................
+...................oowwwwwwwwwoo................
+.................oowwwwwwwwwwwwwoo..............
+................owwwwwwwwwwwwwwwwwo.............
+...............owwwwwwwwwwwwwwwwwwwo............
+..............owwwwwwwwwwwwwwwwwwwwwo...........
+..............owwwwwwwwwwwwwwwwwwwwwo...........
+.............owwwwwwwwwwwwwwwwwwwwwwwo..........
+..........oooowwwwwwwwwwwwwwwwwwwwwwwo..........
+........oowwwwwwwwwwwwwwwwwwwwwwwwwwwo..........
+.......owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwoo........
+......owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwoo......
+.....owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo.....
+....owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo....
+....owwwwwwwwwwwwwowowwwwwwwowowwwwwwwwwwwwwo...
+....owwwwwwwwwwwwwooowwwwwwwooowwwwwwwwwwwwwo...
+...owwwwwwwwwwwwwooooowwwwwooooowwwwwwwwwwwwo...
+....owwwwwwwwwwwwwooowwwwwwwooowwwwwwwwwwwwwwo..
+....owwwwwwwwwwwwwooowwwwwwwooowwwwwwwwwwwwwo...
+....owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo...
+.....owwwwwkkkkkkwwwwwwwwwwwwwwwkkkkkkwwwwwwo...
+......owwwwkkkkkkwwwwwwwwwwwwwwwkkkkkkwwwwwo....
+.......owwwkkkkkkwwwwwwwwwwwwwwwkkkkkkwwwwo.....
+........oowwwwwwwwwwwoowwwoowwwwwwwwwwwwoo......
+.........owwwwwwwwwwwwooooowwwwwwwwwwwwo........
+..........owwwwwwwwwwwwwwwwwwwwwwwwwwwo.........
+...........owwwwwwwwwwwwwwwwwwwewwwwwo..........
+...........owwwwwwwwwwwwwwwwwweeewwwwo..........
+............owwwwwwwwwwwwwwwwwweeeewo...........
+.............oowwwwwwwwwwwwwwwwwweeeo...........
+......oooooooooowwwwwwwwwwwwwwwweeeo............
+.....oeeeeeeeeeeeeeeeeeeeeeeeeeeeoo.............
+....oeeeeeeeeeeeeeeeeeeeeeeeeeeeo.........o.....
+.....oeeeeeeeeeeeeeeeeeeeeeeeeeo.........oeo....
+......ooooooooooooooooooooooooo.........oeeeo...
+..............ooooooooooooooooooooooooooeeeo....
+.............oeeeeeeeeeeeeeeeeeeeeeeeeeeeoo.....
+............oeeeeeeeeeeeeeeeeeeeeeeeeeeeo.......
+.............oeeeeeeeeeeeeeeeeeeeeeeeeeo........
+..............ooooooooooooooooooooooooo.........
+
+# id: pic_wind
+# size: 32x32
+# legend: .=none o=#20182a w=#fff8e8 k=#f4c09a e=#a8e0ff
+................................
+................................
+................................
+................................
+................................
+................................
+.............owwwwwwoo..........
+............owwwwwwwwwo.........
+..........owwwwwwwwwwwww........
+..........wwwwwwwwwwwwwwo.......
+.........owwwwwwwwwwwwwwwo......
+.......ooowwwwwwwwwwwwwwwo......
+.....owwwwwwwwwwwwwwwwwwwwo.....
+....owwwwwwwwwwwwwwwwwwwwwwo....
+...owwwwwwwwowwwwwwwowwwwwwwwo..
+...owwwwwwwoowwwwwwoowwwwwwwww..
+..owwwwwwwwoowwwwwwoowwwwwwwww..
+...owwwwwwwwwwwwwwwwwwwwwwwwwwo.
+...owwwwkkkwwwowwowwwkkkwwwwww..
+....wwwwkkkwwwwoowwwwkkkkkwwww..
+.....owwkwwwwwwwwwwwwwwkkkwwo...
+......owwwwwwwwwwwwwwwwwwwwo....
+.......owwwwwwwwwwwwwwwwww......
+........wwwwwwwwwwwwwewwwo......
+........owwwwwwwwwwwweeeo.......
+.........owwwwwwwwwwwweeo.......
+....eeeeeeeeeeeeeeeeeeoo........
+...oeeeeeeeeeeeeeeeeee......o...
+....ooooooooooooooooo......oee..
+..........oooooooooooooooooeeo..
+........oeeeeeeeeeeeeeeeeeeo....
+.........oeeeeeeeeeeeeeeeeo.....
+
+# id: fx_wind
+# size: 16x16
+# legend: .=none w=#fff8e8 e=#a8e0ff
+................
+.........w......
+........w.w.....
+.wwwwwwwww......
+..eeee..........
+................
+..............w.
+.............w.w
+.....wwwwwwwwww.
+......eeee......
+................
+.......w........
+......w.w.......
+wwwwwwww........
+.eeee...........
+................
+
+# id: fx_wind#1
+# size: 16x16
+# legend: .=none w=#fff8e8 e=#a8e0ff
+................
+...........w....
+..........w.w...
+...wwwwwwwww....
+....eeee........
+................
+................
+...............w
+.......wwwwwwwww
+........eeee....
+................
+.........w......
+........w.w.....
+..wwwwwwww......
+...eeee.........
+................

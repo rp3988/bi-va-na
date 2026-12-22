@@ -1,0 +1,25 @@
+{
+  "id": "bedroom",
+  "tileset": "bedroom",
+  "rows": [
+    "WWnWWWWnWW",
+    "WBffffSfDW",
+    "WbfffffffW",
+    "WfffRRfffW",
+    "WfffRRffKW",
+    "WffffffffW",
+    "WffffffffW",
+    "WWWWEWWWWW"
+  ],
+  "solid": "WnB",
+  "start": {"at": [2, 2], "dir": "d"},
+  "objects": [
+    {"id": "bed", "at": [1, 2], "kind": "bed"},
+    {"id": "sink", "at": [6, 1], "kind": "sink"},
+    {"id": "wardrobe", "at": [8, 1], "kind": "wardrobe"},
+    {"id": "table", "at": [8, 4], "kind": "table"},
+    {"id": "door", "at": [4, 7], "kind": "door", "requires": ["bed", "wash", "dress", "eat"]}
+  ],
+  "exits": [{"at": [4, 7], "to": "village", "toAt": [4, 5], "opensOnDay": 1}],
+  "npcs": [{"id": "me", "at": [7, 4], "sprite": "me", "talk": {"default": ["am_bye_me"]}}]
+}

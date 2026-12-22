@@ -1,0 +1,36 @@
+{
+  "id": "d003",
+  "week": 1,
+  "title": {"vi": "Đồi cỏ", "en": "The grassy hill"},
+  "weather": "wind",
+  "outfitChoices": ["jacket", "uniform", "raincoat"],
+  "lines": {
+    "weather": "d3_weather",
+    "dress": "dr_d3",
+    "recap": "pm_recap_d3",
+    "intro": "d3_intro",
+    "task": "d3_task",
+    "end": "d3_end"
+  },
+  "letter": {"lines": ["d3_letter"], "slots": ["w_tho_hoi", "w_co_hoi", "w_mo_hoi"], "after": []},
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "hill",
+  "encounter": {
+    "friend": "hoi",
+    "at": [10, 7],
+    "rounds": [
+      {"word": "w_tho_hoi", "options": ["w_tho_hoi", "w_ga_huyen"]},
+      {"word": "w_co_hoi", "options": ["w_co_hoi", "w_ca_sac"]},
+      {"word": "w_ca_sac", "options": ["w_ca_sac", "w_co_hoi"]}
+    ],
+    "shuffle": true
+  },
+  "fixes": [
+    {"slot": "w_tho_hoi", "base": "w_tho", "at": [4, 3], "choices": ["sac", "huyen", "hoi"]},
+    {"slot": "w_co_hoi", "base": "w_co", "at": [7, 6], "choices": ["sac", "huyen", "hoi"]},
+    {"slot": "w_mo_hoi", "base": "w_mo", "at": [7, 3], "choices": ["sac", "huyen", "hoi"]}
+  ],
+  "reply": {"line": "rp_d3", "tiles": ["w_tho_hoi", "w_an", "w_co_hoi"]},
+  "wins": {"sticker": "rabbit", "feeds": 3}
+}

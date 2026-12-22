@@ -1,0 +1,62 @@
+/**
+ * Everything a step needs, in one object. `ui` and `voice` are injected, so the whole day runs in
+ * tests with fakes. `run` is today's state and is not saved; `progress` is.
+ */
+import { nameFor } from './text.js';
+import { praiser } from './tries.js';
+import { totalFeeds, stageFor } from '../state/petGrowth.js';
+
+export function createRun(day, dayNumber, reached = dayNumber) {
+  return {
+    dayId: day.id, dayNumber, reached, jobs: new Set(), outfit: null, colour: null,
+    hatched: !day.special.some((s) => s.do === 'hatchPet'),
+    fixed: new Set(), repliesDone: 0, marks: [], finished: false,
+  };
+}
+
+export function createContext({ content, day, progress, ui, voice, world, save, rng = Math.random }) {
+  const dayNumber = content.curriculum.days.findIndex((d) => d.id === day.id) + 1;
+  const played = content.curriculum.days.map((d, i) => (progress.daysDone.includes(d.id) ? i + 1 : 0));
+  const ctx = {
+    content, day, progress, ui, voice, world, save, rng,
+    run: createRun(day, dayNumber, Math.max(dayNumber, ...played)),
+    praise: praiser(rng),
+
+    vars: () => ({ name: nameFor(progress.gender), color: ctx.run.colour?.line }),
+
+    say: (lineId, extra = {}) => ui.say(lineId, { ...ctx.vars(), ...extra }),
+
+    async sayAll(ids) {
+      for (const id of ids) await ctx.say(id);
+    },
+
+    countStuck() {
+      progress.stuckCounts[day.id] = (progress.stuckCounts[day.id] ?? 0) + 1;
+      save();
+    },
+
+    stage: () => stageFor(content.story.pet.stages, progress.feeds, ctx.run.hatched),
+
+    /** Adds today's feeds. Returns true when the pet reached a new size. */
+    feed() {
+      const before = ctx.stage().id;
+      const earned = ctx.run.fixed.size + ctx.run.repliesDone;
+      progress.feeds = totalFeeds(progress, content.days, day.id, earned);
+      save();
+      return ctx.stage().id !== before;
+    },
+
+    /** What the child is wearing now, for gfx.sprite('kid', ...). */
+    kidLook() {
+      const palette = content.wardrobe.palettes[progress.gender ?? 'boy'];
+      return {
+        gender: progress.gender ?? 'boy',
+        colorHex: ctx.run.colour?.hex ?? palette[0].hex,
+        outfit: ctx.run.outfit?.art ?? null,
+      };
+    },
+
+    friend: (id) => content.story.collection.items.find((item) => item.id === id),
+  };
+  return ctx;
+}

@@ -1,0 +1,25 @@
+{
+  "id": "hilltop",
+  "tileset": "hilltop",
+  "rows": [
+    "sussssussssuss",
+    "cccccccccccccc",
+    "TGGHGGGGGGBGGT",
+    "TGGGGGGvGGGGFT",
+    "TrGGGGGGGGGGvT",
+    "TGgGGvGGGMGGDT",
+    "TFGGPGGGGGGvGT",
+    "TTTTPTTTTTTTTT"
+  ],
+  "solid": "sucTrHBgMD",
+  "start": {"at": [4, 6], "dir": "u"},
+  "objects": [
+    {"id": "sign_la", "at": [10, 3], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_ga", "at": [3, 3], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_co", "at": [3, 5], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_sua", "at": [9, 4], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_vit", "at": [11, 5], "kind": "wordSign", "sprite": "word_sign"}
+  ],
+  "exits": [{"at": [4, 7], "to": "village", "toAt": [10, 1], "opensOnDay": 1}],
+  "npcs": [{"id": "wind", "at": [7, 2], "sprite": "wind", "talk": {"default": ["d6_wind_2"]}}]
+}

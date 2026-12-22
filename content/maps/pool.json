@@ -1,0 +1,28 @@
+{
+  "id": "pool",
+  "tileset": "pool",
+  "rows": [
+    "TTTTTTTTTTTTTT",
+    "TeAAdAAALAAAeT",
+    "TAALAAAAAAdAAT",
+    "TFFFFFQFFFFFFT",
+    "PPPPPGGGGGGGGT",
+    "TGGGPDDDDDDGHT",
+    "TGGGPDWWWWDGGT",
+    "TGGGPDSWWWDGGT",
+    "TGGGPDDDDDDGGT",
+    "TmmmGGGGGGGGGT",
+    "TTTTTTTTTTTTTT"
+  ],
+  "solid": "TFQHmAdLeWS",
+  "safety": {"mustBeSolid": ["A", "d", "L", "e", "W", "S"], "adultNpc": "me"},
+  "start": {"at": [1, 4], "dir": "r"},
+  "objects": [
+    {"id": "hide_spot", "at": [10, 4], "kind": "hideSpot", "sprite": "hidespot"},
+    {"id": "sign_vit", "at": [6, 4], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_ngua", "at": [11, 5], "kind": "wordSign", "sprite": "word_sign"},
+    {"id": "sign_ma", "at": [2, 8], "kind": "wordSign", "sprite": "word_sign"}
+  ],
+  "exits": [{"at": [0, 4], "to": "village", "toAt": [18, 14], "opensOnDay": 1}],
+  "npcs": [{"id": "me", "at": [5, 7], "sprite": "me", "talk": {"default": ["d5_safe"]}}]
+}

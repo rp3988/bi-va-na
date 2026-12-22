@@ -1,0 +1,239 @@
+# id: chest
+# size: 16x16
+# legend: .=none o=#20182a l=#c9945a n=#8a5a2a y=#ffd23f N=#5a3010
+................
+................
+...oooooooooo...
+..ollllllllllo..
+..ollllllllllo..
+..ollllllllllo..
+.onnnnnnnnnnnno.
+.onnnnnyynnnnno.
+.oNNNNNyyNNNNNo.
+.onnnnnyynnnnno.
+.onnnnnyynnnnno.
+.onnnnnnnnnnnno.
+.onnnnnnnnnnnno.
+.onnnnnnnnnnnno.
+..oooooooooooo..
+................
+
+# id: sign
+# size: 16x16
+# legend: .=none o=#20182a l=#c9945a N=#5a3010 n=#8a5a2a
+................
+................
+..oooooooooooo..
+.ollllllllllllo.
+.ollllllllllllo.
+.ollNNNNNNNNllo.
+.ollllllllllllo.
+.ollNNNNNNllllo.
+.ollllllllllllo.
+.ollllllllllllo.
+..ooooonnooooo..
+......onno......
+......onno......
+......onno......
+......onno......
+.......oo.......
+
+# id: word_sign
+# size: 16x16
+# legend: .=none o=#20182a w=#fff8e8 n=#8a5a2a
+................
+.oooooooooooooo.
+owwwwwwwwwwwwwwo
+owwwwwwwwwwwwwwo
+owwwwwwwwwwwwwwo
+owwwwwwwwwwwwwwo
+owwwooowwooowwwo
+owwwwwwwwwwwwwwo
+owwwwwwwwwwwwwwo
+owwwwwwwwwwwwwwo
+owwwwwwwwwwwwwwo
+.oooooonnoooooo.
+......onno......
+......onno......
+......onno......
+.......oo.......
+
+# id: swallow
+# size: 16x16
+# legend: .=none o=#20182a m=#2b3a6a w=#fff8e8 O=#f28c28 q=#e2463b
+........o.......
+.o.....omo......
+.oo....ommo.....
+.ooo...ommmo....
+..oooo.ommmooo..
+..oooooommooooo.
+...oooooooooowoo
+....ooooooooooOO
+.....ooooooooqoo
+oo....ooooqqqqo.
+.oooooooowwwwwo.
+...ooooowwwwwwo.
+..ooo.owwwwwwo..
+.ooo...owwwwo...
+oo......owwo....
+.........oo.....
+
+# id: swallow#1
+# size: 16x16
+# legend: .=none o=#20182a w=#fff8e8 O=#f28c28 q=#e2463b m=#2b3a6a
+................
+................
+................
+................
+................
+..........oooo..
+.........oooowoo
+oo..oooooooooOOO
+.oooooooooooqooo
+...oooooooqqqqo.
+.oooommmmwwwwwo.
+oo..ommmmwwwwwo.
+....ommmowwwwo..
+...ommmo.oooo...
+...ommo.........
+....oo..........
+
+# id: gate_closed
+# size: 16x16
+# legend: .=none o=#20182a m=#2b3a6a w=#fff8e8 y=#ffd23f l=#c9945a n=#8a5a2a
+......oooo......
+.....mmmmmmm....
+.....mwwmmmmmmy.
+..oo.mwwwwwmmm..
+.ollommmmmmmllo.
+ollllollllollllo
+ollllollllollllo
+ollllollllollllo
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+ollllollllollllo
+ollllollllollllo
+nnnnnnnnnnnnnnnn
+ollllollllollllo
+ollllollllollllo
+.oooo.oooo.oooo.
+
+# id: gate_rain
+# size: 16x16
+# legend: .=none a=#4aa8e8 o=#20182a l=#c9945a n=#8a5a2a
+.........a......
+...a.....a......
+...a.........a..
+..oo..aoo...oa..
+.ollo.allo.ollo.
+ollllollllollllo
+ollllollllollllo
+ollllollllollllo
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+ollllollllollllo
+ollllollllollllo
+nnnnnnnnnnnnnnnn
+ollllollllollllo
+ollllollllollllo
+.oooo.oooo.oooo.
+
+# id: gate_open
+# size: 16x16
+# legend: .=none o=#20182a n=#8a5a2a
+................
+................
+................
+.ooo........ooo.
+onnno......onnno
+onnno......onnno
+onnno......onnno
+onnno......onnno
+onnno......onnno
+onnno......onnno
+onnno......onnno
+onnno......onnno
+onnno......onnno
+onnno......onnno
+onnno......onnno
+.ooo........ooo.
+
+# id: hidespot
+# size: 16x16
+# legend: .=none w=#fff8e8 o=#20182a t=#2f8a3a
+................
+................
+..............w.
+.w..............
+..o.....o.......
+.oto...oto......
+.oto...oto...o..
+.oto..otto..oto.
+.otto.ottto.oto.
+.otto.ottto.oto.
+.ottoottttootto.
+.otttotttttotto.
+.otttotttttotto.
+.otttttttttttto.
+.otttttttttttto.
+..oooooooooooo..
+
+# id: hidespot#1
+# size: 16x16
+# legend: .=none w=#fff8e8 o=#20182a t=#2f8a3a
+................
+................
+.............w..
+..w.............
+....o.....o.....
+...oto...oto....
+...oto...oto....
+...otto..otto...
+...otto..otto...
+..ottttootttto..
+..ottttootttto..
+..ottttootttto..
+..otttttottttto.
+.otttttttttttto.
+.otttttttttttto.
+..oooooooooooo..
+
+# id: fish
+# size: 16x16
+# legend: .=none o=#20182a O=#f28c28 Q=#c8641a
+................
+................
+................
+................
+................
+................
+.....oooo.....o.
+...ooOOOOoo..oQo
+..oOOOOOOOOooQQo
+.oOOoOOOOOOOQQQo
+.oOOOOOOOOQQQQQo
+.oOOOOOOOOOOQQQo
+..oOOOOOOOOooQQo
+...ooOOOOoo..oQo
+.....oooo.....o.
+................
+
+# id: fish_fixed
+# size: 16x16
+# legend: .=none q=#e2463b o=#20182a O=#f28c28 Q=#c8641a
+................
+........qq......
+.......qqq......
+......qqq.......
+......qq........
+................
+.....oooo.....o.
+...ooOOOOoo..oQo
+..oOOOOOOOOooQQo
+.oOOoOOOOOOOQQQo
+.oOOOOOOOOQQQQQo
+.oOOOOOOOOOOQQQo
+..oOOOOOOOOooQQo
+...ooOOOOoo..oQo
+.....oooo.....o.
+................

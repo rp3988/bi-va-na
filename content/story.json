@@ -1,0 +1,28 @@
+{
+  "pet": {
+    "id": "pet1",
+    "nameLine": null,
+    "stages": [
+      {"id": "egg", "minFeeds": -1, "sprite": "pet_egg"},
+      {"id": "hatchling", "minFeeds": 0, "sprite": "pet_hatch"},
+      {"id": "small", "minFeeds": 5, "sprite": "pet_small"},
+      {"id": "baby", "minFeeds": 13, "sprite": "pet_baby"},
+      {"id": "winged", "minFeeds": 25, "sprite": "pet_winged"}
+    ]
+  },
+  "collection": {
+    "id": "book1",
+    "titleLine": "ui_book",
+    "items": [
+      {"id": "sac", "sprite": "friend_vut", "hiLine": "f_sac_hi", "joinLine": "f_sac_join", "mark": "́", "name": {"vi": "Vút", "en": "Zoomy"}},
+      {"id": "huyen", "sprite": "friend_lan", "hiLine": "f_huyen_hi", "joinLine": "f_huyen_join", "mark": "̀", "name": {"vi": "Lăn", "en": "Slidey"}},
+      {"id": "hoi", "sprite": "friend_moc", "hiLine": "f_hoi_hi", "joinLine": "f_hoi_join", "mark": "̉", "name": {"vi": "Móc", "en": "Hooky"}},
+      {"id": "nga", "sprite": "friend_song", "hiLine": "f_nga_hi", "joinLine": "f_nga_join", "mark": "̃", "name": {"vi": "Sóng", "en": "Wavy"}},
+      {"id": "nang", "sprite": "friend_cham", "hiLine": "f_nang_hi", "joinLine": "f_nang_join", "mark": "̣", "name": {"vi": "Chấm", "en": "Dotty"}},
+      {"id": "gio", "sprite": "wind", "hiLine": "d6_wind_3", "joinLine": "f_gio_join", "mark": null, "name": {"vi": "Gió", "en": "the Wind"}, "kind": "page"},
+      {"id": "heodat", "sprite": "pic_heodat", "hiLine": "d7_gift_rong", "joinLine": "f_heodat_join", "mark": null, "kind": "page", "name": {"vi": "Heo đất", "en": "Piggy bank"}}
+    ]
+  },
+  "letters": {"speaker": "BA", "boxLine": "ui_letters"},
+  "speakers": {"ME": "Mẹ", "BA": "Bà", "GIO": "Gió", "RONG": "Rồng Con", "HAT": "Bạn Mũ", "NPC": "Cô bác"}
+}

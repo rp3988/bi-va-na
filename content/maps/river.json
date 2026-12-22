@@ -1,0 +1,29 @@
+{
+  "id": "river",
+  "tileset": "river",
+  "rows": [
+    "TTTTTPTTTTTTTT",
+    "TGGGGPGGGGGFGT",
+    "TGFGGPGGGGGGGT",
+    "TGGGGPPGGGgggT",
+    "TGGGGGPGGGgggT",
+    "TTGGGGPGGGGGGT",
+    "TGGGGPPGGGGGGT",
+    "TGGGGPGGGGGFGT",
+    "TGGggggggGGGGT",
+    "TGGgggggGgGGGT",
+    "TGGGGGGGGGGGGT",
+    "TkkkkkkkkkkkkT",
+    "TAAAAAAiAAAAAT",
+    "TAAAAAAAAAAAAT",
+    "TTTTTTTTTTTTTT"
+  ],
+  "solid": "TAi",
+  "start": {"at": [5, 0], "dir": "d"},
+  "objects": [
+    {"id": "hide_spot", "at": [6, 9], "kind": "hideSpot", "sprite": "hidespot"},
+    {"id": "sign_fish", "at": [6, 11], "kind": "wordSign", "sprite": "word_sign"}
+  ],
+  "exits": [],
+  "npcs": []
+}

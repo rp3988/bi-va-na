@@ -1,0 +1,31 @@
+{
+  "id": "d007",
+  "week": 1,
+  "title": {"vi": "Sinh nhật bà", "en": "Grandma's birthday"},
+  "weather": "party",
+  "outfitChoices": ["party", "raincoat", "uniform"],
+  "lines": {
+    "weather": "d7_weather",
+    "dress": "dr_d7",
+    "recap": "pm_recap_d7",
+    "intro": "d7_intro",
+    "end": ["d7_end", "rg_big"]
+  },
+  "letter": {"lines": ["d7_letter"], "slots": [], "after": []},
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "garden",
+  "encounter": null,
+  "talks": [
+    {"npc": "neighbour_a", "lines": ["d7_kid"], "when": "beforeFixes"},
+    {"npc": "swallow_gift", "lines": ["d7_gift", "d7_gift_ba", "d7_gift_rong"], "when": "afterFixes"}
+  ],
+  "joinCollection": "heodat",
+  "fixes": [],
+  "replies": [
+    {"line": "rp_d7a", "tiles": ["w_be_sac", "w_an", "w_ca_sac"]},
+    {"line": "rp_d7b", "tiles": ["w_ba_huyen", "w_oi", "w_con", "w_yeu", "w_ba_huyen"]}
+  ],
+  "bedtimeExtra": ["d7_ba_1", "d7_ba_2"],
+  "wins": {"sticker": "cake", "feeds": 2}
+}

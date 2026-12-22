@@ -1,0 +1,427 @@
+# id: school/G
+# size: 16x16
+# legend: G=#7cc46a d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGdGGGGGGGGGGG
+GGGdGdGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGdGGG
+GGGGGGGGGGGdGdGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: school/P
+# size: 16x16
+# legend: s=#e8d29a l=#c9945a
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssslssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+sssssssssslsssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+sssssslsssssssss
+ssssssssssssslss
+ssssssssssssssss
+ssssssssssssssss
+
+# id: school/T
+# size: 16x16
+# legend: G=#7cc46a o=#20182a t=#2f8a3a g=#3aa35b d=#5aa84e n=#8a5a2a
+GGGGGGooooGGGGGG
+GGGGoottttooGGGG
+GGGottttttttoGGG
+GGotggggtttttoGG
+GottggggttttttoG
+GottggggttttttoG
+GottggggttttttoG
+GottttttttttttoG
+GottttttttttttoG
+GottttttttttttoG
+GGottttttttttoGG
+GGGottttttttodGG
+GGGGoottttooGGGG
+GGGGGGooooGGGGGG
+GGGGGGnnnnGGGGGG
+GGGGGGnnnnGGGGGG
+
+# id: school/g
+# size: 16x16
+# legend: d=#5aa84e t=#2f8a3a
+dddddddddddddddd
+dddddddddddddddd
+ddtdddddddtddddd
+ddtdddddddtddddd
+dtdtdddddtdtdddd
+dtdtdddddtdtdddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+ddddddtdddddddtd
+ddddddtdddddddtd
+dddddtdtdddddtdt
+dddddtdtdddddtdt
+dddddddddddddddd
+dddddddddddddddd
+
+# id: school/F
+# size: 16x16
+# legend: G=#7cc46a w=#fff8e8 O=#f28c28 y=#ffd23f d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGwGGGGGGGGGGG
+GGGwOwGGGGGGGGGG
+GGGGwGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGyGGGG
+GGGGGGGGGGyOyGGG
+GGGGGGGGGGGyGdGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+
+# id: school/r
+# size: 16x16
+# legend: q=#e2463b r=#c83a3a N=#5a3010
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+rrrrrrrrrrrrrrrr
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+rrrrrrrrrrrrrrrr
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+rrrrrrrrrrrrrrrr
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq
+NNNNNNNNNNNNNNNN
+
+# id: school/H
+# size: 16x16
+# legend: c=#f2e6c8 l=#c9945a
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+llllllllllllllll
+
+# id: school/h
+# size: 16x16
+# legend: c=#f2e6c8 n=#8a5a2a e=#a8e0ff l=#c9945a
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccnnnnnnnnnnccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccneeenneeenccc
+cccnnnnnnnnnnccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+llllllllllllllll
+
+# id: school/X
+# size: 16x16
+# legend: c=#f2e6c8 N=#5a3010 n=#8a5a2a y=#ffd23f l=#c9945a
+cccccccccccccccc
+ccNNNNNNNNNNNNcc
+ccNnnnnnnnnnnNcc
+ccNnnnnnnnnnnNcc
+ccNnnnnnnnnnnNcc
+ccNnnnnnnnnnnNcc
+ccNnnnnnnnnnnNcc
+ccNnnnnnnnnnnNcc
+ccNnnnnnnnnnnNcc
+ccNnnnynnynnnNcc
+ccNnnnnnnnnnnNcc
+ccNnnnnnnnnnnNcc
+ccNnnnnnnnnnnNcc
+ccNnnnnnnnnnnNcc
+ccNnnnnnnnnnnNcc
+llNnnnnnnnnnnNll
+
+# id: school/f
+# size: 16x16
+# legend: G=#7cc46a z=#9aa4ae O=#f28c28 d=#5aa84e
+GGGGGGGGGGGGGGGG
+GGGGGzzGGGGGGGGG
+GGGGGzzOOOGGGGGG
+GGGGdzzOOOOOGGGG
+GGGdGzzOOOOOOOGG
+GGGGGzzOOOOOOOGG
+GGGGGzzOOOOOGGGG
+GGGGGzzOOOGGGGGG
+GGGGGzzGGGGGGGGG
+GGGGGzzGGGGGGGGG
+GGGGGzzGGGGGdGGG
+GGGGGzzGGGGdGdGG
+GGGGGzzGGGGGGGGG
+GGGGGzzGGGGGGGGG
+GGGGGzzGGGGGGGGG
+GGGGGzzGGGGGGGGG
+
+# id: school/m
+# size: 16x16
+# legend: G=#7cc46a o=#20182a w=#fff8e8 q=#e2463b n=#8a5a2a O=#f28c28 N=#5a3010 l=#c9945a
+GooooooooooooooG
+owqqwwqqwwqqwwqo
+owqqwwqqwwqqwwqo
+owqqwwqqwwqqwwqo
+onnoooooooooonno
+onnoGooooooGonno
+onnooOOOOOOoonno
+onnooOOOOOOoonno
+onnOOOOOOOOOOnno
+oNNNNNNNNNNNNNNo
+ollllllllllllllo
+ollllllllllllllo
+ollllllllllllllo
+ollllllllllllllo
+ollllllllllllllo
+GooooooooooooooG
+
+# id: school/k
+# size: 16x16
+# legend: G=#7cc46a o=#20182a w=#fff8e8 q=#e2463b n=#8a5a2a u=#2f7de1 N=#5a3010 l=#c9945a
+GooooooooooooooG
+owqqwwqqwwqqwwqo
+owqqwwqqwwqqwwqo
+owqqwwqqwwqqwwqo
+onnoowoooowoonno
+onnowwwoowwwonno
+onnouuuoouuuonno
+onnowwwoowwwonno
+onnowwwoowwwonno
+oNNNNNNNNNNNNNNo
+ollllllllllllllo
+ollllllllllllllo
+ollllllllllllllo
+ollllllllllllllo
+ollllllllllllllo
+GooooooooooooooG
+
+# id: school/u
+# size: 16x16
+# legend: G=#7cc46a o=#20182a w=#fff8e8 q=#e2463b n=#8a5a2a u=#2f7de1 N=#5a3010 l=#c9945a
+GooooooooooooooG
+owqqwwqqwwqqwwqo
+owqqwwqqwwqqwwqo
+owqqwwqqwwqqwwqo
+onnooooowwwwwnno
+onnoowwwwoooonno
+onnoouuuuuuoonno
+onnoouuuuuuoonno
+onnoouuuuuuoonno
+oNNNNNNNNNNNNNNo
+ollllllllllllllo
+ollllllllllllllo
+ollllllllllllllo
+ollllllllllllllo
+ollllllllllllllo
+GooooooooooooooG
+
+# id: teacher
+# size: 16x16
+# legend: .=none j=#1a1010 o=#20182a k=#f4c09a N=#5a3010 r=#c83a3a w=#fff8e8 m=#2b3a6a
+......jjjj......
+.....ojjjjo.....
+....ojjjjjjo....
+...ojjjjjjjjo...
+...ojjjjjjjjo...
+...ojkkkkkkjo...
+...oNkokkokNo...
+...okkkkkkkko...
+....okkrrkko....
+.....oooooo.....
+...owwwwwwwwo...
+..okwwwwwwwwko..
+...owwwwwwwwo...
+....ommmmmmo....
+....ommoommo....
+....ooo..ooo....
+
+# id: seller
+# size: 16x16
+# legend: .=none q=#e2463b o=#20182a h=#3a2418 k=#f4c09a r=#c83a3a g=#3aa35b w=#fff8e8 z=#9aa4ae n=#8a5a2a
+................
+...qqqqqqqqqq...
+...qqqqqqqqqq...
+...ohhhhhhhho...
+...ohhhhhhhho...
+...ohkkkkkkho...
+...okkokkokko...
+...okkkkkkkko...
+....okkrrkko....
+.....oooooo.....
+...ogwwwwwwgo...
+..okgwwzzwwgko..
+...ogwwwwwwgo...
+....owwwwwwo....
+....onnoonno....
+....ooo..ooo....
+
+# id: pic_hat
+# size: 32x32
+# legend: .=none o=#20182a Q=#c8641a O=#f28c28
+................................
+................................
+................................
+................o...............
+...............oQo..............
+..............oQQQo.............
+............ooQQQQQoo...........
+..........ooOOOQQQOOOoo.........
+.........oOOOOOOQOOOOOOo........
+........oOOOOOQQOQQOOOOOo.......
+.......oOOOOOQQOOOQQOOOOOo......
+......oOOOOOQOOOOOOOQOOOOOo.....
+......oOOOOQQOOOOOOOQQOOOOo.....
+.....oOOOOOQOOOOOOOOOQOOOOOo....
+.....oOOOOQOOOOOOOOOOOQOOOOo....
+.....oOOOOQOOOOOOOOOOOQOOOOo....
+.....oOOOOQOOOOOOOOOOOQOOOOo....
+....oOOOOQOOOOOOOOOOOOOQOOOOo...
+.....oOOOQOOOOOOOOOOOOOQOOOoooo.
+....oQQQQQQQQQQQQQQQQQQQQQQQQQQo
+....oQQQQQQQQQQQQQQQQQQQQQQQQQQo
+....oQQQQQQQQQQQQQQQQQQQQQQQQQQo
+....oQQQQQQQQQQQQQQQQQQQQQQQQQQo
+....oQQQQQQQQQQQQQQQQQQQQQQQQoo.
+.....oooooooooooooooooooooooo...
+................................
+................................
+................................
+................................
+................................
+................................
+................................
+
+# id: pic_milk
+# size: 32x32
+# legend: .=none u=#2f7de1 o=#20182a w=#fff8e8 e=#a8e0ff
+................................
+................................
+........uuuuuu..................
+.......ouuuuuu..................
+.......owwwwwwo.................
+......owwwwwwwwo................
+......owwwwwwwwo................
+.....owwwwwwwwwwo...............
+.....owwwwwwwwwwo...............
+....owwwwwwwwwwwwo..............
+...owwwwwwwwwwwwwwo.............
+...owwwwwwwwwwwwwwo.............
+...owwwwwwwwwwwwwwo.............
+...owwwwwwwwwwwwwwo.ooooooooo...
+...owwwwwwwwwwwwwwooeeeeeeeeeo..
+...owwwwwwwwwwwwwwo.oeeeeeeeeo..
+...ouuuuuuuuuuuuuuo.oeeeeeeeeo..
+...ouuuuuuwwuuuuuuo.oeeeeeeeeo..
+...ouuuuuwwwwuuuuuo.owwwwwwwwo..
+...ouuuuuwwwwuuuuuo.owwwwwwwwo..
+...ouuuuuwwwwuuuuuo.owwwwwwwwo..
+...ouuuuuwwwwuuuuuo.owwwwwwwwo..
+...ouuuuuuwwuuuuuuo.owwwwwwwwo..
+...ouuuuuuuuuuuuuuo.owwwwwwwwo..
+...owwwwwwwwwwwwwwo.owwwwwwwwo..
+...owwwwwwwwwwwwwwo.owwwwwwwwo..
+...owwwwwwwwwwwwwwo.owwwwwwwwo..
+...owwwwwwwwwwwwwwo.owwwwwwwwo..
+...owwwwwwwwwwwwwwo.owwwwwwwwo..
+...owwwwwwwwwwwwwwo..oooooooo...
+....oooooooooooooo..............
+................................
+
+# id: pic_chopsticks
+# size: 32x32
+# legend: .=none o=#20182a l=#c9945a w=#fff8e8 u=#2f7de1
+..........................o.....
+.........................olo....
+.......................oolllo...
+......................oolllo....
+.....................ollllo...o.
+....................ollloo..oolo
+..................oollloo..oolll
+.................oolllo...ollllo
+................ollllo..oollloo.
+...............ollloo..oollloo..
+.............oollloo..ollllo....
+............oolllo..oollloo.....
+...........ollllo..olllloo......
+..........ollloo.oollllo........
+........oollloo.oollloo.........
+.......oolllo..ollllo...........
+......ollllo.oollloo............
+.....ollloo.oollloo.............
+....ollloooollllooooooooooo.....
+.....olowwollloowwwwwwwwwwwo....
+....ooowwwwoloowwwwwwwwwwwwo....
+...ouuwwwwwwowwwwwwwwwwwwwwuo...
+....ouuuuuuuuuuuuuuuuuuuuuuuo...
+....ouuuuuuuuuuuuuuuuuuuuuuo....
+.....ouuuuuuuuuuuuuuuuuuuuuo....
+.....ouuuwwwwwwwwwwwwwwwuuo.....
+......ouuuuuuuuuuuuuuuuuuuo.....
+......ouuuuuuuuuuuuuuuuuuo......
+.......ouuuuuuuuuuuuuuuuuo......
+........ooooooooooooooooo.......
+................................
+................................
+
+# id: gate_school
+# size: 16x16
+# legend: .=none u=#2f7de1 o=#20182a w=#fff8e8 l=#c9945a n=#8a5a2a
+....uuuoouuu....
+....uwwoowwu....
+....uwwoowwu....
+..oouuuoouuuoo..
+.ollo.ollo.ollo.
+ollllollllollllo
+ollllollllollllo
+ollllollllollllo
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+ollllollllollllo
+ollllollllollllo
+nnnnnnnnnnnnnnnn
+ollllollllollllo
+ollllollllollllo
+.oooo.oooo.oooo.

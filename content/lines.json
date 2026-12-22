@@ -1,0 +1,1372 @@
+{
+  "am_bed": {
+    "who": "NAR",
+    "vi": "{name} gấp chăn.",
+    "en": "{name} folds the blanket.",
+    "vars": [
+      "name"
+    ]
+  },
+  "am_bed_prompt": {
+    "who": "ME",
+    "vi": "Con gấp chăn nhé. Đi đến cái giường.",
+    "en": "Fold your blanket. Go to the bed.",
+    "vars": []
+  },
+  "am_bye_me": {
+    "who": "ME",
+    "vi": "Đi chơi vui nhé, con!",
+    "en": "Have fun, sweetie!",
+    "vars": []
+  },
+  "am_color_prompt": {
+    "who": "ME",
+    "vi": "Con thích màu nào?",
+    "en": "Which colour do you like?",
+    "vars": []
+  },
+  "am_door_locked": {
+    "who": "ME",
+    "vi": "Con làm xong việc buổi sáng đã nhé!",
+    "en": "Finish your morning jobs first!",
+    "vars": []
+  },
+  "am_dress_prompt": {
+    "who": "ME",
+    "vi": "Hôm nay con mặc gì? Mở tủ quần áo nhé.",
+    "en": "What will you wear today? Open the wardrobe.",
+    "vars": []
+  },
+  "am_eat": {
+    "who": "NAR",
+    "vi": "{name} ăn sáng.",
+    "en": "{name} eats breakfast.",
+    "vars": [
+      "name"
+    ]
+  },
+  "am_eat_prompt": {
+    "who": "ME",
+    "vi": "Ăn sáng nào! Đến bàn với mẹ.",
+    "en": "Breakfast time! Come to the table.",
+    "vars": []
+  },
+  "am_face": {
+    "who": "NAR",
+    "vi": "{name} rửa mặt.",
+    "en": "{name} washes face.",
+    "vars": [
+      "name"
+    ]
+  },
+  "am_go": {
+    "who": "NAR",
+    "vi": "Đi thôi!",
+    "en": "Let's go!",
+    "vars": []
+  },
+  "am_kid_bye": {
+    "who": "KID",
+    "vi": "Con chào mẹ!",
+    "en": "Bye, Mom!",
+    "vars": []
+  },
+  "am_kid_yes": {
+    "who": "KID",
+    "vi": "Dạ!",
+    "en": "Okay!",
+    "vars": []
+  },
+  "am_letter": {
+    "who": "ME",
+    "vi": "Có thư của bà nè! Chim én mang tới đó.",
+    "en": "A letter from Grandma! The swallow brought it.",
+    "vars": []
+  },
+  "am_teeth": {
+    "who": "NAR",
+    "vi": "{name} đánh răng.",
+    "en": "{name} brushes teeth.",
+    "vars": [
+      "name"
+    ]
+  },
+  "am_teeth_prompt": {
+    "who": "ME",
+    "vi": "Đánh răng, rửa mặt nào! Đi đến bồn rửa.",
+    "en": "Brush and wash! Go to the sink.",
+    "vars": []
+  },
+  "am_wake": {
+    "who": "NAR",
+    "vi": "{name} thức dậy.",
+    "en": "{name} wakes up.",
+    "vars": [
+      "name"
+    ]
+  },
+  "am_wake_me": {
+    "who": "ME",
+    "vi": "Con ơi, dậy thôi! Trời sáng rồi.",
+    "en": "Wake up, sweetie! It's morning.",
+    "vars": []
+  },
+  "c_blue": {
+    "who": "NAR",
+    "vi": "xanh dương",
+    "en": "blue",
+    "vars": []
+  },
+  "c_green": {
+    "who": "NAR",
+    "vi": "xanh lá",
+    "en": "green",
+    "vars": []
+  },
+  "c_pink": {
+    "who": "NAR",
+    "vi": "hồng",
+    "en": "pink",
+    "vars": []
+  },
+  "c_purple": {
+    "who": "NAR",
+    "vi": "tím",
+    "en": "purple",
+    "vars": []
+  },
+  "c_red": {
+    "who": "NAR",
+    "vi": "đỏ",
+    "en": "red",
+    "vars": []
+  },
+  "c_yellow": {
+    "who": "NAR",
+    "vi": "vàng",
+    "en": "yellow",
+    "vars": []
+  },
+  "d1_end": {
+    "who": "NAR",
+    "vi": "Giỏi lắm, {name}! Chữ \"cá\" có mũ rồi.",
+    "en": "Great job, {name}! The fish word has its hat back.",
+    "vars": [
+      "name"
+    ]
+  },
+  "d1_hint": {
+    "who": "NAR",
+    "vi": "Đường ven sông ướt lắm. Mặc gì để không bị ướt?",
+    "en": "The river path is very wet. What keeps you dry?",
+    "vars": []
+  },
+  "d1_intro": {
+    "who": "NAR",
+    "vi": "Mình ra bờ sông nhé.",
+    "en": "Let's go to the river.",
+    "vars": []
+  },
+  "d1_letter_1": {
+    "who": "BA",
+    "vi": "Con yêu, bà gửi con quả trứng rồng.",
+    "en": "My dear, I'm sending you a dragon egg.",
+    "vars": []
+  },
+  "d1_letter_2": {
+    "who": "BA",
+    "vi": "Rồng con ăn chữ để lớn. Mỗi ngày bà sẽ viết thư cho con.",
+    "en": "Baby dragons eat words to grow. I will write you a letter every day.",
+    "vars": []
+  },
+  "d1_letter_3": {
+    "who": "BA",
+    "vi": "Bà thương con. Con cá ở sông cũng nhớ con.",
+    "en": "I love you. The fish in the river misses you too.",
+    "vars": []
+  },
+  "d1_task": {
+    "who": "NAR",
+    "vi": "Chữ \"cá\" trong thư mất mũ. Tìm bạn Mũ trong bụi cỏ nhé!",
+    "en": "The word for fish lost its hat. Find a hat friend in the tall grass!",
+    "vars": []
+  },
+  "d1_weather": {
+    "who": "ME",
+    "vi": "Ôi, trời mưa rồi!",
+    "en": "Oh, it's raining!",
+    "vars": []
+  },
+  "d1_wind": {
+    "who": "NAR",
+    "vi": "Ôi! Gió thổi bay mũ của các chữ trong thư!",
+    "en": "Oh! The wind blew the hats off the words in the letter!",
+    "vars": []
+  },
+  "d2_end": {
+    "who": "NAR",
+    "vi": "Ba chữ có mũ rồi!",
+    "en": "Three words have their hats back!",
+    "vars": []
+  },
+  "d2_hint": {
+    "who": "NPC",
+    "vi": "Nắng lắm cháu ơi. Cái gì che đầu nhỉ?",
+    "en": "It's so sunny. What covers your head?",
+    "vars": []
+  },
+  "d2_intro": {
+    "who": "NAR",
+    "vi": "Ra cánh đồng lúa nào!",
+    "en": "Let's go to the rice field!",
+    "vars": []
+  },
+  "d2_letter": {
+    "who": "BA",
+    "vi": "Con yêu, ở quê bà có con gà, con bò và nhiều lá xanh.",
+    "en": "My dear, where I live there is a chicken, a cow and lots of green leaves.",
+    "vars": []
+  },
+  "d2_task": {
+    "who": "NAR",
+    "vi": "Gà, bò và lá mất mũ. Nghe xem: mũ đi lên hay đi xuống?",
+    "en": "The chicken, cow and leaf words lost their hats. Listen: up or down?",
+    "vars": []
+  },
+  "d2_weather": {
+    "who": "ME",
+    "vi": "Trời nắng to quá!",
+    "en": "It's very sunny!",
+    "vars": []
+  },
+  "d3_end": {
+    "who": "NAR",
+    "vi": "Ba chữ có mũ rồi!",
+    "en": "Three words have their hats back!",
+    "vars": []
+  },
+  "d3_hint": {
+    "who": "NAR",
+    "vi": "Trên đồi lạnh lắm. Mặc gì cho ấm?",
+    "en": "It's cold on the hill. What keeps you warm?",
+    "vars": []
+  },
+  "d3_intro": {
+    "who": "NAR",
+    "vi": "Lên đồi cỏ nào!",
+    "en": "Let's go up the grassy hill!",
+    "vars": []
+  },
+  "d3_letter": {
+    "who": "BA",
+    "vi": "Con yêu, hôm nay bà thấy con thỏ ăn cỏ, và một con chim có cái mỏ nhỏ.",
+    "en": "My dear, today I saw a rabbit eating grass, and a bird with a little beak.",
+    "vars": []
+  },
+  "d3_task": {
+    "who": "NAR",
+    "vi": "Thỏ, cỏ và mỏ cần mũ cong như cái móc.",
+    "en": "The rabbit, grass and beak words need the hook hat.",
+    "vars": []
+  },
+  "d3_weather": {
+    "who": "ME",
+    "vi": "Hôm nay gió lạnh!",
+    "en": "The wind is cold today!",
+    "vars": []
+  },
+  "d4_end": {
+    "who": "NAR",
+    "vi": "Ba chữ có mũ rồi!",
+    "en": "Three words have their hats back!",
+    "vars": []
+  },
+  "d4_hint": {
+    "who": "NPC",
+    "vi": "Chào con! Đi học thì mặc gì con nhỉ?",
+    "en": "Hello! What do we wear to school?",
+    "vars": []
+  },
+  "d4_intro": {
+    "who": "NAR",
+    "vi": "Tan học, mình đi chợ nhé.",
+    "en": "After school, let's go to the market.",
+    "vars": []
+  },
+  "d4_letter": {
+    "who": "BA",
+    "vi": "Con yêu, bà đi chợ mua sữa, mua đũa, và mua cho con một cái mũ.",
+    "en": "My dear, I went to the market for milk and chopsticks, and a hat for you.",
+    "vars": []
+  },
+  "d4_task": {
+    "who": "NAR",
+    "vi": "Mũ, sữa và đũa cần mũ lượn như con sóng.",
+    "en": "The hat, milk and chopsticks words need the wavy hat.",
+    "vars": []
+  },
+  "d4_weather": {
+    "who": "ME",
+    "vi": "Hôm nay con đi học!",
+    "en": "Today is a school day!",
+    "vars": []
+  },
+  "d5_end": {
+    "who": "NAR",
+    "vi": "Đủ năm bạn Mũ rồi!",
+    "en": "All five hat friends are here!",
+    "vars": []
+  },
+  "d5_hint": {
+    "who": "NAR",
+    "vi": "Đi bơi thì mặc gì con?",
+    "en": "What do we wear to go swimming?",
+    "vars": []
+  },
+  "d5_intro": {
+    "who": "NAR",
+    "vi": "Mình ghé ao vịt nào.",
+    "en": "Let's visit the duck pond.",
+    "vars": []
+  },
+  "d5_letter": {
+    "who": "BA",
+    "vi": "Con yêu, ao nhà bà có đàn vịt. Ngoài đồng có con ngựa và cây mạ xanh.",
+    "en": "My dear, there are ducks in my pond. In the field there is a horse and green rice seedlings.",
+    "vars": []
+  },
+  "d5_safe": {
+    "who": "ME",
+    "vi": "Nhớ nhé: con chỉ xuống nước khi có người lớn.",
+    "en": "Remember: only go in the water with a grown-up.",
+    "vars": []
+  },
+  "d5_task": {
+    "who": "NAR",
+    "vi": "Vịt, ngựa và mạ cần một chấm nhỏ ở dưới.",
+    "en": "The duck, horse and seedling words need the little dot underneath.",
+    "vars": []
+  },
+  "d5_weather": {
+    "who": "ME",
+    "vi": "Trời nóng quá! Hôm nay mẹ dẫn con đi tắm ở hồ bơi cạnh ao vịt.",
+    "en": "It's so hot! Today Mom is taking you to the pool by the duck pond.",
+    "vars": []
+  },
+  "d6_end": {
+    "who": "NAR",
+    "vi": "Thư của bà có đủ mũ rồi!",
+    "en": "Grandma's letters have all their hats back!",
+    "vars": []
+  },
+  "d6_hint": {
+    "who": "NAR",
+    "vi": "Gió lạnh lắm. Mặc gì cho ấm nào?",
+    "en": "The wind is cold. What keeps you warm?",
+    "vars": []
+  },
+  "d6_intro": {
+    "who": "NAR",
+    "vi": "Lên đỉnh đồi gặp bạn Gió nhé.",
+    "en": "Let's go up the hilltop to meet the Wind.",
+    "vars": []
+  },
+  "d6_letter": {
+    "who": "BA",
+    "vi": "Con yêu, gió có thổi mạnh không? Bà nhớ con.",
+    "en": "My dear, is the wind blowing hard? I miss you.",
+    "vars": []
+  },
+  "d6_task": {
+    "who": "NAR",
+    "vi": "Nghe chữ, rồi chọn đúng bạn Mũ.",
+    "en": "Listen to the word, then pick the right hat friend.",
+    "vars": []
+  },
+  "d6_weather": {
+    "who": "ME",
+    "vi": "Gió to quá con ơi!",
+    "en": "The wind is so strong!",
+    "vars": []
+  },
+  "d6_wind_1": {
+    "who": "GIO",
+    "vi": "Vù vù! Xin lỗi nhé. Tớ thổi mạnh quá, làm bay mũ của các chữ.",
+    "en": "Whoosh! I'm sorry. I blew too hard and the words lost their hats.",
+    "vars": []
+  },
+  "d6_wind_2": {
+    "who": "GIO",
+    "vi": "Bạn giúp tớ trả mũ cho các chữ nhé?",
+    "en": "Will you help me give the hats back?",
+    "vars": []
+  },
+  "d6_wind_3": {
+    "who": "GIO",
+    "vi": "Cảm ơn bạn! Mình làm bạn nhé.",
+    "en": "Thank you! Let's be friends.",
+    "vars": []
+  },
+  "d7_ba_1": {
+    "who": "BA",
+    "vi": "Ôi, cháu của bà giỏi quá!",
+    "en": "Oh, my grandchild is so clever!",
+    "vars": []
+  },
+  "d7_ba_2": {
+    "who": "BA",
+    "vi": "Bà cũng yêu con lắm!",
+    "en": "Grandma loves you very much too!",
+    "vars": []
+  },
+  "d7_end": {
+    "who": "NAR",
+    "vi": "Hết tuần một rồi! {name} giỏi lắm!",
+    "en": "That's the end of week one! Well done, {name}!",
+    "vars": [
+      "name"
+    ]
+  },
+  "d7_gift": {
+    "who": "NAR",
+    "vi": "Chim én mang quà của bà tới!",
+    "en": "The swallow brings a present from Grandma!",
+    "vars": []
+  },
+  "d7_gift_ba": {
+    "who": "BA",
+    "vi": "Bà tặng con một con heo đất. Khi con giúp mọi người, con sẽ có xu để bỏ vào heo nhé.",
+    "en": "Here is a piggy bank for you. When you help others, you will get coins to put in it.",
+    "vars": []
+  },
+  "d7_gift_rong": {
+    "who": "RONG",
+    "vi": "Ồ! Heo đất! Dễ thương quá!",
+    "en": "Ooh! A piggy bank! So cute!",
+    "vars": []
+  },
+  "d7_hint": {
+    "who": "NAR",
+    "vi": "Tiệc sinh nhật bà ở vườn nhà mình. Mặc gì đi tiệc nhỉ?",
+    "en": "Grandma's birthday party is in our garden. What do we wear to a party?",
+    "vars": []
+  },
+  "d7_intro": {
+    "who": "NAR",
+    "vi": "Mình làm thiệp sinh nhật cho bà nhé.",
+    "en": "Let's make Grandma a birthday card.",
+    "vars": []
+  },
+  "d7_kid": {
+    "who": "KID",
+    "vi": "Chúc mừng sinh nhật bà!",
+    "en": "Happy birthday, Grandma!",
+    "vars": []
+  },
+  "d7_letter": {
+    "who": "BA",
+    "vi": "Con yêu, hôm nay bà tròn tuổi mới. Bà mong thư của con lắm.",
+    "en": "My dear, today I am one year older. I can't wait for your letter.",
+    "vars": []
+  },
+  "d7_weather": {
+    "who": "ME",
+    "vi": "Hôm nay là sinh nhật bà!",
+    "en": "Today is Grandma's birthday!",
+    "vars": []
+  },
+  "dr_d1": {
+    "who": "NAR",
+    "vi": "{name} mặc áo mưa.",
+    "en": "{name} wears a raincoat.",
+    "vars": [
+      "name"
+    ]
+  },
+  "dr_d2": {
+    "who": "NAR",
+    "vi": "{name} đội mũ {color}.",
+    "en": "{name} wears a {color} hat.",
+    "vars": [
+      "name",
+      "color"
+    ]
+  },
+  "dr_d3": {
+    "who": "NAR",
+    "vi": "{name} mặc áo khoác {color}.",
+    "en": "{name} wears a {color} jacket.",
+    "vars": [
+      "name",
+      "color"
+    ]
+  },
+  "dr_d4": {
+    "who": "NAR",
+    "vi": "{name} mặc đồng phục, đeo cặp {color}.",
+    "en": "{name} wears a uniform and a {color} backpack.",
+    "vars": [
+      "name",
+      "color"
+    ]
+  },
+  "dr_d5": {
+    "who": "NAR",
+    "vi": "Trời nóng. {name} mặc đồ bơi {color}.",
+    "en": "It's hot. {name} wears {color} swim clothes.",
+    "vars": [
+      "name",
+      "color"
+    ]
+  },
+  "dr_d6": {
+    "who": "NAR",
+    "vi": "Gió lạnh, nên {name} mặc áo khoác {color}.",
+    "en": "The wind is cold, so {name} wears a {color} jacket.",
+    "vars": [
+      "name",
+      "color"
+    ]
+  },
+  "dr_d7": {
+    "who": "NAR",
+    "vi": "Hôm nay sinh nhật bà. {name} mặc đồ đẹp màu {color}.",
+    "en": "It's Grandma's birthday. {name} wears {color} party clothes.",
+    "vars": [
+      "name",
+      "color"
+    ]
+  },
+  "dr_short_jacket": {
+    "who": "NAR",
+    "vi": "{name} mặc áo khoác.",
+    "en": "{name} wears a jacket.",
+    "vars": [
+      "name"
+    ]
+  },
+  "dr_short_party": {
+    "who": "NAR",
+    "vi": "{name} mặc đồ đẹp.",
+    "en": "{name} wears party clothes.",
+    "vars": [
+      "name"
+    ]
+  },
+  "dr_short_raincoat": {
+    "who": "NAR",
+    "vi": "{name} mặc áo mưa.",
+    "en": "{name} wears a raincoat.",
+    "vars": [
+      "name"
+    ]
+  },
+  "dr_short_sunhat": {
+    "who": "NAR",
+    "vi": "{name} đội mũ.",
+    "en": "{name} wears a hat.",
+    "vars": [
+      "name"
+    ]
+  },
+  "dr_short_swim": {
+    "who": "NAR",
+    "vi": "{name} mặc đồ bơi.",
+    "en": "{name} wears swim clothes.",
+    "vars": [
+      "name"
+    ]
+  },
+  "dr_short_uniform": {
+    "who": "NAR",
+    "vi": "{name} mặc đồng phục.",
+    "en": "{name} wears a uniform.",
+    "vars": [
+      "name"
+    ]
+  },
+  "f_found": {
+    "who": "NAR",
+    "vi": "Ơ kìa! Có ai đang trốn ở đây!",
+    "en": "Look! Someone is hiding here!",
+    "vars": []
+  },
+  "f_friend": {
+    "who": "HAT",
+    "vi": "Mình làm bạn nhé!",
+    "en": "Let's be friends!",
+    "vars": []
+  },
+  "f_gio_join": {
+    "who": "NAR",
+    "vi": "Bạn Gió vào Sổ Bạn Mũ rồi!",
+    "en": "The Wind is in your Hat Friend Book!",
+    "vars": []
+  },
+  "f_heodat_join": {
+    "who": "NAR",
+    "vi": "Heo đất vào sổ của con rồi!",
+    "en": "The piggy bank is in your book!",
+    "vars": []
+  },
+  "f_hoi_hi": {
+    "who": "HAT",
+    "vi": "Chào bạn! Tớ là Móc. Mũ của tớ cong như cái móc!",
+    "en": "Hi! I'm Hooky. My hat curls like a hook!",
+    "vars": []
+  },
+  "f_hoi_join": {
+    "who": "NAR",
+    "vi": "Móc vào Sổ Bạn Mũ rồi!",
+    "en": "Hooky is in your Hat Friend Book!",
+    "vars": []
+  },
+  "f_huyen_hi": {
+    "who": "HAT",
+    "vi": "Chào bạn! Tớ là Lăn. Mũ của tớ đi xuống!",
+    "en": "Hi! I'm Slidey. My hat goes down!",
+    "vars": []
+  },
+  "f_huyen_join": {
+    "who": "NAR",
+    "vi": "Lăn vào Sổ Bạn Mũ rồi!",
+    "en": "Slidey is in your Hat Friend Book!",
+    "vars": []
+  },
+  "f_nang_hi": {
+    "who": "HAT",
+    "vi": "Chào bạn! Tớ là Chấm. Mũ của tớ là một chấm nhỏ dưới chân!",
+    "en": "Hi! I'm Dotty. My hat is a little dot under my feet!",
+    "vars": []
+  },
+  "f_nang_join": {
+    "who": "NAR",
+    "vi": "Chấm vào Sổ Bạn Mũ rồi!",
+    "en": "Dotty is in your Hat Friend Book!",
+    "vars": []
+  },
+  "f_nga_hi": {
+    "who": "HAT",
+    "vi": "Chào bạn! Tớ là Sóng. Mũ của tớ lượn như con sóng!",
+    "en": "Hi! I'm Wavy. My hat wiggles like a wave!",
+    "vars": []
+  },
+  "f_nga_join": {
+    "who": "NAR",
+    "vi": "Sóng vào Sổ Bạn Mũ rồi!",
+    "en": "Wavy is in your Hat Friend Book!",
+    "vars": []
+  },
+  "f_quiz": {
+    "who": "NAR",
+    "vi": "Nghe nè, rồi chọn đúng hình.",
+    "en": "Listen, then pick the right picture.",
+    "vars": []
+  },
+  "f_sac_hi": {
+    "who": "HAT",
+    "vi": "Chào bạn! Tớ là Vút. Mũ của tớ đi lên!",
+    "en": "Hi! I'm Zoomy. My hat goes up!",
+    "vars": []
+  },
+  "f_sac_join": {
+    "who": "NAR",
+    "vi": "Vút vào Sổ Bạn Mũ rồi!",
+    "en": "Zoomy is in your Hat Friend Book!",
+    "vars": []
+  },
+  "fb_good_1": {
+    "who": "NAR",
+    "vi": "Giỏi lắm!",
+    "en": "Great job!",
+    "vars": []
+  },
+  "fb_good_2": {
+    "who": "NAR",
+    "vi": "Đúng rồi!",
+    "en": "That's right!",
+    "vars": []
+  },
+  "fb_good_3": {
+    "who": "NAR",
+    "vi": "Hay quá!",
+    "en": "Wonderful!",
+    "vars": []
+  },
+  "fb_good_4": {
+    "who": "NAR",
+    "vi": "Tuyệt vời!",
+    "en": "Awesome!",
+    "vars": []
+  },
+  "fb_listen": {
+    "who": "NAR",
+    "vi": "Nghe nè.",
+    "en": "Listen.",
+    "vars": []
+  },
+  "fb_pick_friend": {
+    "who": "NAR",
+    "vi": "Chọn bạn Mũ đúng nhé.",
+    "en": "Pick the right hat friend.",
+    "vars": []
+  },
+  "fb_show": {
+    "who": "NAR",
+    "vi": "Đây nè! Chạm vào đây.",
+    "en": "Here it is! Tap here.",
+    "vars": []
+  },
+  "fb_try_1": {
+    "who": "NAR",
+    "vi": "Thử lại nhé!",
+    "en": "Let's try again!",
+    "vars": []
+  },
+  "fb_try_2": {
+    "who": "NAR",
+    "vi": "Gần đúng rồi! Nghe lại nhé.",
+    "en": "Almost! Listen again.",
+    "vars": []
+  },
+  "fb_word_lost": {
+    "who": "NAR",
+    "vi": "Chữ này mất mũ rồi!",
+    "en": "This word lost its hat!",
+    "vars": []
+  },
+  "h_hoi": {
+    "who": "NAR",
+    "vi": "dấu hỏi",
+    "en": "the hook hat",
+    "vars": []
+  },
+  "h_huyen": {
+    "who": "NAR",
+    "vi": "dấu huyền",
+    "en": "the falling hat",
+    "vars": []
+  },
+  "h_nang": {
+    "who": "NAR",
+    "vi": "dấu nặng",
+    "en": "the little dot",
+    "vars": []
+  },
+  "h_nga": {
+    "who": "NAR",
+    "vi": "dấu ngã",
+    "en": "the wavy hat",
+    "vars": []
+  },
+  "h_sac": {
+    "who": "NAR",
+    "vi": "dấu sắc",
+    "en": "the rising hat",
+    "vars": []
+  },
+  "o_change": {
+    "who": "NAR",
+    "vi": "Đổi áo ở rương này nhé.",
+    "en": "Change clothes at this chest.",
+    "vars": []
+  },
+  "o_jacket": {
+    "who": "NAR",
+    "vi": "áo khoác",
+    "en": "a jacket",
+    "vars": []
+  },
+  "o_party": {
+    "who": "NAR",
+    "vi": "đồ đẹp đi tiệc",
+    "en": "party clothes",
+    "vars": []
+  },
+  "o_raincoat": {
+    "who": "NAR",
+    "vi": "áo mưa và ủng",
+    "en": "a raincoat and boots",
+    "vars": []
+  },
+  "o_sunhat": {
+    "who": "NAR",
+    "vi": "mũ che nắng",
+    "en": "a sun hat",
+    "vars": []
+  },
+  "o_swim": {
+    "who": "NAR",
+    "vi": "đồ bơi",
+    "en": "swim clothes",
+    "vars": []
+  },
+  "o_uniform": {
+    "who": "NAR",
+    "vi": "đồng phục",
+    "en": "a school uniform",
+    "vars": []
+  },
+  "pm_good": {
+    "who": "ME",
+    "vi": "Chúc con ngủ ngon. Mai mình chơi tiếp nhé!",
+    "en": "Good night. Let's play again tomorrow!",
+    "vars": []
+  },
+  "pm_home": {
+    "who": "NAR",
+    "vi": "Chiều rồi, về nhà thôi.",
+    "en": "It's evening. Time to go home.",
+    "vars": []
+  },
+  "pm_kid": {
+    "who": "KID",
+    "vi": "Chúc mẹ ngủ ngon!",
+    "en": "Good night, Mom!",
+    "vars": []
+  },
+  "pm_night": {
+    "who": "ME",
+    "vi": "Tối rồi. Đi ngủ thôi con.",
+    "en": "It's night. Time for bed.",
+    "vars": []
+  },
+  "pm_recap_d1": {
+    "who": "ME",
+    "vi": "Hôm nay con gặp Rồng Con và bạn Vút.",
+    "en": "Today you met Baby Dragon and Zoomy.",
+    "vars": []
+  },
+  "pm_recap_d2": {
+    "who": "ME",
+    "vi": "Hôm nay con gặp bạn Lăn.",
+    "en": "Today you met Slidey.",
+    "vars": []
+  },
+  "pm_recap_d3": {
+    "who": "ME",
+    "vi": "Hôm nay con gặp bạn Móc.",
+    "en": "Today you met Hooky.",
+    "vars": []
+  },
+  "pm_recap_d4": {
+    "who": "ME",
+    "vi": "Hôm nay con gặp bạn Sóng.",
+    "en": "Today you met Wavy.",
+    "vars": []
+  },
+  "pm_recap_d5": {
+    "who": "ME",
+    "vi": "Hôm nay con gặp bạn Chấm.",
+    "en": "Today you met Dotty.",
+    "vars": []
+  },
+  "pm_recap_d6": {
+    "who": "ME",
+    "vi": "Hôm nay con giúp bạn Gió.",
+    "en": "Today you helped the Wind.",
+    "vars": []
+  },
+  "pm_recap_d7": {
+    "who": "ME",
+    "vi": "Hôm nay con làm thiệp cho bà.",
+    "en": "Today you made a card for Grandma.",
+    "vars": []
+  },
+  "pm_sticker": {
+    "who": "NAR",
+    "vi": "Con được một hình dán!",
+    "en": "You got a sticker!",
+    "vars": []
+  },
+  "rg_big": {
+    "who": "NAR",
+    "vi": "Nhìn kìa! Rồng Con lớn hơn hôm đầu nhiều rồi!",
+    "en": "Look! Baby Dragon is much bigger than on day one!",
+    "vars": []
+  },
+  "rg_eat": {
+    "who": "RONG",
+    "vi": "Măm măm! Ngon quá!",
+    "en": "Yum yum! So tasty!",
+    "vars": []
+  },
+  "rg_grow": {
+    "who": "NAR",
+    "vi": "Rồng Con lớn thêm một chút!",
+    "en": "Baby Dragon grew a little!",
+    "vars": []
+  },
+  "rg_hatch": {
+    "who": "NAR",
+    "vi": "Trứng nở rồi! Đây là Rồng Con!",
+    "en": "The egg hatched! This is Baby Dragon!",
+    "vars": []
+  },
+  "rg_hi": {
+    "who": "RONG",
+    "vi": "Chào bạn!",
+    "en": "Hi!",
+    "vars": []
+  },
+  "rg_hungry": {
+    "who": "NAR",
+    "vi": "Rồng Con ăn chữ để lớn. Mình đi tìm chữ cho Rồng Con nhé!",
+    "en": "Baby Dragon eats words to grow. Let's find words for it!",
+    "vars": []
+  },
+  "rg_sleep": {
+    "who": "NAR",
+    "vi": "Rồng Con ngủ rồi.",
+    "en": "Baby Dragon is asleep.",
+    "vars": []
+  },
+  "rp_d1": {
+    "who": "NAR",
+    "vi": "Cá vui.",
+    "en": "The fish is happy.",
+    "vars": []
+  },
+  "rp_d2": {
+    "who": "NAR",
+    "vi": "Bò ăn lá.",
+    "en": "The cow eats leaves.",
+    "vars": []
+  },
+  "rp_d3": {
+    "who": "NAR",
+    "vi": "Thỏ ăn cỏ.",
+    "en": "The rabbit eats grass.",
+    "vars": []
+  },
+  "rp_d4": {
+    "who": "NAR",
+    "vi": "Bé uống sữa.",
+    "en": "The little one drinks milk.",
+    "vars": []
+  },
+  "rp_d5": {
+    "who": "NAR",
+    "vi": "Vịt bơi ở ao.",
+    "en": "The duck swims in the pond.",
+    "vars": []
+  },
+  "rp_d6": {
+    "who": "NAR",
+    "vi": "Gió là bạn bé.",
+    "en": "The Wind is my friend.",
+    "vars": []
+  },
+  "rp_d7a": {
+    "who": "NAR",
+    "vi": "Bé ăn cá.",
+    "en": "The little one eats fish.",
+    "vars": []
+  },
+  "rp_d7b": {
+    "who": "NAR",
+    "vi": "Bà ơi, con yêu bà.",
+    "en": "Grandma, I love you.",
+    "vars": []
+  },
+  "st_egg": {
+    "who": "NAR",
+    "vi": "Trong thư có một quả trứng!",
+    "en": "There is an egg with the letter!",
+    "vars": []
+  },
+  "st_reply": {
+    "who": "NAR",
+    "vi": "Mình viết thư trả lời bà nhé. Chạm vào các chữ theo thứ tự.",
+    "en": "Let's write back to Grandma. Tap the words in order.",
+    "vars": []
+  },
+  "st_send": {
+    "who": "NAR",
+    "vi": "Chim én mang thư về cho bà.",
+    "en": "The swallow takes the letter to Grandma.",
+    "vars": []
+  },
+  "ui_arrow": {
+    "who": "NAR",
+    "vi": "Đi theo mũi tên nhé!",
+    "en": "Follow the arrow!",
+    "vars": []
+  },
+  "ui_ask_switch": {
+    "who": "NAR",
+    "vi": "Đổi sang {name}?",
+    "en": "Switch to {name}?",
+    "vars": [
+      "name"
+    ]
+  },
+  "ui_book": {
+    "who": "NAR",
+    "vi": "Sổ Bạn Mũ của con nè!",
+    "en": "Here is your Hat Friend Book!",
+    "vars": []
+  },
+  "ui_book_empty": {
+    "who": "NAR",
+    "vi": "Trang này còn trống. Mình sẽ gặp bạn mới nhé!",
+    "en": "This page is empty. We will meet a new friend!",
+    "vars": []
+  },
+  "ui_btn_again": {
+    "who": "NAR",
+    "vi": "Chơi lại",
+    "en": "Play again",
+    "vars": []
+  },
+  "ui_btn_hear": {
+    "who": "NAR",
+    "vi": "Nghe lại",
+    "en": "Listen again",
+    "vars": []
+  },
+  "ui_btn_new_day": {
+    "who": "NAR",
+    "vi": "Ngày mới",
+    "en": "New day",
+    "vars": []
+  },
+  "ui_btn_no": {
+    "who": "NAR",
+    "vi": "Không",
+    "en": "No",
+    "vars": []
+  },
+  "ui_btn_start": {
+    "who": "NAR",
+    "vi": "Bắt đầu",
+    "en": "Start",
+    "vars": []
+  },
+  "ui_btn_switch": {
+    "who": "NAR",
+    "vi": "Đổi",
+    "en": "Switch",
+    "vars": []
+  },
+  "ui_closed": {
+    "who": "NAR",
+    "vi": "Đường này mai mới mở nhé!",
+    "en": "This way opens tomorrow!",
+    "vars": []
+  },
+  "ui_continue": {
+    "who": "NAR",
+    "vi": "Mình chơi tiếp nhé!",
+    "en": "Let's keep playing!",
+    "vars": []
+  },
+  "ui_i_am": {
+    "who": "KID",
+    "vi": "Mình là {name}!",
+    "en": "I'm {name}!",
+    "vars": [
+      "name"
+    ]
+  },
+  "ui_letters": {
+    "who": "NAR",
+    "vi": "Hộp thư của bà. Chạm vào thư để nghe lại.",
+    "en": "Grandma's letter box. Tap a letter to hear it again.",
+    "vars": []
+  },
+  "ui_pick": {
+    "who": "NAR",
+    "vi": "Con là bạn trai hay bạn gái?",
+    "en": "Are you a boy or a girl?",
+    "vars": []
+  },
+  "ui_start": {
+    "who": "NAR",
+    "vi": "Chạm vào để bắt đầu.",
+    "en": "Tap to start.",
+    "vars": []
+  },
+  "ui_tip_sound": {
+    "who": "NAR",
+    "vi": "Không nghe tiếng? Kiểm tra nút im lặng và âm lượng.",
+    "en": "No sound? Check the silent switch and the volume.",
+    "vars": []
+  },
+  "ui_unknown": {
+    "who": "NAR",
+    "vi": "Chưa rõ",
+    "en": "Unknown",
+    "vars": []
+  },
+  "ui_wait": {
+    "who": "NAR",
+    "vi": "Mai mình chơi ngày mới nhé!",
+    "en": "A new day comes tomorrow!",
+    "vars": []
+  },
+  "ui_week_done": {
+    "who": "NAR",
+    "vi": "Con giỏi quá! Hết tuần một rồi. Rồng Con đang chờ chuyến phiêu lưu mới cùng con.",
+    "en": "Well done! That's the end of week one. Baby Dragon is waiting for your next adventure.",
+    "vars": []
+  },
+  "w_an": {
+    "who": "WORD",
+    "vi": "ăn",
+    "en": "eat",
+    "vars": []
+  },
+  "w_ao": {
+    "who": "WORD",
+    "vi": "ao",
+    "en": "pond",
+    "vars": []
+  },
+  "w_ba_huyen": {
+    "who": "WORD",
+    "vi": "bà",
+    "en": "grandma",
+    "vars": []
+  },
+  "w_ban_nang": {
+    "who": "WORD",
+    "vi": "bạn",
+    "en": "friend",
+    "vars": []
+  },
+  "w_be": {
+    "who": "WORD",
+    "vi": "be",
+    "en": null,
+    "vars": []
+  },
+  "w_be_huyen": {
+    "who": "WORD",
+    "vi": "bè",
+    "en": "raft",
+    "vars": []
+  },
+  "w_be_sac": {
+    "who": "WORD",
+    "vi": "bé",
+    "en": "little one",
+    "vars": []
+  },
+  "w_bo": {
+    "who": "WORD",
+    "vi": "bo",
+    "en": null,
+    "vars": []
+  },
+  "w_bo_huyen": {
+    "who": "WORD",
+    "vi": "bò",
+    "en": "cow",
+    "vars": []
+  },
+  "w_boi": {
+    "who": "WORD",
+    "vi": "bơi",
+    "en": "swim",
+    "vars": []
+  },
+  "w_ca": {
+    "who": "WORD",
+    "vi": "ca",
+    "en": null,
+    "vars": []
+  },
+  "w_ca_huyen": {
+    "who": "WORD",
+    "vi": "cà",
+    "en": "eggplant",
+    "vars": []
+  },
+  "w_ca_sac": {
+    "who": "WORD",
+    "vi": "cá",
+    "en": "fish",
+    "vars": []
+  },
+  "w_co": {
+    "who": "WORD",
+    "vi": "co",
+    "en": null,
+    "vars": []
+  },
+  "w_co_hoi": {
+    "who": "WORD",
+    "vi": "cỏ",
+    "en": "grass",
+    "vars": []
+  },
+  "w_con": {
+    "who": "WORD",
+    "vi": "con",
+    "en": "I (a child talking to a grown-up)",
+    "vars": []
+  },
+  "w_dua": {
+    "who": "WORD",
+    "vi": "đua",
+    "en": null,
+    "vars": []
+  },
+  "w_dua_nga": {
+    "who": "WORD",
+    "vi": "đũa",
+    "en": "chopsticks",
+    "vars": []
+  },
+  "w_ga": {
+    "who": "WORD",
+    "vi": "ga",
+    "en": null,
+    "vars": []
+  },
+  "w_ga_huyen": {
+    "who": "WORD",
+    "vi": "gà",
+    "en": "chicken",
+    "vars": []
+  },
+  "w_gio_sac": {
+    "who": "WORD",
+    "vi": "gió",
+    "en": "wind",
+    "vars": []
+  },
+  "w_la": {
+    "who": "WORD",
+    "vi": "la",
+    "en": null,
+    "vars": []
+  },
+  "w_la_huyen": {
+    "who": "WORD",
+    "vi": "là",
+    "en": "is",
+    "vars": []
+  },
+  "w_la_sac": {
+    "who": "WORD",
+    "vi": "lá",
+    "en": "leaf",
+    "vars": []
+  },
+  "w_ma": {
+    "who": "WORD",
+    "vi": "ma",
+    "en": null,
+    "vars": []
+  },
+  "w_ma_nang": {
+    "who": "WORD",
+    "vi": "mạ",
+    "en": "rice seedling",
+    "vars": []
+  },
+  "w_mo": {
+    "who": "WORD",
+    "vi": "mo",
+    "en": null,
+    "vars": []
+  },
+  "w_mo_hoi": {
+    "who": "WORD",
+    "vi": "mỏ",
+    "en": "beak",
+    "vars": []
+  },
+  "w_mu": {
+    "who": "WORD",
+    "vi": "mu",
+    "en": null,
+    "vars": []
+  },
+  "w_mu_nga": {
+    "who": "WORD",
+    "vi": "mũ",
+    "en": "hat",
+    "vars": []
+  },
+  "w_ngua": {
+    "who": "WORD",
+    "vi": "ngưa",
+    "en": null,
+    "vars": []
+  },
+  "w_ngua_nang": {
+    "who": "WORD",
+    "vi": "ngựa",
+    "en": "horse",
+    "vars": []
+  },
+  "w_o_hoi": {
+    "who": "WORD",
+    "vi": "ở",
+    "en": "in, at",
+    "vars": []
+  },
+  "w_oi": {
+    "who": "WORD",
+    "vi": "ơi",
+    "en": "hey (calling someone)",
+    "vars": []
+  },
+  "w_sua": {
+    "who": "WORD",
+    "vi": "sưa",
+    "en": null,
+    "vars": []
+  },
+  "w_sua_nga": {
+    "who": "WORD",
+    "vi": "sữa",
+    "en": "milk",
+    "vars": []
+  },
+  "w_tho": {
+    "who": "WORD",
+    "vi": "tho",
+    "en": null,
+    "vars": []
+  },
+  "w_tho_hoi": {
+    "who": "WORD",
+    "vi": "thỏ",
+    "en": "rabbit",
+    "vars": []
+  },
+  "w_uong_sac": {
+    "who": "WORD",
+    "vi": "uống",
+    "en": "drink",
+    "vars": []
+  },
+  "w_vit": {
+    "who": "WORD",
+    "vi": "vit",
+    "en": null,
+    "vars": []
+  },
+  "w_vit_nang": {
+    "who": "WORD",
+    "vi": "vịt",
+    "en": "duck",
+    "vars": []
+  },
+  "w_vui": {
+    "who": "WORD",
+    "vi": "vui",
+    "en": "happy",
+    "vars": []
+  },
+  "w_yeu": {
+    "who": "WORD",
+    "vi": "yêu",
+    "en": "love",
+    "vars": []
+  }
+}

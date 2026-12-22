@@ -1,0 +1,45 @@
+{
+  "id": "village",
+  "tileset": "village",
+  "rows": [
+    "TTTTTTTPTTPTTTTTTTTT",
+    "TGGGGGGGGGGGGGGGGGGT",
+    "TGrrrrGGGFGGGGGGGGGT",
+    "TGHhhHGGGGGGGgggggGP",
+    "TGHHXHGGGGGGGgggggGT",
+    "TGGGPGGGGGGGGgggggGT",
+    "TGGGPPPPPPPPPPGGGGGT",
+    "TGFGGGGGGGGGGPGGGGGT",
+    "PGGGGGGgggGGGPGGGGGP",
+    "TGGGGGGgggGGGPGGGFGT",
+    "TGGGGGGgggGGGPGGGGGT",
+    "TAAAAAAAAAAAAZAAAAAT",
+    "TAAAAAAAAAAAAZAAAAAT",
+    "TGGGGGGGGGGGGPGGGGGT",
+    "TGGFGGGGGGGGGPGGFGGP",
+    "TGGGGGGGGGGGGPGGGGGT",
+    "TGGGGGGGGGGGGPGGGGGT",
+    "TTTTTTTTTTTTTPTTTTTT"
+  ],
+  "solid": "TAHhrX",
+  "start": {"at": [4, 5], "dir": "d"},
+  "objects": [
+    {"id": "river_chest", "at": [12, 16], "kind": "chest", "sprite": "chest"},
+    {"id": "field_chest", "at": [1, 7], "kind": "chest", "sprite": "chest"},
+    {"id": "hill_chest", "at": [18, 2], "kind": "chest", "sprite": "chest"},
+    {"id": "school_chest", "at": [18, 7], "kind": "chest", "sprite": "chest"},
+    {"id": "pool_chest", "at": [18, 13], "kind": "chest", "sprite": "chest"},
+    {"id": "hilltop_chest", "at": [9, 1], "kind": "chest", "sprite": "chest"},
+    {"id": "garden_chest", "at": [6, 1], "kind": "chest", "sprite": "chest"}
+  ],
+  "exits": [
+    {"at": [13, 17], "to": "river", "toAt": [5, 0], "opensOnDay": 1, "gate": {"needs": "rain", "hintLine": "d1_hint", "chestAt": [12, 16]}},
+    {"at": [0, 8], "to": "field", "toAt": [8, 4], "opensOnDay": 2, "gate": {"needs": "sun", "hintLine": "d2_hint", "chestAt": [1, 7]}},
+    {"at": [19, 3], "to": "hill", "toAt": [1, 4], "opensOnDay": 3, "gate": {"needs": "cold", "hintLine": "d3_hint", "chestAt": [18, 2]}},
+    {"at": [19, 8], "to": "school", "toAt": [1, 4], "opensOnDay": 4, "gate": {"needs": "school", "hintLine": "d4_hint", "chestAt": [18, 7]}},
+    {"at": [19, 14], "to": "pool", "toAt": [1, 4], "opensOnDay": 5, "gate": {"needs": "swim", "hintLine": "d5_hint", "chestAt": [18, 13], "beforeLines": ["d5_safe"]}},
+    {"at": [10, 0], "to": "hilltop", "toAt": [4, 6], "opensOnDay": 6, "gate": {"needs": "cold", "hintLine": "d6_hint", "chestAt": [9, 1]}},
+    {"at": [7, 0], "to": "garden", "toAt": [4, 6], "opensOnDay": 7, "gate": {"needs": "party", "hintLine": "d7_hint", "chestAt": [6, 1]}}
+  ],
+  "npcs": [{"id": "sign", "at": [8, 5], "sprite": "sign", "talk": {"default": ["d1_intro"]}}]
+}

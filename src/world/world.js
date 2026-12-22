@@ -1,0 +1,159 @@
+/**
+ * The walkable world: hero, step tween, follower, tap-to-walk and A. Pure (no DOM), so it is tested
+ * without a browser. The engine asks for the next action; the child can only move while it waits.
+ */
+import { findPath } from './path.js';
+import { DIRS, same, isAdjacent, dirToward } from './grid.js';
+
+export const STEP_MS = 170;
+const BUBBLE_MS = 900;
+
+export function createWorld(maps, { pathFinder = findPath } = {}) {
+  let waiter = null;
+  const world = {
+    maps, map: null, hero: { x: 0, y: 0, dir: 'd' }, move: null, follower: null,
+    path: [], pending: null, objective: null, bubble: null,
+
+    get active() { return waiter !== null; },
+
+    enter(mapId, at, dir) {
+      const map = maps[mapId];
+      world.map = map;
+      const [x, y] = at ?? map.start.at;
+      world.hero = { x, y, dir: dir ?? map.start.dir };
+      // On a new map the follower starts under the child and steps out on the first move.
+      world.follower = { x, y, fx: x, fy: y, dir: world.hero.dir };
+      world.stop();
+      world.move = null;
+    },
+
+    stop() { world.path = []; world.pending = null; },
+
+    nextAction() {
+      return new Promise((resolve) => { waiter = resolve; });
+    },
+
+    emit(action) {
+      if (!waiter) return false;
+      const resolve = waiter;
+      waiter = null;
+      world.stop();
+      resolve(action);
+      return true;
+    },
+
+    /** Use whatever is at a tile: a door, an exit, a person or an object. */
+    activate(tile) {
+      const { map } = world;
+      const object = map.objectAt(tile);
+      if (object?.kind === 'door') {
+        return world.emit({ type: 'exit', exit: map.doorExit(object), door: object });
+      }
+      const exit = map.exitAt(tile);
+      if (exit) return world.emit({ type: 'exit', exit, door: null });
+      const npc = map.npcAt(tile);
+      if (npc) return world.emit({ type: 'talk', npc });
+      if (object) return world.emit({ type: 'use', object });
+      return false;
+    },
+
+    pressA() {
+      if (!world.active || world.move) return false;
+      const here = [world.hero.x, world.hero.y];
+      const [dx, dy] = DIRS[world.hero.dir];
+      const ahead = [here[0] + dx, here[1] + dy];
+      if (world.activate(ahead)) return true;
+      return world.activate(here);
+    },
+
+    step(dir) {
+      const { map, hero } = world;
+      hero.dir = dir;
+      const next = [hero.x + DIRS[dir][0], hero.y + DIRS[dir][1]];
+      if (map.exitAt(next) || map.objectAt(next)?.kind === 'door') return world.activate(next);
+      if (map.isBlocked(next[0], next[1])) return false;
+      world.follower = { x: hero.x, y: hero.y, fx: world.follower.x, fy: world.follower.y, dir };
+      world.move = { fx: hero.x, fy: hero.y, t: 0 };
+      hero.x = next[0];
+      hero.y = next[1];
+      return true;
+    },
+
+    /** Tap-to-walk. A new tap replaces the old path; no way there shows a "?" bubble. */
+    tap(tile, now = 0) {
+      if (!world.active) return;
+      const { map, hero } = world;
+      world.stop();
+      if (!map.inside(tile[0], tile[1])) return;
+      const thing = map.thingAt(tile);
+      const from = [hero.x, hero.y];
+      const grid = { width: map.width, height: map.height, isBlocked: map.isBlocked };
+      const path = pathFinder(grid, from, tile, { stopAdjacent: !!thing });
+      if (path === null) {
+        world.bubble = { text: '?', until: now + BUBBLE_MS };
+        return;
+      }
+      world.path = path;
+      world.pending = thing ? tile : null;
+      if (!path.length && !world.move) world.arriveAtPending();
+    },
+
+    arriveAtPending() {
+      const tile = world.pending;
+      if (!tile) return;
+      world.pending = null;
+      const here = [world.hero.x, world.hero.y];
+      if (!same(here, tile)) world.hero.dir = dirToward(here, tile);
+      if (same(here, tile) || isAdjacent(here, tile)) world.activate(tile);
+    },
+
+    /** One frame. `held` is the D-pad direction, or null. */
+    update(dt, held, now = 0) {
+      if (world.bubble && now >= world.bubble.until) world.bubble = null;
+      if (world.move) {
+        world.move.t += dt / STEP_MS;
+        if (world.move.t < 1) return;
+        world.move = null;
+        world.afterStep();
+        if (world.move) return;
+      }
+      if (!world.active) return;
+      if (held) {
+        world.stop();
+        world.step(held);
+      } else if (world.path.length) {
+        const next = world.path.shift();
+        const stepped = world.step(dirToward([world.hero.x, world.hero.y], next));
+        if (!stepped) world.stop();
+      } else if (world.pending) {
+        world.arriveAtPending();
+      }
+    },
+
+    /** A hiding spot reacts when the child walks onto it or next to it. */
+    afterStep() {
+      const here = [world.hero.x, world.hero.y];
+      const spot = world.map.objects.find((o) => o.kind === 'hideSpot'
+        && (same(o.at, here) || isAdjacent(o.at, here)));
+      // Not while walking up to something else: a sign beside the spot must still get its A.
+      if (world.path.length || world.pending) return;
+      if (spot) world.emit({ type: 'reach', object: spot });
+      // A step that only needs the child to get there (a talk) hears about it the same way.
+      else if (world.objective?.reach && world.objective.map === world.map.id && isAdjacent(world.objective.at, here)) {
+        world.emit({ type: 'reach', object: { at: world.objective.at } });
+      }
+    },
+
+    /** Hero and follower positions in tiles, part-way through a step. */
+    positions() {
+      const t = world.move ? Math.min(world.move.t, 1) : 1;
+      const mix = (from, to) => (world.move ? from + (to - from) * t : to);
+      const { hero, move, follower } = world;
+      return {
+        hero: [mix(move?.fx, hero.x), mix(move?.fy, hero.y)],
+        follower: [mix(follower.fx, follower.x), mix(follower.fy, follower.y)],
+      };
+    },
+  };
+  return world;
+}
