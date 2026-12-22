@@ -5,9 +5,13 @@ import { pickVoice } from './pickVoice.js';
 import { clipNames, fillText } from './text.js';
 
 const TIMEOUT_MS = 8000;
+const CLIP_TIMEOUT_MS = 20000; // the longest recorded line is over 7 s, before any loading
 const VOICE_WAIT_MS = 2000;
 const GAP_MS = 400;
 const RATE = 0.85;
+// iOS: speech asked for right after synth.cancel() is cancelled with it, so wait before speaking.
+const SETTLE_MS = 250;
+const UNLOCK_KEY = '_unlock'; // a silent clip, played inside the first tap (tools/make-voices.mjs)
 
 let config = { lines: {}, audioIndex: {}, getLangMode: () => 'vi-en' };
 let voices = { vi: null, en: null };
@@ -21,6 +25,11 @@ let stopCurrent = null;
 let listenedSynth = null;
 let player = null;
 let speaking = null; // held so the browser cannot drop the utterance before onend fires
+let inFlight = false; // a real line is with the speech engine (never the silent unlock one)
+let settled = Promise.resolve(); // resolves once it is safe to speak after a cancel
+let synthUnlocked = false;
+let clipUnlocked = false;
+let hasClips = { vi: false, en: false };
 const cancelWatchers = new Set();
 const listeners = new Set();
 
@@ -30,7 +39,14 @@ export function initVoice({ lines, audioIndex = {}, getLangMode } = {}) {
   cancel();
   config = { lines: lines ?? {}, audioIndex: audioIndex ?? {}, getLangMode: getLangMode ?? (() => 'vi-en') };
   voices = { vi: null, en: null };
-  state = { vi: 'pending', en: 'pending', clipsFound: 0, clipsMissing: 0 };
+  // A language with recorded clips is never "missing", whatever voices the phone has.
+  const clipKeys = Object.keys(config.audioIndex);
+  hasClips = { vi: clipKeys.some((k) => k.endsWith('.vi')), en: clipKeys.some((k) => k.endsWith('.en')) };
+  state = { vi: hasClips.vi ? 'ok' : 'pending', en: hasClips.en ? 'ok' : 'pending', clipsFound: 0, clipsMissing: 0 };
+  inFlight = false;
+  settled = Promise.resolve();
+  synthUnlocked = false;
+  clipUnlocked = false;
   listResolved = false;
   tail = Promise.resolve();
   last = null;
@@ -63,7 +79,8 @@ function decide() {
   const list = synth()?.getVoices() ?? [];
   voices = { vi: pickVoice(list, 'vi'), en: pickVoice(list, 'en') };
   listResolved = true;
-  publish({ vi: voices.vi ? 'ok' : 'missing', en: voices.en ? 'ok' : 'missing' });
+  const has = (lang) => (voices[lang] || hasClips[lang] ? 'ok' : 'missing');
+  publish({ vi: has('vi'), en: has('en') });
 }
 
 function publish(change) {
@@ -79,20 +96,33 @@ export function onStatusChange(callback) { listeners.add(callback); }
 
 /** Call first and synchronously inside the tap handler: iOS only allows sound from a gesture. */
 export function unlockFromTap() {
+  unlockClips();
   const engine = synth();
   if (!engine) return;
   if (engine.getVoices().length) decide(); // re-check: a voice may have been downloaded since
+  engine.resume?.();
+  // Once is enough, and never on top of a line that is waiting to be said.
+  if (synthUnlocked || engine.speaking || engine.pending) return;
+  synthUnlocked = true;
   // An empty, silent utterance: nothing is heard, so no language is ever read by the wrong voice.
   const utterance = new globalThis.SpeechSynthesisUtterance('');
   const voice = voices.vi ?? voices.en;
   if (voice) utterance.voice = voice;
   utterance.volume = 0;
-  engine.resume?.();
   engine.speak(utterance);
-  if (Object.keys(config.audioIndex).length && globalThis.Audio) {
-    player ??= new globalThis.Audio();
-    player.load?.();
-  }
+}
+
+/** iOS lets an audio element play later only if it was started inside a tap. */
+function unlockClips() {
+  if (!Object.keys(config.audioIndex).length || !globalThis.Audio) return;
+  player ??= new globalThis.Audio();
+  if (clipUnlocked || stopCurrent) return; // never cut off a line that is playing
+  const silence = config.audioIndex[UNLOCK_KEY];
+  if (!silence) { player.load?.(); return; }
+  clipUnlocked = true;
+  player.src = `audio/${silence}`;
+  // The first real line replaces it, which rejects this play(); only a refusal means "try again".
+  Promise.resolve(player.play()).catch((error) => { if (error?.name === 'NotAllowedError') clipUnlocked = false; });
 }
 
 export function cancel() {
@@ -101,9 +131,18 @@ export function cancel() {
   const stop = stopCurrent;
   stopCurrent = null;
   stop?.();
-  synth()?.cancel();
+  stopSynth();
   tail = Promise.resolve();
   last = null;
+}
+
+/** Cancels only a line the engine is really saying: an idle cancel() on iOS kills the next one. */
+function stopSynth() {
+  const engine = synth();
+  if (!engine || !inFlight || !(engine.speaking || engine.pending)) return;
+  inFlight = false;
+  engine.cancel();
+  settled = pause(SETTLE_MS);
 }
 
 /** Lines play one at a time, in call order. cancel() (a new step) drops everything queued. */
@@ -144,18 +183,23 @@ function enqueue(key, lineId, vars, languages) {
 async function playLine(lineId, vars, languages, stale) {
   const line = config.lines[lineId];
   if (!line) { console.warn(`voice: unknown line ${lineId}`); return; }
-  if (!listResolved) await ready;
+  const wanted = languages.filter((lang) => line[lang]).map((lang) => (
+    [lang, clipNames(lineId, line, vars, lang).map((n) => config.audioIndex[n]).find(Boolean)]));
+  // Clips need no device voice, so only a line without one waits for the voice list.
+  if (!listResolved && wanted.some(([, clip]) => !clip)) await ready;
   let spoke = false;
-  for (const lang of languages) {
+  for (const [lang, clip] of wanted) {
     if (stale()) return;
-    if (!line[lang]) continue;
-    const clip = clipNames(lineId, line, vars, lang).map((n) => config.audioIndex[n]).find(Boolean);
     if (!clip && !voices[lang]) continue; // silence, never the other language's voice
     if (spoke) await pause(GAP_MS);
     if (stale()) return;
     spoke = true;
     if (clip && await playClip(clip)) continue;
-    if (stale() || !voices[lang]) continue;
+    if (stale()) continue;
+    if (!listResolved) await ready;
+    if (!voices[lang]) continue;
+    await settled;
+    if (stale()) continue;
     await playUtterance(fillText(config.lines, line, vars, lang), voices[lang]);
   }
 }
@@ -163,7 +207,7 @@ async function playLine(lineId, vars, languages, stale) {
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Runs `start(finish)`; finishes on its callback, on cancel(), or after the time-out. */
-function bounded(start, onTimeout) {
+function bounded(start, onTimeout, timeout = TIMEOUT_MS) {
   return new Promise((resolve) => {
     let done = false;
     const finish = (ok) => {
@@ -173,15 +217,16 @@ function bounded(start, onTimeout) {
       stopCurrent = null;
       resolve(ok);
     };
-    const timer = setTimeout(() => { onTimeout(); finish(false); }, TIMEOUT_MS);
+    const timer = setTimeout(() => { onTimeout(); finish(false); }, timeout);
     stopCurrent = () => { onTimeout(); finish(true); };
     start(finish);
   });
 }
 
-function playUtterance(text, voice) {
+async function playUtterance(text, voice) {
   const engine = synth();
-  return bounded((finish) => {
+  inFlight = true;
+  await bounded((finish) => {
     const utterance = new globalThis.SpeechSynthesisUtterance(text);
     utterance.voice = voice;
     utterance.lang = voice.lang;
@@ -190,7 +235,8 @@ function playUtterance(text, voice) {
     utterance.onerror = () => finish(false);
     speaking = utterance;
     engine.speak(utterance);
-  }, () => engine.cancel());
+  }, stopSynth);
+  inFlight = false;
 }
 
 /** True when the clip played (or was cancelled); false means "use the built-in voice instead". */
@@ -203,7 +249,7 @@ async function playClip(file) {
     audio.onerror = () => finish(false);
     audio.src = `audio/${file}`;
     Promise.resolve(audio.play()).catch(() => finish(false));
-  }, () => audio?.pause());
+  }, () => audio?.pause(), CLIP_TIMEOUT_MS);
   if (audio) audio.onended = audio.onerror = null;
   publish(ok ? { clipsFound: state.clipsFound + 1 } : { clipsMissing: state.clipsMissing + 1 });
   return ok;

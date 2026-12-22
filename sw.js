@@ -1,5 +1,5 @@
 // Offline cache (spec 8). The line below is rewritten by tools/make-precache.mjs.
-const VERSION = '7137744630da8027';
+const VERSION = 'ca45b523e6bdca46';
 
 const PREFIX = 'bivana-';
 const CACHE = `${PREFIX}${VERSION}`;
@@ -40,13 +40,33 @@ async function activate() {
   await self.clients.claim();
 }
 
+// Safari asks for sound files in pieces (Range) and refuses to play a whole-file reply to that.
+async function inPieces(request, response) {
+  const wanted = /^bytes=(\d*)-(\d*)$/.exec(request.headers?.get('range') ?? '');
+  if (!wanted || (!wanted[1] && !wanted[2])) return response;
+  const body = await response.arrayBuffer();
+  const size = body.byteLength;
+  const start = wanted[1] ? Number(wanted[1]) : Math.max(0, size - Number(wanted[2]));
+  const end = wanted[1] && wanted[2] ? Math.min(Number(wanted[2]), size - 1) : size - 1;
+  if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  return new Response(body.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': response.headers.get('Content-Type') ?? 'audio/mp4',
+      'Content-Range': `bytes ${start}-${end}/${size}`,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
+
 async function answer(request) {
   const cache = await caches.open(CACHE);
   const url = new URL(request.url);
   url.search = '';
   if (url.href === at('./')) url.href = at('index.html');
   const hit = await cache.match(url.href);
-  if (hit) return hit;
+  if (hit) return inPieces(request, hit);
   try {
     return await fetch(request);
   } catch (error) {
