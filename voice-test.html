@@ -18,6 +18,8 @@
 <button id="b2">2. Tiếng Việt, any voice</button>
 <button id="b3">3. English, picked voice</button>
 <button id="b4">4. Tiếng Việt, picked voice</button>
+<button id="b5" style="background:#7fd1a8">5. English, NEW way</button>
+<button id="b6" style="background:#7fd1a8">6. Tiếng Việt, NEW way</button>
 <pre id="out">Loading voices…</pre>
 <script>
   const out = document.getElementById('out');
@@ -49,6 +51,22 @@
     u.onerror = (e) => log('ERROR ' + e.error + ': ' + text);
     synth.speak(u);
   }
+  function sayNoCancel(text, lang) {
+    if (!synth) { log('no speechSynthesis'); return; }
+    const go = () => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      const v = synth.getVoices().filter((x) => x.lang.toLowerCase().startsWith(lang.slice(0,2)))[0];
+      if (v) u.voice = v;
+      u.onstart = () => log('started: ' + text);
+      u.onend = () => log('ended: ' + text);
+      u.onerror = (e) => log('ERROR ' + e.error + ': ' + text);
+      synth.speak(u);
+    };
+    if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(go, 250); } else go();
+  }
+  document.getElementById('b5').onclick = () => sayNoCancel('Hello! Bi wakes up.', 'en-US');
+  document.getElementById('b6').onclick = () => sayNoCancel('Xin chào! Bi thức dậy.', 'vi-VN');
   document.getElementById('b1').onclick = () => say('Hello! Bi wakes up.', 'en-US', false);
   document.getElementById('b2').onclick = () => say('Xin chào! Bi thức dậy.', 'vi-VN', false);
   document.getElementById('b3').onclick = () => say('Hello! Bi wakes up.', 'en-US', true);
