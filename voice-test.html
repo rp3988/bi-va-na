@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice test</title>
+<style>
+  body { font: 18px -apple-system, system-ui, sans-serif; margin: 16px; background: #fff8e8; color: #20182a; }
+  button { font: inherit; font-weight: 700; display: block; width: 100%; margin: 10px 0; padding: 16px;
+           border: 3px solid #20182a; border-radius: 14px; background: #f08a24; color: #20182a; }
+  pre { white-space: pre-wrap; background: #fff; border: 2px solid #20182a; border-radius: 10px; padding: 10px; font-size: 14px; }
+</style>
+</head>
+<body>
+<h2>Bi và Na: voice test</h2>
+<p>Tap each button. Tell the team which ones you can hear.</p>
+<button id="b1">1. English, any voice</button>
+<button id="b2">2. Tiếng Việt, any voice</button>
+<button id="b3">3. English, picked voice</button>
+<button id="b4">4. Tiếng Việt, picked voice</button>
+<pre id="out">Loading voices…</pre>
+<script>
+  const out = document.getElementById('out');
+  const log = (s) => { out.textContent += '\n' + s; };
+  const synth = window.speechSynthesis;
+  function list() {
+    const v = synth ? synth.getVoices() : [];
+    const vi = v.filter((x) => /^vi/i.test(x.lang));
+    const en = v.filter((x) => /^en/i.test(x.lang));
+    out.textContent = 'speechSynthesis: ' + (synth ? 'yes' : 'NO') +
+      '\nstandalone (Home Screen): ' + (navigator.standalone ? 'yes' : 'no') +
+      '\nall voices: ' + v.length +
+      '\nVietnamese: ' + (vi.map((x) => x.name + ' (' + x.lang + ')').join(', ') || 'NONE') +
+      '\nEnglish: ' + en.length;
+    return { vi, en };
+  }
+  function say(text, lang, pick) {
+    if (!synth) { log('no speechSynthesis'); return; }
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    if (pick) {
+      const { vi, en } = list();
+      const v = (lang.startsWith('vi') ? vi : en)[0];
+      if (v) u.voice = v; else log('no ' + lang + ' voice to pick');
+    }
+    u.onstart = () => log('started: ' + text);
+    u.onend = () => log('ended: ' + text);
+    u.onerror = (e) => log('ERROR ' + e.error + ': ' + text);
+    synth.speak(u);
+  }
+  document.getElementById('b1').onclick = () => say('Hello! Bi wakes up.', 'en-US', false);
+  document.getElementById('b2').onclick = () => say('Xin chào! Bi thức dậy.', 'vi-VN', false);
+  document.getElementById('b3').onclick = () => say('Hello! Bi wakes up.', 'en-US', true);
+  document.getElementById('b4').onclick = () => say('Xin chào! Bi thức dậy.', 'vi-VN', true);
+  list();
+  if (synth) synth.onvoiceschanged = list;
+  setTimeout(list, 1500);
+</script>
+</body>
+</html>
