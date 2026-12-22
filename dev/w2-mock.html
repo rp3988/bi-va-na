@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'">
+<title>Bi và Na: Week 2 mock (dev only)</title>
+<link rel="stylesheet" href="../styles/fonts.css">
+<style>
+/* Same accents as styles/game.css: blue and green for Bi, pink and purple for Na. */
+:root { --backdrop: #a9d0f7; --accent: #2f7de1; --accent2: #3aa35b; --done: #bfe9c9; }
+:root[data-child="girl"] { --backdrop: #f7bbd8; --accent: #f06aa6; --accent2: #9b5fd6; --done: #e3d2f7; }
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { position: fixed; inset: 0; margin: 0; overflow: hidden; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+body { background: var(--backdrop); color: #20182a; font: 17px/1.3 "Baloo 2", system-ui, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 4px solid var(--accent2); outline-offset: 2px; }
+button:disabled { cursor: default; }
+canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+p, h1 { margin: 0; }
+#frame { position: absolute; inset: 0; max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px;
+  padding: max(6px, env(safe-area-inset-top)) 0 max(6px, env(safe-area-inset-bottom)); }
+
+/* Tester controls: not part of the game. */
+#mockbar { flex: none; display: flex; gap: 4px; margin: 0 6px; align-items: stretch; }
+#mockbar button { height: 44px; border: 3px solid #20182a; border-radius: 10px; background: #fff8e8; font-weight: 800; padding: 0; }
+#mockbar .child { width: 46px; }
+#mockbar .child[aria-pressed="true"] { background: var(--accent); }
+#mockbar .step { width: 44px; }
+#title { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  font: 800 14px/1.15 "Baloo 2", sans-serif; text-align: center; }
+#title small { font-weight: 600; font-size: 11px; opacity: .75; }
+
+/* The game's coin HUD. */
+#hud { flex: none; display: flex; align-items: center; justify-content: space-between; margin: 0 6px; min-height: 64px; gap: 6px; }
+#heoHud, #goal { height: 64px; display: flex; align-items: center; gap: 4px; padding: 2px 8px; background: #fff8e8;
+  border: 3px solid #20182a; border-radius: 14px; }
+#heoHud > canvas { width: 48px; height: 48px; }
+#heoHud.bump { animation: pop .4s; }
+.pips { display: flex; gap: 2px; align-items: center; }
+.pips canvas { width: 20px; height: 20px; }
+.pips canvas.empty { filter: grayscale(1); opacity: .25; }
+#goal canvas.kite { width: 40px; height: 40px; }
+@keyframes pop { from { transform: scale(.7); } 60% { transform: scale(1.12); } }
+
+#case { flex: none; display: flex; justify-content: center; padding: 8px 0; background: #ff8a3d;
+  border: solid #20182a; border-width: 4px 0; }
+#screen { position: relative; box-shadow: 0 0 0 5px #2a2440; border-radius: 4px; background: #000; overflow: hidden; }
+#cv { width: 100%; height: 100%; }
+#card { position: absolute; left: 0; right: 0; top: 4px; display: flex; justify-content: center; pointer-events: none; }
+#card .word { display: flex; align-items: center; gap: 10px; background: #fff; border: 4px solid #20182a; border-radius: 16px; padding: 0 16px; }
+#card .big { font: 800 52px/1.2 "Baloo 2", sans-serif; }
+#card .en { font-size: 18px; color: #6a5a7a; }
+#card .word > div { display: flex; flex-direction: column; align-items: center; }
+#card canvas { width: 72px; height: 72px; }
+
+#lower { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; margin: 2px 6px 0; }
+#loop { flex: none; display: flex; gap: 3px; }
+#loop span { flex: 1; text-align: center; font: 800 12px/1.15 "Baloo 2", sans-serif; background: #fff8e8; border: 2px solid #20182a;
+  border-radius: 8px; padding: 2px 0; opacity: .55; }
+#loop span.on { background: var(--accent); opacity: 1; }
+#loop span.was { background: var(--done); opacity: 1; }
+#dialog { flex: none; min-height: 92px; display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: #fff8e8;
+  border: 4px solid #20182a; border-radius: 10px; box-shadow: inset 0 0 0 3px #d8a45a; }
+#dialog.tap { cursor: pointer; }
+#dialog .who { flex: none; display: flex; flex-direction: column; align-items: center; font: 800 12px/1.1 "Baloo 2", sans-serif; }
+#dialog .who canvas { width: 48px; height: 48px; }
+#dialog .text { flex: 1; }
+#dialog .main { font: 600 21px/1.3 "Baloo 2", sans-serif; }
+#dialog .sub { font-size: 15px; line-height: 1.25; color: #6a5a7a; }
+#next { flex: none; width: 64px; height: 64px; border: 3px solid #20182a; border-radius: 14px; background: var(--accent); font-size: 26px; }
+#actions { flex: 1; min-height: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 8px; }
+.big-btn { flex: 1 1 0; max-width: 190px; min-width: 96px; height: 100%; max-height: 150px; min-height: 80px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px;
+  background: #fff; border: 4px solid #20182a; border-radius: 18px; font-weight: 800; font-size: 20px; line-height: 1.15; }
+.big-btn canvas { width: auto; height: auto; max-width: 100%; }
+.big-btn small { font-weight: 600; font-size: 13px; color: #6a5a7a; }
+.big-btn.wobble { animation: wobble .4s; }
+.big-btn.glow { border-color: var(--accent2); box-shadow: 0 0 0 4px var(--accent), 0 0 18px 6px var(--accent); }
+.big-btn.done { background: var(--done); }
+.big-btn.gone { visibility: hidden; }
+@keyframes wobble { 20%, 60% { transform: translateX(-8px) rotate(-4deg); } 40%, 80% { transform: translateX(8px) rotate(4deg); } }
+.six .big-btn { flex: 0 0 31%; height: calc(50% - 4px); min-height: 76px; font-size: 16px; }
+.four .big-btn { max-width: 100px; min-width: 64px; }
+.five .big-btn { max-width: 90px; min-width: 56px; flex-basis: 56px; }
+.mocknote { flex-basis: 100%; text-align: center; font: 600 13px/1.2 "Baloo 2", sans-serif; opacity: .8; }
+.flycoin { position: fixed; z-index: 9; width: 40px; height: 40px; pointer-events: none; transition: transform .45s ease-in; }
+
+@media (max-height: 700px) {
+  #frame { gap: 4px; }
+  #mockbar button { height: 36px; }
+  #hud { min-height: 50px; }
+  #heoHud, #goal { height: 50px; }
+  #heoHud > canvas { width: 36px; height: 36px; }
+  #case { padding: 6px 0; }
+  #dialog { min-height: 76px; padding: 4px 8px; }
+  #dialog .main { font-size: 17px; line-height: 1.22; }
+  #dialog .sub { font-size: 13px; }
+  #dialog .who canvas { width: 36px; height: 36px; }
+  #next { width: 56px; height: 56px; }
+  .big-btn { font-size: 16px; border-width: 3px; min-height: 64px; }
+  .big-btn small { font-size: 11px; }
+  .six .big-btn { min-height: 58px; font-size: 13px; }
+  #card .big { font-size: 40px; }
+  #card canvas { width: 56px; height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="frame">
+  <nav id="mockbar" aria-label="Mock controls (not part of the game)">
+    <button type="button" class="child" data-child="boy" aria-pressed="true">Bi</button>
+    <button type="button" class="child" data-child="girl" aria-pressed="false">Na</button>
+    <button type="button" class="step" id="prev" aria-label="Previous screen">◀</button>
+    <h1 id="title"></h1>
+    <button type="button" class="step" id="forward" aria-label="Next screen">▶</button>
+    <button type="button" class="step" id="restart" aria-label="Start this screen again">↻</button>
+  </nav>
+  <div id="hud">
+    <button type="button" id="heoHud"></button>
+    <div id="goal" role="img"></div>
+  </div>
+  <div id="case"><div id="screen">
+    <canvas id="cv" width="160" height="144" role="img" aria-label="Màn hình trò chơi"></canvas>
+    <div id="card" aria-live="polite"></div>
+  </div></div>
+  <div id="lower">
+    <div id="loop" aria-label="Five steps (mock label)" hidden></div>
+    <div id="dialog" role="group" aria-label="Lời thoại" aria-live="polite"></div>
+    <div id="actions" role="group" aria-label="Chọn một"></div>
+  </div>
+</main>
+<script type="module">
+// DEV ONLY clickable mock of the Week 2 screens (spec §10, W2-0). Not linked from the game, never
+// precached or published, no network beyond this app's own art files. No sound: Week 2 has no clips yet.
+import { loadArt, sprite, portrait, picture, tile } from '../src/gfx/index.js';
+import { paint } from '../src/gfx/pixels.js';
+import { PALETTES } from '../src/gfx/sprites/kids.js';
+import { swapColour } from '../src/ui/theme.js';
+
+// Copied by script from docs/week2-voice-script.md: id -> [who, vi, en].
+const LINES = {
+  ch_next: ["NAR", "Lần sau con muốn chọn gì?", "What would you like to choose next time?"],
+  ch_save: ["NAR", "Con để dành xu cho heo đất.", "You are saving your coins for the piggy bank."],
+  ch_spend: ["NAR", "Con mua kem. Mát quá!", "You bought an ice cream. So cool!"],
+  d10_end: ["NAR", "Con biết cần và muốn rồi!", "Now you know need and want!"],
+  d11_end: ["NAR", "Con đã tự chọn rồi. Giỏi lắm!", "You made your own choice. Well done!"],
+  d11_kem: ["NAR", "Ồ, xe kem kìa! Một cây kem hai xu.", "Oh, an ice cream cart! One ice cream is two coins."],
+  d12_end: ["NAR", "Tháp đổ, mình xây lại. Giỏi lắm!", "The tower fell, and we built it again. Great job!"],
+  d12_intro: ["NAR", "Lên đồi cỏ xếp tháp đá nhé.", "Let's go up the hill and stack a stone tower."],
+  d13_end: ["NAR", "Con có diều rồi! Mai mình thả diều nhé.", "You have your kite! Tomorrow we will fly it."],
+  d13_intro: ["NAR", "Tan học, mình mang heo đất ra chợ nhé.", "After school, let's take the piggy bank to the market."],
+  d9_end: ["NAR", "Hôm nay con được hai xu!", "You earned two coins today!"],
+  d9_help: ["NPC", "Mưa rồi! Cháu xách giúp cô hai rổ cá nhé?", "It's raining! Could you carry two fish baskets for me?"],
+  f_kite_join: ["NAR", "Cái diều vào sổ của con rồi!", "The kite is in your book!"],
+  goal_enough: ["NAR", "Đủ xu rồi!", "That's enough coins!"],
+  help_thanks_2: ["NPC", "Cảm ơn cháu! Bác gửi cháu hai xu.", "Thank you! Here are two coins for you."],
+  help_thanks_any: ["NPC", "Cảm ơn cháu nhiều! Xu này của cháu.", "Thank you so much! These coins are for you."],
+  kt_better: ["NAR", "Con đã cố gắng và có diều rồi!", "You kept trying and got your kite!"],
+  kt_got: ["NAR", "Con có diều rồi!", "You have a kite!"],
+  kt_help: ["NPC", "Cháu xếp diều lên kệ giúp bác nhé.", "Could you put the kites on the shelf for me?"],
+  kt_open: ["NAR", "Mở nắp heo đất, đếm xu nào!", "Open the piggy bank and count the coins!"],
+  kt_pay: ["NAR", "Đưa xu cho bác, mình đếm nhé.", "Give the coins to the seller. Let's count."],
+  kt_saved: ["NAR", "Con để dành nên đủ xu rồi! Giỏi quá!", "You saved, so you have enough! Well done!"],
+  kt_short: ["NAR", "Chưa đủ xu cho cái diều.", "Not enough coins for the kite yet."],
+  kt_think: ["NAR", "Mình giúp bác bán diều để có thêm xu nhé?", "Shall we help the kite seller to earn more coins?"],
+  nw_ask: ["NAR", "Con cần hay con muốn?", "Do you need it, or want it?"],
+  nw_intro: ["ME", "Cái gì mình cần, cái gì mình muốn?", "What do we need, and what do we want?"],
+  nw_need: ["NAR", "Mình cần cái này để khỏe.", "We need this to stay healthy."],
+  nw_think: ["NAR", "Mình nghĩ lại nhé.", "Let's think again."],
+  nw_want: ["NAR", "Cái này vui, nhưng không có mình vẫn khỏe.", "This is fun, but we are fine without it."],
+  pair_none: ["NAR", "Chữ này không đội mũ!", "This word wears no hat!"],
+  pair_pick: ["NAR", "Chọn mũ cho hợp với hình nhé.", "Pick the hat that fits the picture."],
+  pair_rule: ["NAR", "Cùng chữ, khác mũ, là khác nghĩa!", "Same letters, different hat, different meaning!"],
+  pair_task: ["NAR", "Trong thư có hai chữ giống nhau, chỉ khác cái mũ.", "Two words in the letter look the same, except for the hat."],
+  pc_choose: ["NAR", "Con chọn đi. Chọn cái nào cũng được.", "You choose. Either one is okay."],
+  pc_intro: ["NAR", "Rồng Con giơ thẻ. Mình cùng nghĩ nhé!", "Baby Dragon holds up the card. Let's think together!"],
+  pc_kem_good: ["NAR", "Kem mát và ngon.", "Ice cream is cool and yummy."],
+  pc_kem_notyet: ["NAR", "Heo đất sẽ đầy chậm hơn.", "The piggy bank fills up more slowly."],
+  pc_praise: ["NAR", "Con đã suy nghĩ kỹ lắm!", "You thought it through so well!"],
+  pc_save_good: ["NAR", "Heo đất gần đủ xu cho cái diều.", "The piggy bank gets close to the kite."],
+  pc_save_notyet: ["NAR", "Hôm nay không có kem.", "No ice cream today."],
+  rg_again: ["RONG", "Thử lại!", "Again!"],
+  rg_did_it: ["RONG", "Được rồi!", "I did it!"],
+  rg_oops: ["RONG", "Ối! Hihi!", "Oops! Hehe!"],
+  rp_d11_save: ["NAR", "Con để dành xu.", "I am saving coins."],
+  rp_d11_spend: ["NAR", "Con ăn kem.", "I had an ice cream."],
+  rs_better_1: ["NAR", "Lần này con làm tốt hơn rồi!", "You did better this time!"],
+  rs_chua: ["NAR", "Con chưa làm được… CHƯA thôi!", "You can't do it… YET!"],
+  rs_feel_1: ["NAR", "Buồn một chút cũng không sao.", "It's okay to feel a bit sad."],
+  rs_feel_rong: ["NAR", "Rồng Con buồn một chút. Không sao đâu.", "Baby Dragon feels a bit sad. That's okay."],
+  rs_getup_1: ["NAR", "Mình đứng dậy nào!", "Let's get back up!"],
+  tw_fall: ["NAR", "Ối! Tháp đổ rồi!", "Oh no! The tower fell down!"],
+  tw_how: ["NAR", "Chạm vào từng hòn đá để xếp lên.", "Tap each stone to stack it up."],
+  tw_rong: ["NAR", "Rồng Con cũng xếp một cái tháp.", "Baby Dragon stacks a tower too."],
+  tw_stand: ["NAR", "Tháp đứng vững rồi!", "The tower stands up tall!"],
+  tw_think: ["NAR", "Hòn đá to ở dưới thì tháp vững hơn.", "A big stone at the bottom makes the tower steady."],
+  ui_btn_good: ["NAR", "Điều hay", "Good side"],
+  ui_btn_need: ["NAR", "Cần", "Need"],
+  ui_btn_nohat: ["NAR", "Không mũ", "No hat"],
+  ui_btn_notyet: ["NAR", "Điều chưa hay", "Not-so-good side"],
+  ui_btn_save: ["NAR", "Để dành", "Save"],
+  ui_btn_spend: ["NAR", "Ăn kem", "Ice cream"],
+  ui_btn_want: ["NAR", "Muốn", "Want"],
+  ui_heo: ["NAR", "Heo đất của con nè!", "Here is your piggy bank!"],
+  xu_bank: ["ME", "Bỏ xu vào heo đất nào!", "Let's put the coins in the piggy bank!"],
+  xu_bank_done: ["NAR", "Heo đất có thêm xu rồi!", "The piggy bank has more coins!"],
+  xu_count: ["NAR", "Mình đếm xu nhé.", "Let's count the coins."],
+  xu_earn: ["NAR", "Con được xu rồi!", "You earned coins!"],
+  xu_tap: ["NAR", "Chạm vào từng xu để đếm nhé.", "Tap each coin to count it."],
+  xu_zero: ["NAR", "Heo đất chưa có xu.", "The piggy bank has no coins yet."],
+};
+
+const $ = (id) => document.getElementById(id);
+const OUT = '#20182a';
+const COPPER = '#c8641a';
+const ORANGE = '#f28c28';
+const CREAM = '#fff8e8';
+const BROWN = '#8a5a2a';
+const DARK = '#5a3010';
+const TAN = '#c9945a';
+
+function el(tag, { text, className, label, onClick } = {}, ...children) {
+  const node = document.createElement(tag);
+  if (tag === 'button') node.type = 'button';
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  if (label) node.setAttribute('aria-label', label);
+  if (onClick) node.addEventListener('click', onClick);
+  node.append(...children);
+  return node;
+}
+
+/* ---------- Mock-only pixel art: flat shapes with one dark outline, like content/art ---------- */
+function art(w, h, draw, outline = true) {
+  const grid = Array.from({ length: h }, () => Array(w).fill(null));
+  const put = (x, y, c) => { if (x >= 0 && y >= 0 && x < w && y < h) grid[y][x] = c; };
+  const g = {
+    dot: put,
+    rect(x, y, rw, rh, c) { for (let j = 0; j < rh; j += 1) for (let i = 0; i < rw; i += 1) put(x + i, y + j, c); },
+    oval(cx, cy, rx, ry, c) {
+      for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) {
+        if (((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2 <= 1) put(x, y, c);
+      }
+    },
+    line(x0, y0, x1, y1, c) {
+      const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+      for (let i = 0; i <= n; i += 1) put(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), c);
+    },
+  };
+  draw(g);
+  if (outline) {
+    const edge = [];
+    for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) {
+      if (!grid[y][x] && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => grid[y + b]?.[x + a] && grid[y + b][x + a] !== OUT)) edge.push([x, y]);
+    }
+    for (const [x, y] of edge) grid[y][x] = OUT;
+  }
+  const colours = [];
+  const rows = grid.map((row) => row.map((c) => {
+    if (!c) return '.';
+    if (!colours.includes(c)) colours.push(c);
+    return String.fromCharCode(65 + colours.indexOf(c));
+  }).join(''));
+  return paint(rows, (ch) => (ch === '.' ? null : colours[ch.charCodeAt(0) - 65]));
+}
+
+const coin = () => art(12, 12, (g) => { g.oval(6, 6, 4.8, 4.8, COPPER); g.oval(6, 6, 3.4, 3.4, ORANGE); g.rect(5, 4, 2, 4, COPPER); g.dot(4, 3, CREAM); });
+const PICS = {
+  icecream: () => art(32, 32, (g) => {
+    for (let y = 16; y < 30; y += 1) { const half = Math.round((30 - y) * .5); g.rect(16 - half, y, half * 2, 1, TAN); }
+    g.line(12, 19, 18, 25, BROWN); g.line(20, 19, 14, 25, BROWN);
+    g.oval(16, 13, 8.5, 6.5, CREAM); g.oval(16, 7, 6, 5, ORANGE); g.dot(13, 6, CREAM); g.rect(9, 15, 14, 2, CREAM);
+  }),
+  kite: () => art(32, 32, (g) => {
+    for (let y = 2; y <= 21; y += 1) { const half = y <= 10 ? Math.round((y - 2) * 1.25) : Math.round((21 - y) * .91); g.rect(16 - half, y, half * 2 + 1, 1, ORANGE); }
+    g.line(16, 3, 16, 20, BROWN); g.line(7, 10, 25, 10, BROWN); g.dot(12, 7, CREAM); g.dot(11, 8, CREAM);
+    g.line(16, 22, 12, 25, BROWN); g.line(12, 25, 18, 27, BROWN); g.line(18, 27, 13, 30, BROWN);
+    g.rect(10, 24, 3, 2, CREAM); g.rect(18, 26, 3, 2, COPPER);
+  }),
+  water: () => art(32, 32, (g) => {
+    for (let y = 6; y <= 27; y += 1) { const half = 9 - Math.floor((y - 6) / 8); g.rect(16 - half, y, half * 2, 1, CREAM); }
+    for (let y = 12; y <= 25; y += 1) { const half = 7 - Math.floor((y - 6) / 8); g.rect(16 - half, y, half * 2, 1, '#9fd4e8'); }
+    g.rect(11, 13, 2, 9, CREAM);
+  }),
+  pig: () => art(32, 32, (g) => {
+    g.oval(17, 19, 11, 8, TAN); g.rect(9, 24, 4, 5, TAN); g.rect(22, 24, 4, 5, TAN); g.oval(9, 14, 6.5, 6, TAN);
+    g.rect(4, 6, 3, 4, BROWN); g.rect(11, 6, 3, 4, BROWN); g.oval(8, 17, 3.5, 2.6, CREAM);
+    g.dot(7, 17, DARK); g.dot(9, 17, DARK); g.dot(6, 12, OUT); g.dot(11, 12, OUT);
+    g.line(28, 16, 30, 13, BROWN); g.dot(29, 12, BROWN);
+  }),
+  wilted: () => art(32, 32, (g) => {
+    g.rect(10, 24, 13, 6, COPPER); g.rect(9, 23, 15, 2, ORANGE);
+    g.line(16, 22, 16, 12, '#7a7a3a'); g.line(16, 12, 19, 8, '#7a7a3a'); g.line(19, 8, 23, 10, '#7a7a3a');
+    g.oval(24, 14, 4, 4, ORANGE); g.oval(24, 13, 1.6, 1.6, DARK);
+    g.oval(11, 19, 3.5, 1.8, '#9a8a4a'); g.oval(20, 20, 3.5, 1.8, '#9a8a4a');
+  }),
+  thumb: () => art(32, 32, (g) => {
+    g.rect(13, 4, 5, 12, TAN); g.oval(15.5, 5, 2.6, 2.6, TAN); g.rect(11, 14, 15, 14, TAN);
+    for (const y of [18, 22]) g.line(18, y, 25, y, BROWN);
+    g.rect(5, 14, 5, 15, BROWN);
+  }),
+  think: () => art(32, 32, (g) => {
+    g.oval(16, 15, 12.5, 12.5, CREAM); g.rect(10, 11, 3, 4, DARK); g.rect(19, 12, 3, 3, DARK);
+    g.line(9, 8, 13, 8, DARK); g.line(19, 9, 23, 7, DARK); g.line(13, 20, 19, 19, DARK);
+    g.rect(9, 25, 14, 5, TAN); g.rect(17, 22, 4, 4, TAN);
+  }),
+  cart: () => art(40, 32, (g) => {
+    g.rect(6, 14, 28, 11, CREAM); g.rect(6, 19, 28, 2, ORANGE); g.rect(4, 4, 32, 4, ORANGE);
+    for (let x = 6; x < 34; x += 8) g.rect(x, 4, 4, 4, CREAM);
+    g.line(8, 8, 8, 13, BROWN); g.line(31, 8, 31, 13, BROWN);
+    g.oval(12, 27, 3.5, 3.5, BROWN); g.oval(28, 27, 3.5, 3.5, BROWN);
+  }),
+  basket: () => art(24, 18, (g) => {
+    for (let y = 7; y < 17; y += 1) { const half = 11 - Math.floor((y - 7) / 3); g.rect(12 - half, y, half * 2, 1, TAN); }
+    for (let x = 4; x < 21; x += 4) g.line(x, 8, x, 15, BROWN);
+    g.rect(1, 6, 22, 2, BROWN); g.oval(9, 4, 4, 2.2, ORANGE); g.oval(16, 4, 4, 2.2, COPPER);
+  }),
+};
+const stone = (size) => {
+  const [w, h] = [[34, 14], [26, 12], [18, 10]][size];
+  return art(w, h, (g) => {
+    g.oval(w / 2, h / 2, w / 2 - 1.2, h / 2 - 1.2, size === 1 ? BROWN : TAN);
+    g.line(Math.round(w * .3), 3, Math.round(w * .5), 3, CREAM);
+  });
+};
+const cache = new Map();
+const pic = (name) => {
+  if (!cache.has(name)) cache.set(name, name === 'coin' ? coin() : PICS[name] ? PICS[name]() : picture(name));
+  return cache.get(name);
+};
+function copy(source, scale = 1) {
+  const c = el('canvas');
+  c.width = source.width; c.height = source.height;
+  c.getContext('2d').drawImage(source, 0, 0);
+  if (scale) { c.style.width = `${source.width * scale}px`; c.style.height = `${source.height * scale}px`; }
+  return c;
+}
+/** An existing sprite with some colours changed (neutral clothes for the Week 2 sellers). */
+function recolour(id, pairs) {
+  const c = copy(sprite(id), 0);
+  const context = c.getContext('2d');
+  const image = context.getImageData(0, 0, c.width, c.height);
+  for (const [from, to] of pairs) swapColour(image.data, from, to);
+  context.putImageData(image, 0, 0);
+  return c;
+}
+
+/* ---------- The heo đất: the game's own picture, plus our lid underneath ---------- */
+function heo(open) {
+  const c = el('canvas');
+  c.width = 32; c.height = 38;
+  const x = c.getContext('2d');
+  x.drawImage(picture('heodat'), 0, 0);
+  const box = (bx, by, w, h, colour) => { x.fillStyle = colour; x.fillRect(bx, by, w, h); };
+  if (open) {
+    // The opening under the belly, and the round lid swung down on its hinge.
+    box(11, 27, 10, 3, OUT); box(12, 28, 8, 2, DARK);
+    box(8, 28, 6, 10, OUT); box(9, 29, 4, 8, TAN); box(10, 32, 2, 2, DARK);
+  } else {
+    box(12, 27, 8, 3, OUT); box(13, 27, 6, 2, TAN); box(15, 28, 2, 1, DARK);
+  }
+  return c;
+}
+
+/* ---------- State ---------- */
+const state = { child: 'boy', index: 0, bank: 0, pocket: 0, goal: false, choice: null, run: 0 };
+const CANCEL = Symbol('cancel');
+let abort = [];
+const step = (start) => new Promise((resolve, reject) => { abort.push(() => reject(CANCEL)); start(resolve); });
+const pause = (ms) => step((done) => setTimeout(done, ms));
+
+/* ---------- Screen (160x144) ---------- */
+const cv = $('cv');
+const ctx = cv.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+const draw = (source, x, y, scale = 1) => { ctx.imageSmoothingEnabled = false; ctx.drawImage(source, x, y, source.width * scale, source.height * scale); };
+const kidLook = (outfit) => ({ gender: state.child, colorHex: PALETTES[state.child][0], outfit: outfit ? `${outfit}_${state.child}` : null });
+const kid = (outfit, dir = 'd') => sprite('kid', { ...kidLook(outfit), dir, frame: 0 });
+function ground(set, pathFrom = 6, base = 'G') {
+  for (let y = 0; y < 9; y += 1) for (let x = 0; x < 10; x += 1) {
+    const ch = y >= pathFrom && y < pathFrom + 2 && set !== 'bedroom' ? 'P' : base;
+    draw(tile(set, ch), x * 16, y * 16);
+  }
+}
+function room() {
+  for (let y = 0; y < 9; y += 1) for (let x = 0; x < 10; x += 1) draw(tile('bedroom', y < 3 ? 'W' : 'f'), x * 16, y * 16);
+}
+let repaint = () => {};
+const scene = (paintScene) => { repaint = paintScene; ctx.clearRect(0, 0, 160, 144); repaint(); };
+const redraw = () => scene(repaint);
+
+/* ---------- HUD ---------- */
+function hud() {
+  const total = state.bank + state.pocket;
+  const pips = el('span', { className: 'pips' });
+  for (let i = 0; i < 5; i += 1) { const c = copy(pic('coin'), 0); if (i >= total) c.className = 'empty'; pips.append(c); }
+  const button = $('heoHud');
+  button.replaceChildren(copy(heo(false), 0), pips);
+  button.setAttribute('aria-label', `Heo đất: ${total} xu`);
+  const goal = $('goal');
+  goal.hidden = !state.goal;
+  if (state.goal) {
+    const kite = copy(pic('kite'), 0); kite.className = 'kite';
+    const meter = el('span', { className: 'pips' });
+    for (let i = 0; i < 5; i += 1) { const c = copy(pic('coin'), 0); if (i >= total) c.className = 'empty'; meter.append(c); }
+    goal.replaceChildren(kite, meter);
+    goal.setAttribute('aria-label', `Cái diều: ${Math.min(total, 5)} trên 5 xu`);
+    button.replaceChildren(copy(heo(false), 0), el('b', { text: `${total} xu` }));
+  }
+}
+
+/* ---------- Dialogue, word card, choices ---------- */
+const NAMES = { ME: 'Mẹ', RONG: 'Rồng Con', NPC: 'Cô bác', KID: null };
+function line(id, { wait = true } = {}) {
+  const [who, vi, en] = LINES[id];
+  const box = $('dialog');
+  const parts = [];
+  const face = who === 'KID' ? copy(kid(null), 0) : who === 'NAR' ? null : portrait(who);
+  const name = who === 'KID' ? (state.child === 'boy' ? 'Bi' : 'Na') : NAMES[who];
+  if (face) parts.push(el('div', { className: 'who' }, face, el('span', { text: name })));
+  parts.push(el('div', { className: 'text' }, el('p', { className: 'main', text: vi }), el('p', { className: 'sub', text: en })));
+  box.dataset.line = id;
+  box.onclick = null;
+  box.classList.toggle('tap', wait);
+  if (!wait) { box.replaceChildren(...parts); return Promise.resolve(); }
+  return step((done) => {
+    const next = el('button', { text: '▼', label: 'Tiếp' });
+    next.id = 'next';
+    box.replaceChildren(...parts, next);
+    // A short guard so that the tap that led here does not also skip this line.
+    const from = performance.now();
+    box.onclick = () => {
+      if (performance.now() - from < 250) return;
+      box.onclick = null;
+      next.remove();
+      box.classList.remove('tap');
+      done();
+    };
+  });
+}
+const lines = async (...ids) => { for (const id of ids) await line(id); };
+const tell = (id) => line(id, { wait: false });
+
+function card(vi, en, image) {
+  if (!vi) { $('card').replaceChildren(); return; }
+  const text = el('div', {}, el('span', { className: 'big', text: vi }), el('span', { className: 'en', text: en ?? '' }));
+  $('card').replaceChildren(el('div', { className: 'word' }, ...(image ? [copy(image, 0)] : []), text));
+}
+const NUMBERS = [['một', 'one'], ['hai', 'two'], ['ba', 'three'], ['bốn', 'four'], ['năm', 'five']];
+const count = (n) => card(...NUMBERS[n - 1]);
+
+function big({ image, scale = 2, text, sub, label, className = '', onClick }) {
+  const b = el('button', { className: `big-btn ${className}`, label, onClick });
+  if (image) b.append(copy(image, window.innerHeight < 700 ? Math.min(scale, image.width <= 20 ? 2.2 : 1.25) : scale));
+  if (text) b.append(el('span', { text }));
+  if (sub) b.append(el('small', { text: sub }));
+  return b;
+}
+function actions(buttons, className = '') {
+  $('actions').className = className;
+  $('actions').replaceChildren(...buttons);
+}
+/** Waits for one of the buttons. Each item: the options of big() plus `value`. */
+const choose = (items, className) => step((done) => {
+  actions(items.map((item) => big({ ...item, onClick: () => { actions([]); done(item.value); } })), className);
+});
+const note = (text) => el('p', { className: 'mocknote', text });
+
+/** Every button must be tapped once, in any order. */
+const tapEach = (items, onTap, className) => step((done) => {
+  let left = items.length;
+  let tapped = 0;
+  actions(items.map((item) => big({ ...item, onClick: async (event) => {
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    button.disabled = true;
+    button.classList.add('gone');
+    tapped += 1;
+    onTap(tapped, item, button);
+    left -= 1;
+    if (!left) done();
+  } })), className);
+});
+
+function fly(fromButton, to) {
+  const a = fromButton.getBoundingClientRect();
+  const b = to.getBoundingClientRect();
+  const c = copy(pic('coin'), 0);
+  c.className = 'flycoin';
+  c.style.left = `${a.left + a.width / 2 - 20}px`;
+  c.style.top = `${a.top + a.height / 2 - 20}px`;
+  document.body.append(c);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    c.style.transform = `translate(${b.left + b.width / 2 - a.left - a.width / 2}px, ${b.top + b.height / 2 - a.top - a.height / 2}px)`;
+  }));
+  setTimeout(() => c.remove(), 500);
+}
+const coinButtons = (n) => Array.from({ length: n }, (_, i) => ({ image: pic('coin'), scale: 5, label: `Xu ${i + 1}`, className: 'coinbtn' }));
+const rowClass = (n) => (n >= 5 ? 'five' : n >= 4 ? 'four' : '');
+
+/** Tap each coin; it is counted aloud (shown) and flies to the HUD. */
+async function earn(n) {
+  await lines('xu_earn');
+  await tell('xu_tap');
+  await tapEach(coinButtons(n), (k, _, button) => {
+    fly(button, $('heoHud'));
+    state.pocket += 1;
+    count(k);
+    hud();
+  }, rowClass(n));
+  await pause(700);
+  card();
+}
+/** The lid underneath opens, coins are counted, and the lid closes. Nothing is ever broken. */
+async function openAndCount(paintBack) {
+  const total = state.bank + state.pocket;
+  const show = (open, shown) => scene(() => {
+    paintBack();
+    draw(heo(open), 48, 46, 2);
+    for (let i = 0; i < shown; i += 1) draw(pic('coin'), 30 + i * 21, 124);
+  });
+  await tell('xu_count');
+  show(true, 0);
+  await pause(600);
+  if (!total) { show(true, 0); await lines('xu_zero'); }
+  for (let k = 1; k <= total; k += 1) { show(true, k); count(k); await pause(650); }
+  await pause(500);
+  card();
+  show(false, 0);
+}
+
+function loopStep(n) {
+  const names = ['Feel', 'Get up', 'Think', 'Try again', 'Celebrate'];
+  const box = $('loop');
+  box.hidden = n === null;
+  if (n === null) return;
+  box.replaceChildren(...names.map((name, i) => el('span', { className: i === n ? 'on' : i < n ? 'was' : '', text: `${i + 1} ${name}` })));
+}
+
+/* ---------- The screens ---------- */
+const bedroomWithHeo = (open = false) => () => {
+  room();
+  draw(heo(open), 48, 46, 2);
+  draw(kid(null, 'r'), 10, 92, 2);
+  draw(sprite('pet_small'), 118, 92, 2);
+};
+
+const SCREENS = [
+  {
+    title: 'Xu: coin bar',
+    en: 'coin bar + piggy bank',
+    goal: true,
+    bank: 3,
+    async run() {
+      scene(bedroomWithHeo());
+      for (;;) {
+        await tell('ui_heo');
+        const picked = await choose([
+          { value: 'open', image: heo(false), scale: 2, text: 'Heo đất', sub: 'tap to count' },
+          { value: 0, text: '0 xu', sub: 'mock: empty' },
+          { value: 5, text: '5 xu', sub: 'mock: full' },
+        ]);
+        if (picked === 'open') await openAndCount(() => { room(); draw(sprite('pet_small'), 118, 92, 2); });
+        else { state.bank = picked; hud(); }
+        scene(bedroomWithHeo());
+      }
+    },
+  },
+  {
+    title: 'Kiếm xu',
+    en: 'earn coins, piggy bank',
+    bank: 1,
+    async run() {
+      let carried = 0;
+      const river = () => {
+        ground('village', 6);
+        draw(recolour('seller', [['#e2463b', ORANGE], ['#c83a3a', COPPER], ['#3aa35b', BROWN]]), 108, 56, 2);
+        draw(kid('raincoat', 'r'), 36, 62, 2);
+        for (let i = 0; i < 2; i += 1) draw(pic('basket'), i < carried ? 104 + i * 26 : 8 + i * 28, i < carried ? 92 : 104);
+      };
+      scene(river);
+      await lines('d9_help');
+      await tell('d9_help');
+      await tapEach([1, 2].map((i) => ({ image: pic('basket'), scale: 4, label: `Rổ cá ${i}` })), () => { carried += 1; redraw(); });
+      await lines('help_thanks_2');
+      await earn(2);
+
+      scene(bedroomWithHeo());
+      await lines('xu_bank');
+      await tell('xu_tap');
+      const startBank = state.bank;
+      await tapEach(coinButtons(2), (k, _, button) => {
+        fly(button, $('cv'));
+        state.pocket -= 1;
+        state.bank += 1;
+        count(startBank + k);
+        hud();
+      });
+      await pause(800);
+      card();
+      await lines('xu_bank_done');
+      await tell('xu_count');
+      await choose([{ value: 1, image: heo(false), scale: 2, text: 'Mở nắp', sub: 'open the little lid' }]);
+      await openAndCount(() => { room(); draw(sprite('pet_small'), 118, 92, 2); });
+      await lines('d9_end');
+    },
+  },
+  {
+    title: 'Cần / Muốn',
+    en: 'need or want',
+    bank: 3,
+    async run() {
+      const market = () => {
+        ground('village', 6);
+        draw(sprite('me'), 24, 60, 2);
+        draw(kid('uniform', 'r'), 64, 62, 2);
+        draw(sprite('pet_small'), 108, 62, 2);
+      };
+      scene(market);
+      await lines('nw_intro');
+      const items = [
+        { vi: 'cơm', en: 'rice', image: 'rice', need: true },
+        { vi: 'kem', en: 'ice cream', image: 'icecream', need: false },
+        { vi: 'nước', en: 'water', image: 'water', need: true },
+        { vi: 'diều', en: 'kite', image: 'kite', need: false },
+      ];
+      for (const item of items) {
+        card(item.vi, item.en, pic(item.image));
+        await tell('nw_ask');
+        let misses = 0;
+        await step((done) => {
+          const buttons = [true, false].map((need) => {
+            const id = need ? 'ui_btn_need' : 'ui_btn_want';
+            const button = big({ image: pic('basket'), scale: 4, text: LINES[id][1], sub: LINES[id][2], onClick: () => {
+              if (need === item.need) { actions([]); done(); return; }
+              misses += 1;
+              button.classList.remove('wobble');
+              void button.offsetWidth;
+              button.classList.add('wobble');
+              tell('nw_think');
+              if (misses >= 3) buttons[item.need ? 0 : 1].classList.add('glow');
+            } });
+            return button;
+          });
+          actions(buttons);
+        });
+        await lines(item.need ? 'nw_need' : 'nw_want');
+        card();
+      }
+      await lines('d10_end');
+    },
+  },
+  {
+    title: 'Điều hay / chưa hay',
+    en: 'good side, not-so-good side',
+    pocket: 2,
+    bank: 3,
+    async run() {
+      const pool = (option) => () => {
+        ground('pool', 6);
+        draw(portrait('RONG'), 56, 24, 1);
+        draw(pic(option), 64, 80, 1);
+        draw(kid('swim', 'r'), 10, 90, 2);
+      };
+      scene(pool('icecream'));
+      await lines('pc_intro');
+      const options = [
+        { image: 'icecream', good: 'pc_kem_good', notYet: 'pc_kem_notyet', name: 'Ăn kem' },
+        { image: 'heodat', good: 'pc_save_good', notYet: 'pc_save_notyet', name: 'Để dành' },
+      ];
+      for (const option of options) {
+        scene(pool(option.image));
+        await tell('pc_intro');
+        const seen = new Set();
+        await step((done) => {
+          const sides = [['ui_btn_good', 'thumb', option.good], ['ui_btn_notyet', 'think', option.notYet]].map(([label, image, say]) => {
+            const button = big({ image: pic(image), scale: 2, text: LINES[label][1], sub: LINES[label][2], onClick: async () => {
+              seen.add(say);
+              button.classList.add('done');
+              tell(say);
+              if (seen.size === 2 && !$('actions').querySelector('.go')) {
+                $('actions').append(big({ text: '▶', label: 'Tiếp', className: 'go', onClick: () => { actions([]); done(); } }));
+              }
+            } });
+            return button;
+          });
+          actions([note(`${option.name}: tap both sides of the card`), ...sides]);
+        });
+      }
+      await tell('pc_choose');
+      await choose([{ value: 1, text: 'Chọn', sub: 'go to the choice' }]);
+      go(4);
+    },
+  },
+  {
+    title: 'Để dành hay kem?',
+    en: 'save or ice cream',
+    pocket: 2,
+    bank: 3,
+    async run() {
+      let bought = false;
+      const pool = () => {
+        ground('pool', 6);
+        draw(pic('cart'), 96, 58, 1.5);
+        draw(kid('swim', 'r'), 34, 66, 2);
+        draw(sprite('pet_small'), 2, 70, 2);
+        if (bought) draw(pic('icecream'), 62, 52, 1);
+      };
+      scene(pool);
+      await lines('d11_kem');
+      await tell('pc_choose');
+      const picked = await choose([
+        { value: 'save', image: heo(false), scale: 2.5, text: LINES.ui_btn_save[1], sub: LINES.ui_btn_save[2] },
+        { value: 'spend', image: pic('icecream'), scale: 2.8, text: LINES.ui_btn_spend[1], sub: '2 xu' },
+      ]);
+      state.choice = picked;
+      if (picked === 'save') { state.bank += state.pocket; state.pocket = 0; } else { state.pocket -= 2; bought = true; }
+      hud();
+      redraw();
+      await lines(picked === 'save' ? 'ch_save' : 'ch_spend', 'pc_praise');
+      await lines(picked === 'save' ? 'rp_d11_save' : 'rp_d11_spend', 'd11_end');
+      await tell('d11_end');
+      const next = await choose([
+        { value: 'again', text: '↻', sub: 'mock: try the other choice' },
+        { value: 'kite', image: pic('kite'), scale: 2, text: '▶', sub: 'mock: on to Day 13' },
+      ]);
+      go(next === 'kite' ? 5 : 4);
+    },
+  },
+  {
+    title: 'Mua diều',
+    en: 'Day 13: not enough yet',
+    goal: true,
+    bank: 0,
+    async run() {
+      let shelf = 0;
+      let have = false;
+      const stall = () => {
+        ground('school', 6);
+        draw(recolour('seller', [['#e2463b', ORANGE], ['#c83a3a', COPPER], ['#3aa35b', TAN]]), 112, 58, 2);
+        ctx.fillStyle = OUT; ctx.fillRect(62, 39, 92, 4);
+        ctx.fillStyle = BROWN; ctx.fillRect(63, 40, 90, 2);
+        if (!have) draw(pic('kite'), 118, 8);
+        for (let i = 0; i < shelf; i += 1) draw(pic('kite'), 62 + i * 28, 8);
+        draw(kid('uniform', 'r'), 14, 66, 2);
+        if (have) draw(pic('kite'), 40, 34, 1);
+        draw(heo(false), 52, 92, 1);
+      };
+      scene(stall);
+      await tell('d13_intro');
+      const path = await choose([
+        { value: 'spend', image: pic('icecream'), scale: 2, text: '3 xu', sub: 'had ice cream', className: state.choice === 'save' ? '' : 'glow' },
+        { value: 'save', image: heo(false), scale: 2, text: '5 xu', sub: 'saved', className: state.choice === 'save' ? 'glow' : '' },
+      ]);
+      state.bank = path === 'save' ? 5 : 3;
+      hud();
+      await lines('kt_open');
+      await openAndCount(() => ground('school', 6));
+      scene(stall);
+      const pay = async () => {
+        await tell('kt_pay');
+        await tapEach(coinButtons(5), (k, _, button) => {
+          fly(button, $('cv'));
+          if (state.pocket) state.pocket -= 1; else state.bank -= 1;
+          count(k);
+          hud();
+        }, 'five');
+        await pause(600);
+        card();
+        have = true;
+        redraw();
+        await lines('kt_got');
+      };
+      if (state.bank >= 5) {
+        await lines('goal_enough');
+        await pay();
+        await lines('kt_saved');
+      } else {
+        await lines('kt_short');
+        loopStep(0); await lines('rs_feel_1');
+        loopStep(1); await lines('rs_getup_1');
+        loopStep(2); await lines('rs_chua', 'kt_think');
+        loopStep(3); await lines('kt_help');
+        await tell('kt_help');
+        await tapEach([1, 2].map((i) => ({ image: pic('kite'), scale: 3, label: `Cái diều ${i}` })), () => { shelf += 1; redraw(); });
+        await lines('help_thanks_any');
+        await earn(2);
+        await pay();
+        loopStep(4); await lines('kt_better');
+      }
+      await lines('ch_next', 'f_kite_join', 'd13_end');
+      loopStep(null);
+    },
+  },
+  {
+    title: 'Không mũ',
+    en: 'the “no hat” card',
+    bank: 0,
+    async run() {
+      const letter = () => {
+        ground('field', 6);
+        draw(sprite('farmer'), 112, 68, 2);
+        draw(kid('sunhat', 'r'), 16, 68, 2);
+      };
+      scene(letter);
+      await lines('pair_rule', 'pair_task');
+      const hats = [
+        ['sac', 'Vút', 'friend_vut'], ['huyen', 'Lăn', 'friend_lan'], ['hoi', 'Móc', 'friend_moc'],
+        ['nga', 'Sóng', 'friend_song'], ['nang', 'Chấm', 'friend_cham'],
+      ];
+      const none = art(20, 12, (g) => {
+        for (let x = 1; x < 19; x += 3) g.rect(x, 10, 2, 1, BROWN);
+        for (const [x, y] of [[4, 8], [5, 6], [6, 4], [8, 2], [11, 2], [13, 4], [14, 6], [15, 8]]) g.rect(x, y - 1, 2, 2, BROWN);
+      }, false);
+      for (const word of [
+        { base: 'heo', vi: 'heo', en: 'pig', image: 'pig', answer: 'none' },
+        { base: 'heo', vi: 'héo', en: 'wilted', image: 'wilted', answer: 'sac' },
+      ]) {
+        card(word.base, '?', pic(word.image));
+        await tell('pair_pick');
+        let misses = 0;
+        await step((done) => {
+          const buttons = [...hats, ['none', LINES.ui_btn_nohat[1], null]].map(([id, name, friend]) => {
+            const button = big({
+              image: friend ? sprite(friend) : none, scale: friend ? 3 : 2.4, text: name,
+              sub: friend ? '' : LINES.ui_btn_nohat[2],
+              onClick: () => {
+                if (id === word.answer) { actions([]); done(); return; }
+                misses += 1;
+                button.classList.remove('wobble');
+                void button.offsetWidth;
+                button.classList.add('wobble');
+                if (misses >= 3) buttons.find((b) => b.dataset.id === word.answer).classList.add('glow');
+              },
+            });
+            button.dataset.id = id;
+            return button;
+          });
+          actions(buttons, 'six');
+        });
+        card(word.vi, word.en, pic(word.image));
+        if (word.answer === 'none') await lines('pair_none');
+        else await choose([{ value: 1, text: '▶', label: 'Tiếp' }]);
+        card();
+      }
+      await tell('pair_rule');
+    },
+  },
+  {
+    title: 'Tháp đá',
+    en: 'stone tower setback',
+    bank: 0,
+    async run() {
+      const stack = [];
+      let tumbled = false;
+      let pet = false;
+      const hill = () => {
+        ground('hill', 6);
+        draw(kid('jacket', 'r'), 12, 70, 2);
+        draw(sprite('pet_small'), 118, 70, 2);
+        if (tumbled) {
+          draw(stone(0), 44, 108); draw(stone(1), 84, 112); draw(stone(2), 108, 118);
+          return;
+        }
+        let y = 104;
+        const x = pet ? 100 : 66;
+        for (const size of stack) {
+          const s = stone(size);
+          y -= s.height - 2;
+          draw(s, x - s.width / 2 + 14, y);
+        }
+      };
+      const names = ['to', 'vừa', 'nhỏ'];
+      const stones = (order) => order.map((size) => ({ size, image: stone(size), scale: 3, label: `Hòn đá ${names[size]}` }));
+      /** `guided`: the next right stone glows, others only wobble. */
+      const build = (guided) => step((done) => {
+        const buttons = stones([2, 0, 1]).map((item) => {
+          const button = big({ ...item, onClick: () => {
+            if (guided && item.size !== stack.length) {
+              button.classList.remove('wobble'); void button.offsetWidth; button.classList.add('wobble');
+              return;
+            }
+            stack.push(item.size);
+            button.disabled = true;
+            button.classList.add('gone');
+            button.classList.remove('glow');
+            redraw();
+            if (stack.length === 3) { actions([]); done(); } else if (guided) glow();
+          } });
+          button.dataset.size = item.size;
+          return button;
+        });
+        const glow = () => buttons.find((b) => Number(b.dataset.size) === stack.length).classList.add('glow');
+        actions(buttons);
+        if (guided) glow();
+      });
+      const fall = async () => { await pause(400); tumbled = true; redraw(); };
+      const again = () => { stack.length = 0; tumbled = false; redraw(); };
+
+      scene(hill);
+      await lines('d12_intro');
+      await tell('tw_how');
+      await build(false);
+      if (stack[0] === 0) {
+        await lines('tw_stand', 'tw_rong');
+        pet = true;
+        again();
+        for (const size of [2, 1, 0]) { await pause(350); stack.push(size); redraw(); }
+      }
+      await fall();
+      await lines('tw_fall');
+      if (pet) await lines('rg_oops');
+      loopStep(0); await lines(pet ? 'rs_feel_rong' : 'rs_feel_1');
+      loopStep(1); await lines('rs_getup_1');
+      loopStep(2); await lines('tw_think');
+      loopStep(3); again();
+      if (pet) await lines('rg_again');
+      await tell('tw_think');
+      await build(true);
+      loopStep(4);
+      await lines('tw_stand', 'rs_better_1');
+      if (pet) await lines('rg_did_it');
+      await lines('d12_end');
+      loopStep(null);
+    },
+  },
+];
+
+async function go(index) {
+  state.index = (index + SCREENS.length) % SCREENS.length;
+  const current = SCREENS[state.index];
+  const stop = abort;
+  abort = [];
+  for (const cancel of stop) cancel();
+  const run = ++state.run;
+  state.goal = !!current.goal;
+  state.bank = current.bank ?? 0;
+  state.pocket = current.pocket ?? 0;
+  card();
+  loopStep(null);
+  actions([]);
+  document.querySelectorAll('.flycoin').forEach((c) => c.remove());
+  $('title').replaceChildren(`${state.index + 1}/${SCREENS.length} ${current.title}`, el('br'), el('small', { text: current.en }));
+  hud();
+  document.body.dataset.screen = String(state.index + 1);
+  try {
+    await current.run();
+    if (run !== state.run) return;
+    const next = await choose([
+      { value: state.index, text: '↻', sub: 'mock: again' },
+      { value: state.index + 1, text: '▶', sub: 'mock: next screen' },
+    ]);
+    go(next);
+  } catch (error) {
+    if (error !== CANCEL) throw error;
+  }
+}
+
+/** The largest sharp scale, like ui/layout.js. */
+function fit() {
+  const dpr = window.devicePixelRatio || 1;
+  const width = Math.min(window.innerWidth, 500);
+  const height = window.innerHeight * (window.innerHeight < 700 ? .34 : .4);
+  const scale = Math.max(1, Math.floor(Math.min(width * dpr / 160, height * dpr / 144))) / dpr;
+  $('screen').style.width = `${160 * scale}px`;
+  $('screen').style.height = `${144 * scale}px`;
+}
+
+function setChild(child) {
+  state.child = child;
+  document.documentElement.dataset.child = child;
+  for (const b of document.querySelectorAll('#mockbar .child')) b.setAttribute('aria-pressed', String(b.dataset.child === child));
+  go(state.index);
+}
+
+document.addEventListener('gesturestart', (event) => event.preventDefault());
+for (const b of document.querySelectorAll('#mockbar .child')) b.addEventListener('click', () => setChild(b.dataset.child));
+$('prev').addEventListener('click', () => go(state.index - 1));
+$('forward').addEventListener('click', () => go(state.index + 1));
+$('restart').addEventListener('click', () => go(state.index));
+let peek = 0;
+$('heoHud').addEventListener('click', () => {
+  // Shows the number for a moment, then puts back whatever card was there.
+  const before = [...$('card').childNodes].filter((n) => !n.dataset.peek);
+  const total = state.bank + state.pocket;
+  if (total) count(Math.min(5, total)); else card(LINES.xu_zero[1], LINES.xu_zero[2]);
+  const shown = $('card').firstChild;
+  shown.dataset.peek = '1';
+  const mine = ++peek;
+  setTimeout(() => { if (mine === peek && $('card').firstChild === shown) $('card').replaceChildren(...before); }, 1200);
+});
+window.addEventListener('resize', () => { fit(); });
+
+await loadArt('../');
+fit();
+// ?child=girl&screen=3 opens one screen directly (used for screenshots).
+const query = new URLSearchParams(location.search);
+state.index = Math.max(0, Number(query.get('screen') ?? 1) - 1);
+setChild(query.get('child') === 'girl' ? 'girl' : 'boy');
+</script>
+</body>
+</html>
