@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bi và Na – sound test</title>
+<style>body{font:20px -apple-system,sans-serif;margin:16px;background:#fff8ec}button{display:block;width:100%;font-size:22px;padding:18px;margin:10px 0;border-radius:14px;border:3px solid #333;background:#f28c28;color:#fff}#log{white-space:pre-wrap;font:14px monospace;background:#fff;border:1px solid #ccc;padding:8px;min-height:120px}</style></head>
+<body>
+<h2>Sound test / Thử âm thanh</h2>
+<button id="a">1. Tiếng Việt (recorded)</button>
+<button id="b">2. English (recorded)</button>
+<button id="c">3. Beep (no file)</button>
+<div id="log"></div>
+<script>
+const log = (t) => { document.getElementById('log').textContent += t + '\n'; };
+let index = null;
+fetch('audio/index.json').then(r => r.json()).then(j => { index = j; log('clips listed: ' + Object.keys(j).length); }).catch(e => log('ERROR index: ' + e));
+function play(key) {
+  if (!index) { log('not ready yet, wait 2 s'); return; }
+  const a = new Audio('audio/' + index[key]);
+  a.onplaying = () => log('playing: ' + key);
+  a.onended = () => log('ended: ' + key);
+  a.onerror = () => log('ERROR file: ' + key + ' code ' + (a.error && a.error.code));
+  a.play().then(() => log('play() ok')).catch(e => log('ERROR play: ' + e.name + ' ' + e.message));
+}
+document.getElementById('a').onclick = () => play('ui_start.vi');
+document.getElementById('b').onclick = () => play('ui_start.en');
+document.getElementById('c').onclick = () => {
+  try { const C = window.AudioContext || window.webkitAudioContext; const c = new C(); const o = c.createOscillator(); o.connect(c.destination); o.start(); o.stop(c.currentTime + 0.4); log('beep sent, state ' + c.state); } catch (e) { log('ERROR beep: ' + e); }
+};
+log('page loaded');
+</script></body></html>
