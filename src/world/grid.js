@@ -17,11 +17,15 @@ export function createMap(data) {
   const objects = data.objects ?? [];
   const npcs = data.npcs ?? [];
   const exits = data.exits ?? [];
-  const at = (list, tile) => list.find((item) => same(item.at, tile)) ?? null;
+  // A person or thing with `fromDay` is not there before that day: not drawn, solid or tappable.
+  const shown = (thing) => !(thing.fromDay > map.day);
+  const at = (list, tile) => list.find((item) => same(item.at, tile) && shown(item)) ?? null;
   const inside = (x, y) => x >= 0 && y >= 0 && x < width && y < height;
   const map = {
     id: data.id, tileset: data.tileset, rows: data.rows, start: data.start,
-    width, height, objects, npcs, exits, inside,
+    width, height, objects, npcs, exits, inside, shown,
+    /** The number of the day being played (world.setDay); until it is set, everything shows. */
+    day: Infinity,
     objectAt: (tile) => at(objects, tile),
     npcAt: (tile) => at(npcs, tile),
     exitAt: (tile) => at(exits, tile),

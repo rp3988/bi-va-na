@@ -13,7 +13,7 @@ export function freshProgress() {
   return {
     gender: null, langMode: 'vi-en', level: 2, controls: 'both', unlockAll: false,
     daysDone: [], lastNewDayDate: null, feeds: 0, friends: [], letters: [],
-    stuckCounts: {}, minutesPerDay: {},
+    stuckCounts: {}, minutesPerDay: {}, coins: {},
   };
 }
 
@@ -37,6 +37,16 @@ const CHECKS = {
 };
 
 const isRecord = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+
+const isAmount = (n) => Number.isInteger(n) && n >= 0 && n <= 20;
+const isChoice = (c) => c === null || (typeof c === 'string' && /^[a-z_]{1,16}$/.test(c));
+/** The coin ledger is read entry by entry: one bad day never costs the child the others. */
+function cleanCoins(value) {
+  if (!isRecord(value)) return {};
+  return Object.fromEntries(Object.entries(value)
+    .filter(([day, e]) => /^d\d{3}$/.test(day) && isRecord(e) && isAmount(e.earned) && isAmount(e.spent) && isChoice(e.choice))
+    .map(([day, { earned, spent, choice }]) => [day, { earned, spent, choice }]));
+}
 const isChild = (v) => v === 'boy' || v === 'girl';
 
 /** One child's save, field by field over the defaults. */
@@ -45,6 +55,7 @@ function migrate(data) {
   for (const [key, check] of Object.entries(CHECKS)) {
     if (Object.hasOwn(data, key) && check(data[key])) progress[key] = data[key];
   }
+  progress.coins = cleanCoins(data.coins);
   return progress;
 }
 
@@ -68,7 +79,7 @@ export function parseProgress(text) {
 /** Settings a parent chose belong to the phone, so they follow a switch. */
 const SHARED = ['langMode', 'level', 'controls', 'unlockAll'];
 
-const PLAYED = ['daysDone', 'lastNewDayDate', 'feeds', 'friends', 'letters', 'stuckCounts', 'minutesPerDay'];
+const PLAYED = ['daysDone', 'lastNewDayDate', 'feeds', 'friends', 'letters', 'stuckCounts', 'minutesPerDay', 'coins'];
 const hasPlayed = (progress) => {
   const fresh = freshProgress();
   return PLAYED.some((key) => JSON.stringify(progress[key]) !== JSON.stringify(fresh[key]));

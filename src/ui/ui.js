@@ -12,6 +12,8 @@ import { createLanguageSwitch } from './language.js';
 import { createBook } from './book.js';
 import { createLetterBox } from './letterBox.js';
 import { createParentCorner } from './parentCorner.js';
+import { createCoinHud } from './coinHud.js';
+import { createProsCons } from './prosCons.js';
 import { onLongPress } from './longPress.js';
 import { relabel } from './words.js';
 import { readCertExpiry } from '../engine/loadContent.js';
@@ -38,7 +40,13 @@ export function createUI({
     voice.cancel();
     [dialog, letters, wordCards, encounter].some((part) => part.respeak());
   };
-  const overlayDeps = { ...deps, content, getProgress, getFixed, settings, readExpiry: () => readCertExpiry('./') };
+  // The coin row's own tap waits its turn: never over a line, a choice or a card that is up.
+  const busy = () => dialog.open || ['menu', 'panel', 'wordcard'].some((id) => !byId(id).hidden);
+  const coinHud = createCoinHud(byId('lower'), screen, { ...deps, content, getProgress, blocked: busy });
+  const showJobs = createIconBar(byId('jobs'));
+  const overlayDeps = {
+    ...deps, content, getProgress, getFixed, settings, coinHud, readExpiry: () => readCertExpiry('./'),
+  };
   const book = createBook(byId('book'), overlayDeps, resume);
   const letterBox = createLetterBox(byId('letterbox'), overlayDeps, resume);
   const parent = createParentCorner(byId('parent'), overlayDeps, resume);
@@ -67,19 +75,29 @@ export function createUI({
         return !!line;
       },
     }],
-    relabel: () => relabel(document, lines, getLangMode()),
+    relabel: () => {
+      relabel(document, lines, getLangMode());
+      coinHud.draw();
+    },
   });
 
   return {
     say: dialog.say,
     speaker: dialog.speaker,
-    chooser: createMenu(byId('menu'), deps),
+    chooser: createMenu(byId('menu'), { ...deps, fly: coinHud.fly }),
     encounter,
     reply: createReply(byId('panel'), deps),
     letter: letters.read,
     wordCard: (id) => wordCards.present(id),
     showWord: (id) => wordCards.show(id),
-    showJobs: createIconBar(byId('jobs')),
+    // Called with nothing done when a day begins.
+    showJobs(done) {
+      showJobs(done);
+      if (done.size === 0) coinHud.newDay();
+      else coinHud.draw();
+    },
+    coinHud,
+    prosCons: createProsCons(screen, deps),
     ...createPopups(screen, deps),
     async fade(change) {
       fader.classList.add('on');
@@ -97,6 +115,7 @@ export function createUI({
     drawLanguage: () => {
       language.draw();
       relabel(document, lines, getLangMode());
+      coinHud.draw();
     },
     replay: dialog.replay,
   };

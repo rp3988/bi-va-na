@@ -1,0 +1,71 @@
+{
+  "id": "d012",
+  "week": 2,
+  "title": {"vi": "Tháp đá", "en": "The stone tower"},
+  "weather": "wind",
+  "outfitChoices": ["jacket", "uniform", "sunhat"],
+  "lines": {
+    "weather": "d3_weather",
+    "dress": "dr_d3",
+    "recap": "pm_recap_d12",
+    "intro": "d12_intro",
+    "task": "pair_task"
+  },
+  "letter": {"lines": ["d12_letter_1", "d12_letter_2"], "slots": ["w_vo_hoi", "w_vo_nga"], "after": []},
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "hill",
+  "encounter": {
+    "friend": "nga",
+    "visit": true,
+    "at": [10, 7],
+    "rounds": [
+      {"word": "w_vo_hoi", "options": ["w_vo_hoi", "w_vo_nga"]},
+      {"word": "w_vo_nga", "options": ["w_vo_nga", "w_vo_hoi"]}
+    ],
+    "shuffle": true
+  },
+  "fixes": [
+    {
+      "slot": "w_vo_hoi",
+      "base": "w_vo",
+      "at": [4, 3],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    },
+    {
+      "slot": "w_vo_nga",
+      "base": "w_vo",
+      "at": [7, 6],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    }
+  ],
+  "activities": [
+    {"do": "stackTower", "stones": 3},
+    {
+      "do": "setback",
+      "when": "fell",
+      "event": "tower_falls",
+      "who": "kid",
+      "lines": ["tw_fall"],
+      "loop": {"feel": "rs_feel_1", "getUp": "rs_getup_1", "think": "tw_think"},
+      "retry": [{"do": "stackTower", "mode": "guided", "stones": 3}],
+      "celebrate": "rs_better_1"
+    },
+    {
+      "do": "setback",
+      "when": "stood",
+      "event": "pet_tower_falls",
+      "who": "pet",
+      "lines": ["tw_rong", "tw_fall", "rg_oops"],
+      "loop": {"feel": "rs_feel_rong", "getUp": "rs_getup_1", "think": "tw_think"},
+      "retry": [{"do": "stackTower", "mode": "guided", "stones": 3, "actor": "pet"}],
+      "celebrate": "rg_did_it"
+    },
+    {"do": "say", "lines": ["d12_end"]}
+  ],
+  "replies": [{"line": "rp_d12", "tiles": ["w_con", "w_xay", "w_lai_nang", "w_thap_sac"]}],
+  "bedtimeExtra": ["rs_motto", "rs_motto_kid"],
+  "wins": {"sticker": "stonetower", "feeds": 3}
+}

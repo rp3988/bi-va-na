@@ -18,6 +18,7 @@
   "solid": "TrcwL",
   "start": {"at": [8, 4], "dir": "d"},
   "objects": [
+    {"id": "watering_can", "fromDay": 8, "at": [7, 3], "kind": "prop", "sprite": "watering_can"},
     {"id": "hide_spot", "at": [7, 9], "kind": "hideSpot", "sprite": "hidespot"},
     {"id": "sign_ga", "at": [3, 5], "kind": "wordSign", "sprite": "word_sign"},
     {"id": "sign_bo", "at": [5, 6], "kind": "wordSign", "sprite": "word_sign"},

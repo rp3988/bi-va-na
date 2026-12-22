@@ -1,0 +1,57 @@
+{
+  "id": "d014",
+  "week": 2,
+  "title": {"vi": "Thả diều", "en": "Flying the kite"},
+  "weather": "wind",
+  "outfitChoices": ["jacket", "party", "sunhat"],
+  "lines": {
+    "weather": "d6_weather",
+    "dress": "dr_d6",
+    "recap": "pm_recap_d14",
+    "intro": "d14_intro",
+    "task": "pair_task",
+    "end": "d14_end"
+  },
+  "letter": {"lines": ["d14_letter"], "slots": ["w_co_huyen", "w_co_hoi"], "after": []},
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "hilltop",
+  "encounter": null,
+  "fixes": [
+    {
+      "slot": "w_co_huyen",
+      "base": "w_co",
+      "at": [10, 3],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    },
+    {
+      "slot": "w_co_hoi",
+      "base": "w_co",
+      "at": [3, 5],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    }
+  ],
+  "activities": [
+    {"do": "talk", "talk": {"npc": "wind", "lines": ["d14_wind"]}},
+    {"do": "tapAction", "action": "kite", "times": 3, "lines": ["fly_tap"], "done": "fly_up"},
+    {
+      "do": "setback",
+      "event": "pet_flight",
+      "who": "pet",
+      "lines": ["rg_fly_try", "rg_flop"],
+      "loop": {"feel": "rs_feel_rong", "getUp": "rs_getup_1", "think": "rg_fly_think"},
+      "retry": [{"do": "tapAction", "action": "cheer", "times": 3}],
+      "celebrate": "rg_glide"
+    },
+    {"do": "say", "lines": ["rg_did_it"]}
+  ],
+  "replies": [
+    {"line": "rp_d14a", "tiles": ["w_dieu_huyen", "w_bay", "w_cao"]},
+    {"line": "rp_d14b", "tiles": ["w_cam_hoi", "w_on", "w_ba_huyen"]}
+  ],
+  "bedtimeExtra": ["d14_ba"],
+  "bedtimeSprite": "swallow",
+  "wins": {"sticker": "stork", "feeds": 4}
+}

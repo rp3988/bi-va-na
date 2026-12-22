@@ -42,7 +42,7 @@ export function drawWorld(context, world, gfx, scene, now) {
     if (visible(x * TILE, y * TILE)) put(gfx.tile(map.tileset, ch, water), x * TILE, y * TILE);
   }));
 
-  for (const thing of [...map.objects, ...map.npcs, ...scene.marks]) {
+  for (const thing of [...map.objects.filter(map.shown), ...map.npcs.filter(map.shown), ...scene.marks]) {
     const id = thing.sprite ?? thing.id;
     if (thing.sprite || scene.marks.includes(thing)) put(gfx.sprite(id), thing.at[0] * TILE, thing.at[1] * TILE);
   }

@@ -1,0 +1,77 @@
+{
+  "id": "d011",
+  "week": 2,
+  "title": {"vi": "Hồ bơi", "en": "The pool"},
+  "weather": "hot",
+  "outfitChoices": ["swim", "raincoat", "party"],
+  "lines": {
+    "weather": "d5_weather",
+    "dress": "dr_d5",
+    "recap": "pm_recap_d11",
+    "intro": "d11_intro",
+    "task": "pair_task",
+    "end": "d11_end"
+  },
+  "letter": {"lines": ["d11_letter"], "slots": ["w_ho_huyen", "w_ho_hoi"], "after": []},
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "pool",
+  "encounter": {
+    "friend": "hoi",
+    "visit": true,
+    "at": [10, 4],
+    "rounds": [
+      {"word": "w_ho_hoi", "options": ["w_ho_hoi", "w_ho_huyen"]},
+      {"word": "w_ho_huyen", "options": ["w_ho_huyen", "w_ho_hoi"]}
+    ],
+    "shuffle": true
+  },
+  "fixes": [
+    {
+      "slot": "w_ho_huyen",
+      "base": "w_ho",
+      "at": [6, 4],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    },
+    {
+      "slot": "w_ho_hoi",
+      "base": "w_ho",
+      "at": [11, 5],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    }
+  ],
+  "activities": [
+    {"do": "talk", "talk": {"npc": "pool_keeper", "lines": ["d11_help"]}},
+    {"do": "help", "targets": [[3, 5], [8, 4]], "art": "ring"},
+    {"do": "say", "lines": ["help_thanks_2"]},
+    {"do": "earnCoins", "amount": 2},
+    {"do": "say", "lines": ["d11_kem"]},
+    {
+      "do": "prosCons",
+      "intro": "pc_intro",
+      "options": [
+        {"id": "spend", "picture": "icecream", "good": "pc_kem_good", "notYet": "pc_kem_notyet"},
+        {"id": "save", "picture": "heodat", "good": "pc_save_good", "notYet": "pc_save_notyet"}
+      ],
+      "choose": "pc_choose"
+    },
+    {
+      "do": "saveOrSpend",
+      "choiceId": "kem",
+      "spend": {"item": "icecream", "cost": 2, "line": "ch_spend"},
+      "save": {"line": "ch_save"},
+      "praise": "pc_praise"
+    }
+  ],
+  "replies": [
+    {
+      "byChoice": {
+        "save": {"line": "rp_d11_save", "tiles": ["w_con", "w_de_hoi", "w_danh_huyen", "w_xu"]},
+        "spend": {"line": "rp_d11_spend", "tiles": ["w_con", "w_an", "w_kem"]}
+      }
+    }
+  ],
+  "wins": {"sticker": "ring", "feeds": 3}
+}

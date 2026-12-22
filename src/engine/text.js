@@ -35,3 +35,12 @@ export function letterParts(sentence, slots) {
     return { text: capital ? base[0].toLocaleUpperCase('vi') + base.slice(1) : base, slot: true, fixed: false };
   });
 }
+
+/**
+ * A letter's slot word: how it reads until fixed and after. A word that names no base (or an unknown
+ * one) is its own: a word with no hat needs none.
+ */
+export function letterSlot(words, id, fixed) {
+  const baseId = words[words[id].base] ? words[id].base : id;
+  return { id, baseId, text: words[id].text, baseText: words[baseId].text, fixed };
+}

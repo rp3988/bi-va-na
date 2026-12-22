@@ -1,13 +1,9 @@
+import { letterSlot } from '../text.js';
+
 /** The letter on paper: slot words show without their mark, glowing, until fixed. */
 export function slotsFor(ctx) {
   const { words } = ctx.content;
-  return ctx.day.letter.slots.map((id) => ({
-    id,
-    baseId: words[id].base,
-    text: words[id].text,
-    baseText: words[words[id].base].text,
-    fixed: ctx.run.fixed.has(id),
-  }));
+  return ctx.day.letter.slots.map((id) => letterSlot(words, id, ctx.run.fixed.has(id)));
 }
 
 export async function run(ctx) {

@@ -2,14 +2,16 @@ import { LINE } from '../engine/lineIds.js';
 
 /**
  * The line of the "day is over" screen: go on, come back tomorrow, or (after the last day of a week,
- * where no date may be promised) the week is finished.
+ * where no date may be promised) the week is finished. curriculum.weekDoneLines names each week's
+ * line; a week without one says the shared LINE.weekDone.
  */
 export function endLine(curriculum, progress, isNew) {
   if (isNew) return LINE.resume;
   const last = curriculum.days.findLast((d) => progress.daysDone.includes(d.id));
   const week = curriculum.days.filter((d) => d.week === last?.week);
   const weekDone = !!last && week.at(-1).id === last.id && week.every((d) => progress.daysDone.includes(d.id));
-  return weekDone ? LINE.weekDone : LINE.wait;
+  if (!weekDone) return LINE.wait;
+  return curriculum.weekDoneLines?.[last.week] ?? LINE.weekDone;
 }
 
 /**

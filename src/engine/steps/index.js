@@ -15,8 +15,21 @@ import { run as fadeTo } from './fadeTo.js';
 import { run as talk } from './talk.js';
 import { run as join } from './join.js';
 import { run as bedtime } from './bedtime.js';
+import { run as help } from './help.js';
+import { run as setback } from './setback.js';
+import { run as stackTower } from './stackTower.js';
+import { run as tapAction } from './tapAction.js';
+import { run as earnCoins } from './earnCoins.js';
+import { run as needWant } from './needWant.js';
+import { run as showGoal } from './showGoal.js';
+import { run as prosCons } from './prosCons.js';
+import { run as saveOrSpend } from './saveOrSpend.js';
+import { run as buyGoal } from './buyGoal.js';
+import { run as bank } from './bank.js';
 
 export const STEPS = {
   say, walkTo, useObject, menuPick, gate, readLetter, hatchPet, encounter, fixSlot, feedPet,
   buildReply, sticker, fadeTo, talk, join, bedtime,
+  help, setback, stackTower, tapAction,
+  earnCoins, needWant, showGoal, prosCons, saveOrSpend, buyGoal, bank,
 };

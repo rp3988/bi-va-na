@@ -1,0 +1,76 @@
+{
+  "id": "d013",
+  "week": 2,
+  "title": {"vi": "Mua diều", "en": "Buying the kite"},
+  "weather": "school",
+  "outfitChoices": ["uniform", "swim", "raincoat"],
+  "lines": {
+    "weather": "d4_weather",
+    "dress": "dr_d4",
+    "recap": "pm_recap_d13",
+    "intro": "d13_intro",
+    "task": "pair_task",
+    "end": "d13_end"
+  },
+  "letter": {"lines": ["d13_letter"], "slots": ["w_nam", "w_nam_huyen"], "after": []},
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "school",
+  "encounter": {
+    "friend": "sac",
+    "visit": true,
+    "at": [11, 6],
+    "rounds": [
+      {"word": "w_nam", "options": ["w_nam", "w_nam_huyen"]},
+      {"word": "w_nam_huyen", "options": ["w_nam_huyen", "w_nam"]}
+    ],
+    "shuffle": true
+  },
+  "fixes": [
+    {
+      "slot": "w_nam",
+      "base": "w_nam",
+      "at": [8, 3],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    },
+    {
+      "slot": "w_nam_huyen",
+      "base": "w_nam",
+      "at": [10, 3],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    }
+  ],
+  "activities": [
+    {"do": "walkTo", "at": [3, 6]},
+    {
+      "do": "buyGoal",
+      "item": "kite",
+      "cost": 5,
+      "open": "kt_open",
+      "enough": ["goal_enough"],
+      "pay": "kt_pay",
+      "got": "kt_got",
+      "savedLine": "kt_saved",
+      "short": {
+        "do": "setback",
+        "event": "not_enough",
+        "who": "kid",
+        "lines": ["kt_short"],
+        "loop": {"feel": "rs_feel_1", "getUp": "rs_getup_1", "think": "kt_think"},
+        "chua": "rs_chua",
+        "retry": [
+          {"do": "help", "targets": "perMissingCoin", "art": "kite", "lines": ["kt_help"]},
+          {"do": "say", "lines": ["help_thanks_any"]},
+          {"do": "earnCoins", "amount": "shortfall"}
+        ],
+        "celebrate": "kt_better"
+      }
+    },
+    {"do": "say", "lines": ["ch_next"]},
+    {"do": "join", "id": "kite"}
+  ],
+  "replies": [{"line": "rp_d13", "tiles": ["w_con", "w_mua", "w_dieu_huyen", "w_roi_huyen"]}],
+  "wins": {"sticker": "kite", "feeds": 3}
+}

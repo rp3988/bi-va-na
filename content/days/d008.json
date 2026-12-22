@@ -1,0 +1,60 @@
+{
+  "id": "d008",
+  "week": 2,
+  "title": {"vi": "Hoa bị héo", "en": "Wilting plants"},
+  "weather": "sun",
+  "outfitChoices": ["sunhat", "jacket", "party"],
+  "lines": {
+    "weather": "d2_weather",
+    "dress": "dr_d2",
+    "recap": "pm_recap_d8",
+    "intro": "d8_intro",
+    "task": "pair_task",
+    "end": "d8_end",
+    "bank": "d8_heo_eat"
+  },
+  "letter": {"lines": ["d8_letter"], "slots": ["w_heo", "w_heo_sac"], "after": ["pair_rule"]},
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "field",
+  "encounter": {
+    "friend": "sac",
+    "visit": true,
+    "at": [7, 9],
+    "rounds": [
+      {"word": "w_heo", "options": ["w_heo", "w_heo_sac"]},
+      {"word": "w_heo_sac", "options": ["w_heo_sac", "w_heo"]}
+    ],
+    "shuffle": true
+  },
+  "fixes": [
+    {
+      "slot": "w_heo",
+      "base": "w_heo",
+      "at": [3, 5],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    },
+    {
+      "slot": "w_heo_sac",
+      "base": "w_heo",
+      "at": [5, 6],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    }
+  ],
+  "activities": [
+    {"do": "talk", "talk": {"npc": "farmer", "lines": ["d8_help"]}},
+    {
+      "do": "help",
+      "targets": [[3, 8], [6, 8]],
+      "art": "plant_wilted",
+      "doneArt": "plant_fresh",
+      "beat": {"afterTarget": 1, "lines": ["d8_rong", "rg_oops", "rg_again", "rg_did_it"]}
+    },
+    {"do": "say", "lines": ["d8_fresh", "help_thanks_1"]},
+    {"do": "earnCoins", "amount": 1}
+  ],
+  "replies": [{"line": "rp_d8", "tiles": ["w_heo", "w_dat_sac", "w_an", "w_xu"]}],
+  "wins": {"sticker": "coin", "feeds": 3}
+}

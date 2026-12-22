@@ -16,6 +16,8 @@
   "solid": "TrHhXfmku",
   "start": {"at": [1, 4], "dir": "d"},
   "objects": [
+    {"id": "kite_shelf", "fromDay": 10, "at": [2, 6], "kind": "prop", "sprite": "kite_shelf"},
+    {"id": "kite_stall", "fromDay": 10, "at": [3, 6], "kind": "stall", "sprite": "kite_stall"},
     {"id": "hide_spot", "at": [11, 6], "kind": "hideSpot", "sprite": "hidespot"},
     {"id": "sign_mu", "at": [8, 3], "kind": "wordSign", "sprite": "word_sign"},
     {"id": "sign_sua", "at": [10, 3], "kind": "wordSign", "sprite": "word_sign"},
@@ -23,6 +25,8 @@
   ],
   "exits": [{"at": [0, 4], "to": "village", "toAt": [18, 8], "opensOnDay": 1}],
   "npcs": [
+    {"id": "kite_seller", "fromDay": 10, "at": [4, 6], "sprite": "kite_seller"},
+    {"id": "me", "fromDay": 10, "at": [5, 8], "sprite": "me"},
     {"id": "teacher", "at": [2, 3], "sprite": "teacher", "talk": {"default": ["d4_hint"]}},
     {"id": "seller", "at": [11, 2], "sprite": "seller", "talk": {"default": ["d4_intro"]}}
   ]

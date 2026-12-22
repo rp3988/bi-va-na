@@ -21,9 +21,12 @@
   "solid": "TAi",
   "start": {"at": [5, 0], "dir": "d"},
   "objects": [
+    {"id": "sign_reed", "fromDay": 9, "at": [9, 9], "kind": "wordSign", "sprite": "word_sign"},
     {"id": "hide_spot", "at": [6, 9], "kind": "hideSpot", "sprite": "hidespot"},
     {"id": "sign_fish", "at": [6, 11], "kind": "wordSign", "sprite": "word_sign"}
   ],
   "exits": [],
-  "npcs": []
+  "npcs": [
+    {"id": "fish_seller", "fromDay": 9, "at": [9, 7], "sprite": "fish_seller"}
+  ]
 }

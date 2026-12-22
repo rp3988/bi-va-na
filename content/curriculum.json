@@ -5,5 +5,14 @@
   {"id": "d004", "week": 1, "file": "days/d004.json"},
   {"id": "d005", "week": 1, "file": "days/d005.json"},
   {"id": "d006", "week": 1, "file": "days/d006.json"},
-  {"id": "d007", "week": 1, "file": "days/d007.json"}
-] }
+  {"id": "d007", "week": 1, "file": "days/d007.json"},
+  {"id": "d008", "week": 2, "file": "days/d008.json"},
+  {"id": "d009", "week": 2, "file": "days/d009.json"},
+  {"id": "d010", "week": 2, "file": "days/d010.json"},
+  {"id": "d011", "week": 2, "file": "days/d011.json"},
+  {"id": "d012", "week": 2, "file": "days/d012.json"},
+  {"id": "d013", "week": 2, "file": "days/d013.json"},
+  {"id": "d014", "week": 2, "file": "days/d014.json"}
+],
+"weekDoneLines": { "1": "ui_week_done", "2": "ui_week2_done" },
+"stubs": [] }

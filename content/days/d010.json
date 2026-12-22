@@ -1,0 +1,62 @@
+{
+  "id": "d010",
+  "week": 2,
+  "title": {"vi": "Đi chợ", "en": "To the market"},
+  "weather": "school",
+  "outfitChoices": ["uniform", "sunhat", "jacket"],
+  "lines": {
+    "weather": "d4_weather",
+    "dress": "dr_d4",
+    "recap": "pm_recap_d10",
+    "intro": "d10_intro",
+    "task": "pair_task",
+    "end": "d10_end"
+  },
+  "letter": {"lines": ["d10_letter"], "slots": ["w_mua", "w_mua_sac"], "after": []},
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "school",
+  "encounter": {
+    "friend": "nang",
+    "visit": true,
+    "at": [11, 6],
+    "rounds": [
+      {"word": "w_mua", "options": ["w_mua", "w_mua_sac"]},
+      {"word": "w_mua_sac", "options": ["w_mua_sac", "w_mua"]}
+    ],
+    "shuffle": true
+  },
+  "fixes": [
+    {
+      "slot": "w_mua",
+      "base": "w_mua",
+      "at": [8, 3],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    },
+    {
+      "slot": "w_mua_sac",
+      "base": "w_mua",
+      "at": [10, 3],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    }
+  ],
+  "activities": [
+    {
+      "do": "needWant",
+      "intro": "nw_intro",
+      "cards": [
+        {"word": "w_com", "answer": "need"},
+        {"word": "w_kem", "answer": "want"},
+        {"word": "w_nuoc_sac", "answer": "need"},
+        {"word": "w_dieu_huyen", "answer": "want"}
+      ]
+    },
+    {"do": "walkTo", "at": [3, 6]},
+    {"do": "say", "lines": ["d10_want", "goal_kite", "d10_save"]},
+    {"do": "showGoal", "item": "kite", "cost": 5}
+  ],
+  "replies": [{"line": "rp_d10", "tiles": ["w_con", "w_muon_sac", "w_co_sac", "w_dieu_huyen"]}],
+  "wins": {"sticker": "lion", "feeds": 3}
+}

@@ -1,5 +1,5 @@
 // Offline cache (spec 8). The line below is rewritten by tools/make-precache.mjs.
-const VERSION = '70e9e752f6f2aebb';
+const VERSION = '479a45cd69c193f7';
 
 const PREFIX = 'bivana-';
 const CACHE = `${PREFIX}${VERSION}`;

@@ -84,14 +84,20 @@
 
 /* ------------------------------------------------------------------ 6. Content files  (spec 5.3) */
 /** curriculum.json
- * @typedef {{ version: 1, days: Array<{ id: string, week: number, file: string }> }} Curriculum
+ * @typedef {{ version: 1, days: Array<{ id: string, week: number, file: string }>,
+ *   weekDoneLines?: Record<string, string>, stubs?: Array<{ id: string, week: number, file: string }> }} Curriculum
+ * [W2] weekDoneLines: week number -> the "week finished" line; the fallback is 'ui_week_done'.
+ * [W2] stubs: days announced but not written yet. Nothing reads them: they are not loaded, played,
+ * checked or unlocked. The content track moves each entry into `days` when its day file exists.
  */
 /** story.json. The egg stage (minFeeds -1) applies before hatchPet runs; afterwards feeds decide.
  * @typedef {{
  *   pet: { id: string, nameLine: string|null, stages: Array<{ id: string, minFeeds: number, sprite: string }> },
  *   collection: { id: string, titleLine: string,
- *     items: Array<{ id: string, sprite: string, hiLine: string, joinLine: string, mark: string }> },
- *   letters: { speaker: Who, boxLine: string }
+ *     items: Array<{ id: string, sprite: string, hiLine: string, joinLine: string, mark: string|null,
+ *       kind?: 'page', name: { vi: string, en: string } }> },
+ *   letters: { speaker: Who, boxLine: string },
+ *   bank?: { sprite: string, coinSprite: string, tapLine: string }
  * }} Story
  */
 /** words.json: { [wordLineId]: Word }. A word id is also its line id.
@@ -116,6 +122,7 @@
  */
 /** days/d001.json. `outfitChoices` are wardrobe kinds; `gate.needs` matches an item's gateAbility.
  * [T0] Feeds gained = fixes done + 1 per finished reply (petGrowth.js). `wins.feeds` is not added.
+ * [W2] Every Week 2 field (section 11) is optional; a day without them plays exactly as before.
  * @typedef {{
  *   id: string, week: number, title: { vi: string, en: string }, weather: string,
  *   outfitChoices: string[], lines: Record<string, string>,
@@ -123,14 +130,18 @@
  *   morning: string,
  *   special: Array<{ do: string, lines: string[] }>,
  *   place: string,
- *   encounter: { friend: string, at: Tile, rounds: Array<{ word: string, options: string[] }>, shuffle: boolean },
- *   fixes: Array<{ slot: string, base: string, at: Tile, choices: string[] }>,
- *   reply: { line: string, tiles: string[] },
+ *   encounter: { friend: string, at: Tile, rounds: Array<{ word: string, options: string[] }>, shuffle: boolean,
+ *     visit?: boolean }|null,
+ *   fixes: Array<{ slot: string, base: string, at: Tile, choices: string[], prompt?: string }>,
+ *   activities?: ActivityStep[],
+ *   reply?: Reply, replies?: Array<Reply|{ byChoice: Record<string, Reply> }>,
  *   wins: { sticker: string, feeds: number }
  * }} Day
  * Step kinds, one file each in src/engine/steps/: say, walkTo, useObject, menuPick, gate, readLetter,
- * hatchPet, encounter, fixSlot, feedPet, buildReply, sticker, fadeTo.
+ * hatchPet, encounter, fixSlot, feedPet, buildReply, sticker, fadeTo, talk, join, bedtime, and the
+ * Week 2 kinds in section 11.
  */
+/** @typedef {{ line: string, tiles: string[] }} Reply */
 
 /* ------------------------------------------------------------------ 7. Progress  (src/state/progress.js)
  * The only file that touches localStorage. Key 'bivana.progress.v1'. Bad or unknown data means a
@@ -140,7 +151,11 @@
 /** @typedef {{ gender: Gender|null, langMode: LangMode, level: 1|2, controls: 'both'|'dpad'|'tap',
  *   unlockAll: boolean, daysDone: string[], lastNewDayDate: string|null, feeds: number,
  *   friends: string[], letters: string[], stuckCounts: Record<string, number>,
- *   minutesPerDay: Record<string, number>, other?: Progress }} Progress
+ *   minutesPerDay: Record<string, number>, coins: Record<string, DayCoins>, other?: Progress }} Progress
+ * [W2] `coins` is the write-once ledger, day id -> what that day earned and spent. Fresh value {}.
+ * Per child. A bad entry is dropped on load and the others are kept.
+ * @typedef {{ earned: number, spent: number, choice: string|null }} DayCoins
+ *   earned, spent: whole numbers 0-20; choice: 1-16 characters of [a-z_], or null
  * `other` is the second child's save: the other gender, and never nested (it has no `other`).
  * Shared by both children, so they follow a switch: langMode, level, controls, unlockAll.
  * switchChild(progress, gender) -> Progress   makes `gender` the one playing and keeps the current
@@ -169,6 +184,68 @@
  * Ignored unless dev=1: ?dev=1&lang=vi|en|vi-en&feeds=N&gender=boy|girl&reset=1&hold=ms
  * (hold shortens the parent's 3-second press on the title, for tests).
  * They never change content or rules, and with reset, gender, lang or feeds nothing is saved.
+ */
+
+/* ------------------------------------------------------------------ 11. Week 2  (docs/week2-spec.md 4, 5)
+ * Step objects are `{ do: <kind>, ...fields }`; run(ctx, step) gets the whole object. A field named
+ * after a line ("line", "intro", "open", ...) holds a line id. `art` and `item` are art/item names.
+ * A kind whose file still says "STUB until" does nothing and the day goes on.
+ */
+/**
+ * @typedef {{ do: 'say', lines: string[] }
+ *   | { do: 'talk', talk: { npc: string, lines: string[] }, map?: string }
+ *   | { do: 'walkTo', map?: string, at?: Tile }
+ *   | { do: 'help', targets: Tile[]|'perMissingCoin', art: string, lines?: string[],
+ *       beat?: { afterTarget: number, lines: string[] } }
+ *   | { do: 'earnCoins', amount: number|'shortfall' }
+ *   | { do: 'needWant', intro?: string, cards: Array<{ word: string, answer: 'need'|'want' }> }
+ *   | { do: 'showGoal', item: string, cost: number }
+ *   | { do: 'prosCons', intro: string, choose: string,
+ *       options: Array<{ id: string, picture: string, good: string, notYet: string }> }
+ *   | { do: 'saveOrSpend', choiceId: string, spend: { item: string, cost: number, line: string },
+ *       save: { line: string }, praise: string }
+ *   | BuyGoalStep
+ *   | { do: 'stackTower', mode?: 'guided', stones?: number }
+ *   | { do: 'tapAction', action: string, times: number, lines?: string[], done?: string }
+ *   | SetbackStep
+ *   | { do: 'join', id: string }
+ * } ActivityStep
+ */
+/** @typedef {{ do: 'setback', event: string, who: 'kid'|'pet', lines: string[],
+ *   loop: { feel: string, getUp: string, think: string }, chua?: string,
+ *   retry: ActivityStep[], celebrate: string }} SetbackStep
+ */
+/** @typedef {{ do: 'buyGoal', item: string, cost: number, open: string, enough: string[], pay: string,
+ *   got: string, savedLine: string, short: SetbackStep }} BuyGoalStep
+ */
+/* Notes on the shapes above.
+ * - Activities run after the fixes and the afterFixes talks, before `join` and the replies. In a day
+ *   file `talk` and `walkTo` may leave out `map`: the runner fills in day.place.
+ * - `bank` is one more step kind, `{ do: 'bank' }`: the runner puts it at bedtime (after the
+ *   "good night" line, before bedtimeExtra). It never appears in a day file. It does nothing when the
+ *   pocket is empty.
+ * - 'perMissingCoin' and 'shortfall' are only valid inside buyGoal.short.retry. buyGoal hands the
+ *   retry steps the number missing, cost - (bank + pocket).
+ * - `beat`, `needWant.cards`, `stackTower.stones` and the `tapAction` fields are not spelled out in
+ *   the spec; a track may add optional fields and reports it.
+ *
+ * encounter.visit: true: a friend already met drops by. No "found"/"friend" lines, no join.
+ *   rounds may be [] (a friend with `kind: 'page'` visiting).
+ * fixes[].choices may contain 'none' (the "no hat" card), the answer when words[slot].mark is null.
+ *   'none' is not a collection item. fixes[].prompt replaces the shared "pick a friend" line.
+ * replies[].byChoice: the key is ctx.run.coins.choice. With no stored choice, or an unknown one, use
+ *   'save' (the branch in which nothing was spent). Counts as one reply.
+ *
+ * Today's coins (not saved until the day is finished for the first time):
+ *   ctx.run.coins = { bank, pocket, earned, spent, choice }
+ *   The display shows bank + pocket. A spend takes from pocket first, then bank. Coins only go down
+ *   in saveOrSpend (spend) and buyGoal (pay).
+ *
+ * src/state/coins.js (pure; the tools-and-coins track writes it, not part of this commit):
+ *   bankBefore(progress, curriculum, dayId) -> number   sum of earned - spent over finished days
+ *       before dayId in curriculum order, clamped to 0..99; never throws
+ *   The runner writes progress.coins[dayId] = { earned, spent, choice } in runDay's completion block,
+ *   only when dayId was not yet in daysDone, and in the same save() as daysDone.
  */
 
 export {};

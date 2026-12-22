@@ -2,7 +2,7 @@
 import { el } from './dom.js';
 import { createOverlay } from './overlay.js';
 import { letterSheet } from './letterView.js';
-import { nameFor } from '../engine/text.js';
+import { letterSlot, nameFor } from '../engine/text.js';
 
 /** A word shows with its mark once its day is finished, or once it is fixed today. */
 export function lettersFor(content, progress, fixedToday = new Set()) {
@@ -13,13 +13,7 @@ export function lettersFor(content, progress, fixedToday = new Set()) {
     return {
       id,
       day,
-      slots: day.letter.slots.map((word) => ({
-        id: word,
-        baseId: words[word].base,
-        text: words[word].text,
-        baseText: words[words[word].base].text,
-        fixed: done || fixedToday.has(word),
-      })),
+      slots: day.letter.slots.map((word) => letterSlot(words, word, done || fixedToday.has(word))),
     };
   });
 }

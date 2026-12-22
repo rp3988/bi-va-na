@@ -16,6 +16,11 @@ export function createWorld(maps, { pathFinder = findPath } = {}) {
 
     get active() { return waiter !== null; },
 
+    /** Every map then shows what belongs to that day. */
+    setDay(day) {
+      for (const map of Object.values(maps)) map.day = day;
+    },
+
     enter(mapId, at, dir) {
       const map = maps[mapId];
       world.map = map;
@@ -133,7 +138,7 @@ export function createWorld(maps, { pathFinder = findPath } = {}) {
     /** A hiding spot reacts when the child walks onto it or next to it. */
     afterStep() {
       const here = [world.hero.x, world.hero.y];
-      const spot = world.map.objects.find((o) => o.kind === 'hideSpot'
+      const spot = world.map.objects.find((o) => o.kind === 'hideSpot' && world.map.shown(o)
         && (same(o.at, here) || isAdjacent(o.at, here)));
       // Not while walking up to something else: a sign beside the spot must still get its A.
       if (world.path.length || world.pending) return;

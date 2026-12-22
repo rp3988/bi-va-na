@@ -147,6 +147,158 @@
     "en": "yellow",
     "vars": []
   },
+  "ch_next": {
+    "who": "NAR",
+    "vi": "Lần sau con muốn chọn gì?",
+    "en": "What would you like to choose next time?",
+    "vars": []
+  },
+  "ch_save": {
+    "who": "NAR",
+    "vi": "Con để dành xu cho heo đất.",
+    "en": "You are saving your coins for the piggy bank.",
+    "vars": []
+  },
+  "ch_spend": {
+    "who": "NAR",
+    "vi": "Con mua kem. Mát quá!",
+    "en": "You bought an ice cream. So cool!",
+    "vars": []
+  },
+  "d10_end": {
+    "who": "NAR",
+    "vi": "Con biết cần và muốn rồi!",
+    "en": "Now you know need and want!",
+    "vars": []
+  },
+  "d10_intro": {
+    "who": "NAR",
+    "vi": "Tan học, mình đi chợ với mẹ nhé.",
+    "en": "After school, let's go to the market with Mom.",
+    "vars": []
+  },
+  "d10_letter": {
+    "who": "BA",
+    "vi": "Con yêu, bà ra chợ mua bánh. Ở chợ có các bạn nhỏ múa lân vui lắm.",
+    "en": "My dear, I went to the market to buy cakes. Some children were doing a lion dance. So much fun!",
+    "vars": []
+  },
+  "d10_save": {
+    "who": "ME",
+    "vi": "Vậy mình để dành xu nhé.",
+    "en": "Then let's save our coins.",
+    "vars": []
+  },
+  "d10_want": {
+    "who": "KID",
+    "vi": "Con muốn có cái diều!",
+    "en": "I want a kite!",
+    "vars": []
+  },
+  "d11_end": {
+    "who": "NAR",
+    "vi": "Con đã tự chọn rồi. Giỏi lắm!",
+    "en": "You made your own choice. Well done!",
+    "vars": []
+  },
+  "d11_help": {
+    "who": "NPC",
+    "vi": "Cháu nhặt giúp chú hai cái phao trên bờ nhé?",
+    "en": "Could you pick up two swim rings by the side for me?",
+    "vars": []
+  },
+  "d11_intro": {
+    "who": "NAR",
+    "vi": "Mình đi hồ bơi với mẹ nhé.",
+    "en": "Let's go to the pool with Mom.",
+    "vars": []
+  },
+  "d11_kem": {
+    "who": "NAR",
+    "vi": "Ồ, xe kem kìa! Một cây kem hai xu.",
+    "en": "Oh, an ice cream cart! One ice cream is two coins.",
+    "vars": []
+  },
+  "d11_letter": {
+    "who": "BA",
+    "vi": "Con yêu, con đi hồ bơi hả? Bà vừa kể chuyện con hổ cho các bạn nhỏ nghe.",
+    "en": "My dear, are you going to the pool? I just told the little ones a story about a tiger.",
+    "vars": []
+  },
+  "d12_end": {
+    "who": "NAR",
+    "vi": "Tháp đổ, mình xây lại. Giỏi lắm!",
+    "en": "The tower fell, and we built it again. Great job!",
+    "vars": []
+  },
+  "d12_intro": {
+    "who": "NAR",
+    "vi": "Lên đồi cỏ xếp tháp đá nhé.",
+    "en": "Let's go up the hill and stack a stone tower.",
+    "vars": []
+  },
+  "d12_letter_1": {
+    "who": "BA",
+    "vi": "Con yêu, bà mua cho con một quyển vở mới.",
+    "en": "My dear, I bought you a new notebook.",
+    "vars": []
+  },
+  "d12_letter_2": {
+    "who": "BA",
+    "vi": "Hôm qua bà lỡ làm vỡ cái bát. Bà dán lại rồi, vẫn dùng được!",
+    "en": "Yesterday I broke a bowl by accident. I glued it back, and it still works!",
+    "vars": []
+  },
+  "d13_end": {
+    "who": "NAR",
+    "vi": "Con có diều rồi! Mai mình thả diều nhé.",
+    "en": "You have your kite! Tomorrow we will fly it.",
+    "vars": []
+  },
+  "d13_intro": {
+    "who": "NAR",
+    "vi": "Tan học, mình mang heo đất ra chợ nhé.",
+    "en": "After school, let's take the piggy bank to the market.",
+    "vars": []
+  },
+  "d13_letter": {
+    "who": "BA",
+    "vi": "Con yêu, cái diều cần năm xu. Tối qua Rồng Con có nằm ngủ ngoan không?",
+    "en": "My dear, the kite needs five coins. Did Baby Dragon lie down and sleep well last night?",
+    "vars": []
+  },
+  "d14_ba": {
+    "who": "BA",
+    "vi": "Bà vui lắm: con biết để dành, và biết đứng dậy.",
+    "en": "I am so proud: you saved, and you got back up.",
+    "vars": []
+  },
+  "d14_end": {
+    "who": "NAR",
+    "vi": "Hết tuần hai rồi! {name} giỏi lắm!",
+    "en": "That's the end of week two! Well done, {name}!",
+    "vars": [
+      "name"
+    ]
+  },
+  "d14_intro": {
+    "who": "NAR",
+    "vi": "Lên đỉnh đồi thả diều nào!",
+    "en": "Up to the hilltop to fly the kite!",
+    "vars": []
+  },
+  "d14_letter": {
+    "who": "BA",
+    "vi": "Con yêu, ở quê bà, con cò bay trên đồng cỏ, giống cái diều của con.",
+    "en": "My dear, where I live a stork flies over the grassy field, just like your kite.",
+    "vars": []
+  },
+  "d14_wind": {
+    "who": "GIO",
+    "vi": "Vù vù! Tớ thổi cho diều bay nhé!",
+    "en": "Whoosh! I will blow your kite up high!",
+    "vars": []
+  },
   "d1_end": {
     "who": "NAR",
     "vi": "Giỏi lắm, {name}! Chữ \"cá\" có mũ rồi.",
@@ -475,6 +627,72 @@
     "en": "Today is Grandma's birthday!",
     "vars": []
   },
+  "d8_end": {
+    "who": "NAR",
+    "vi": "Con được xu đầu tiên rồi!",
+    "en": "You earned your first coin!",
+    "vars": []
+  },
+  "d8_fresh": {
+    "who": "NAR",
+    "vi": "Cây tươi lại rồi!",
+    "en": "The plants are fresh again!",
+    "vars": []
+  },
+  "d8_help": {
+    "who": "NPC",
+    "vi": "Cây của bác bị héo rồi. Cháu tưới giúp bác nhé?",
+    "en": "My plants are wilting. Will you water them for me?",
+    "vars": []
+  },
+  "d8_heo_eat": {
+    "who": "NAR",
+    "vi": "Rồng Con ăn chữ, heo đất ăn xu!",
+    "en": "Baby Dragon eats words, and the piggy bank eats coins!",
+    "vars": []
+  },
+  "d8_intro": {
+    "who": "NAR",
+    "vi": "Mình ra đồng giúp bác nông dân nhé.",
+    "en": "Let's go and help the farmer in the field.",
+    "vars": []
+  },
+  "d8_letter": {
+    "who": "BA",
+    "vi": "Con yêu, heo đất của con có khỏe không? Hoa của bà bị héo vì nắng.",
+    "en": "My dear, how is your piggy bank? My flowers are wilting in the sun.",
+    "vars": []
+  },
+  "d8_rong": {
+    "who": "NAR",
+    "vi": "Rồng Con cũng muốn tưới cây.",
+    "en": "Baby Dragon wants to water them too.",
+    "vars": []
+  },
+  "d9_end": {
+    "who": "NAR",
+    "vi": "Hôm nay con được hai xu!",
+    "en": "You earned two coins today!",
+    "vars": []
+  },
+  "d9_help": {
+    "who": "NPC",
+    "vi": "Mưa rồi! Cháu xách giúp cô hai rổ cá nhé?",
+    "en": "It's raining! Could you carry two fish baskets for me?",
+    "vars": []
+  },
+  "d9_intro": {
+    "who": "NAR",
+    "vi": "Trời mưa, mình ra bờ sông nhé.",
+    "en": "It's raining. Let's go to the river.",
+    "vars": []
+  },
+  "d9_letter": {
+    "who": "BA",
+    "vi": "Con yêu, hôm qua bà thấy ba con cá nhỏ dưới sông.",
+    "en": "My dear, yesterday I saw three little fish in the river.",
+    "vars": []
+  },
   "dr_d1": {
     "who": "NAR",
     "vi": "{name} mặc áo mưa.",
@@ -633,6 +851,12 @@
     "en": "Slidey is in your Hat Friend Book!",
     "vars": []
   },
+  "f_kite_join": {
+    "who": "NAR",
+    "vi": "Cái diều vào sổ của con rồi!",
+    "en": "The kite is in your book!",
+    "vars": []
+  },
   "f_nang_hi": {
     "who": "HAT",
     "vi": "Chào bạn! Tớ là Chấm. Mũ của tớ là một chấm nhỏ dưới chân!",
@@ -673,6 +897,12 @@
     "who": "NAR",
     "vi": "Vút vào Sổ Bạn Mũ rồi!",
     "en": "Zoomy is in your Hat Friend Book!",
+    "vars": []
+  },
+  "f_visit": {
+    "who": "NAR",
+    "vi": "Ơ kìa! Bạn Mũ đến chơi nè!",
+    "en": "Look! A hat friend came to play!",
     "vars": []
   },
   "fb_good_1": {
@@ -735,6 +965,36 @@
     "en": "This word lost its hat!",
     "vars": []
   },
+  "fly_tap": {
+    "who": "NAR",
+    "vi": "Chạm vào cái diều nhé!",
+    "en": "Tap the kite!",
+    "vars": []
+  },
+  "fly_up": {
+    "who": "NAR",
+    "vi": "Diều bay cao quá!",
+    "en": "The kite flies so high!",
+    "vars": []
+  },
+  "goal_enough": {
+    "who": "NAR",
+    "vi": "Đủ xu rồi!",
+    "en": "That's enough coins!",
+    "vars": []
+  },
+  "goal_kite": {
+    "who": "NAR",
+    "vi": "Cái diều cần năm xu.",
+    "en": "The kite needs five coins.",
+    "vars": []
+  },
+  "goal_more": {
+    "who": "NAR",
+    "vi": "Mình để dành thêm nhé!",
+    "en": "Let's save some more!",
+    "vars": []
+  },
   "h_hoi": {
     "who": "NAR",
     "vi": "dấu hỏi",
@@ -763,6 +1023,102 @@
     "who": "NAR",
     "vi": "dấu sắc",
     "en": "the rising hat",
+    "vars": []
+  },
+  "help_thanks_1": {
+    "who": "NPC",
+    "vi": "Cảm ơn cháu! Bác gửi cháu một xu.",
+    "en": "Thank you! Here is one coin for you.",
+    "vars": []
+  },
+  "help_thanks_2": {
+    "who": "NPC",
+    "vi": "Cảm ơn cháu! Bác gửi cháu hai xu.",
+    "en": "Thank you! Here are two coins for you.",
+    "vars": []
+  },
+  "help_thanks_any": {
+    "who": "NPC",
+    "vi": "Cảm ơn cháu nhiều! Xu này của cháu.",
+    "en": "Thank you so much! These coins are for you.",
+    "vars": []
+  },
+  "kt_better": {
+    "who": "NAR",
+    "vi": "Con đã cố gắng và có diều rồi!",
+    "en": "You kept trying and got your kite!",
+    "vars": []
+  },
+  "kt_got": {
+    "who": "NAR",
+    "vi": "Con có diều rồi!",
+    "en": "You have a kite!",
+    "vars": []
+  },
+  "kt_help": {
+    "who": "NPC",
+    "vi": "Cháu xếp diều lên kệ giúp bác nhé.",
+    "en": "Could you put the kites on the shelf for me?",
+    "vars": []
+  },
+  "kt_open": {
+    "who": "NAR",
+    "vi": "Mở nắp heo đất, đếm xu nào!",
+    "en": "Open the piggy bank and count the coins!",
+    "vars": []
+  },
+  "kt_pay": {
+    "who": "NAR",
+    "vi": "Đưa xu cho bác, mình đếm nhé.",
+    "en": "Give the coins to the seller. Let's count.",
+    "vars": []
+  },
+  "kt_saved": {
+    "who": "NAR",
+    "vi": "Con để dành nên đủ xu rồi! Giỏi quá!",
+    "en": "You saved, so you have enough! Well done!",
+    "vars": []
+  },
+  "kt_short": {
+    "who": "NAR",
+    "vi": "Chưa đủ xu cho cái diều.",
+    "en": "Not enough coins for the kite yet.",
+    "vars": []
+  },
+  "kt_think": {
+    "who": "NAR",
+    "vi": "Mình giúp bác bán diều để có thêm xu nhé?",
+    "en": "Shall we help the kite seller to earn more coins?",
+    "vars": []
+  },
+  "nw_ask": {
+    "who": "NAR",
+    "vi": "Con cần hay con muốn?",
+    "en": "Do you need it, or want it?",
+    "vars": []
+  },
+  "nw_intro": {
+    "who": "ME",
+    "vi": "Cái gì mình cần, cái gì mình muốn?",
+    "en": "What do we need, and what do we want?",
+    "vars": []
+  },
+  "nw_need": {
+    "who": "NAR",
+    "vi": "Mình cần cái này để khỏe.",
+    "en": "We need this to stay healthy.",
+    "vars": []
+  },
+  "nw_think": {
+    "who": "NAR",
+    "vi": "Mình nghĩ lại nhé.",
+    "en": "Let's think again.",
+    "vars": []
+  },
+  "nw_want": {
+    "who": "NAR",
+    "vi": "Cái này vui, nhưng không có mình vẫn khỏe.",
+    "en": "This is fun, but we are fine without it.",
     "vars": []
   },
   "o_change": {
@@ -807,6 +1163,72 @@
     "en": "a school uniform",
     "vars": []
   },
+  "pair_none": {
+    "who": "NAR",
+    "vi": "Chữ này không đội mũ!",
+    "en": "This word wears no hat!",
+    "vars": []
+  },
+  "pair_pick": {
+    "who": "NAR",
+    "vi": "Chọn mũ cho hợp với hình nhé.",
+    "en": "Pick the hat that fits the picture.",
+    "vars": []
+  },
+  "pair_rule": {
+    "who": "NAR",
+    "vi": "Cùng chữ, khác mũ, là khác nghĩa!",
+    "en": "Same letters, different hat, different meaning!",
+    "vars": []
+  },
+  "pair_task": {
+    "who": "NAR",
+    "vi": "Trong thư có hai chữ giống nhau, chỉ khác cái mũ.",
+    "en": "Two words in the letter look the same, except for the hat.",
+    "vars": []
+  },
+  "pc_choose": {
+    "who": "NAR",
+    "vi": "Con chọn đi. Chọn cái nào cũng được.",
+    "en": "You choose. Either one is okay.",
+    "vars": []
+  },
+  "pc_intro": {
+    "who": "NAR",
+    "vi": "Rồng Con giơ thẻ. Mình cùng nghĩ nhé!",
+    "en": "Baby Dragon holds up the card. Let's think together!",
+    "vars": []
+  },
+  "pc_kem_good": {
+    "who": "NAR",
+    "vi": "Kem mát và ngon.",
+    "en": "Ice cream is cool and yummy.",
+    "vars": []
+  },
+  "pc_kem_notyet": {
+    "who": "NAR",
+    "vi": "Heo đất sẽ đầy chậm hơn.",
+    "en": "The piggy bank fills up more slowly.",
+    "vars": []
+  },
+  "pc_praise": {
+    "who": "NAR",
+    "vi": "Con đã suy nghĩ kỹ lắm!",
+    "en": "You thought it through so well!",
+    "vars": []
+  },
+  "pc_save_good": {
+    "who": "NAR",
+    "vi": "Heo đất gần đủ xu cho cái diều.",
+    "en": "The piggy bank gets close to the kite.",
+    "vars": []
+  },
+  "pc_save_notyet": {
+    "who": "NAR",
+    "vi": "Hôm nay không có kem.",
+    "en": "No ice cream today.",
+    "vars": []
+  },
   "pm_good": {
     "who": "ME",
     "vi": "Chúc con ngủ ngon. Mai mình chơi tiếp nhé!",
@@ -835,6 +1257,36 @@
     "who": "ME",
     "vi": "Hôm nay con gặp Rồng Con và bạn Vút.",
     "en": "Today you met Baby Dragon and Zoomy.",
+    "vars": []
+  },
+  "pm_recap_d10": {
+    "who": "ME",
+    "vi": "Hôm nay con học cần và muốn.",
+    "en": "Today you learned about need and want.",
+    "vars": []
+  },
+  "pm_recap_d11": {
+    "who": "ME",
+    "vi": "Hôm nay con tự chọn: để dành hay ăn kem.",
+    "en": "Today you chose: save, or have an ice cream.",
+    "vars": []
+  },
+  "pm_recap_d12": {
+    "who": "ME",
+    "vi": "Hôm nay con và Rồng Con xếp tháp đá.",
+    "en": "Today you and Baby Dragon stacked stone towers.",
+    "vars": []
+  },
+  "pm_recap_d13": {
+    "who": "ME",
+    "vi": "Hôm nay con mua được cái diều.",
+    "en": "Today you got your kite.",
+    "vars": []
+  },
+  "pm_recap_d14": {
+    "who": "ME",
+    "vi": "Hôm nay con thả diều với Rồng Con.",
+    "en": "Today you flew your kite with Baby Dragon.",
     "vars": []
   },
   "pm_recap_d2": {
@@ -873,10 +1325,28 @@
     "en": "Today you made a card for Grandma.",
     "vars": []
   },
+  "pm_recap_d8": {
+    "who": "ME",
+    "vi": "Hôm nay con giúp bác nông dân tưới cây.",
+    "en": "Today you helped the farmer water the plants.",
+    "vars": []
+  },
+  "pm_recap_d9": {
+    "who": "ME",
+    "vi": "Hôm nay con giúp cô bán cá.",
+    "en": "Today you helped the fish seller.",
+    "vars": []
+  },
   "pm_sticker": {
     "who": "NAR",
     "vi": "Con được một hình dán!",
     "en": "You got a sticker!",
+    "vars": []
+  },
+  "rg_again": {
+    "who": "RONG",
+    "vi": "Thử lại!",
+    "en": "Again!",
     "vars": []
   },
   "rg_big": {
@@ -885,10 +1355,40 @@
     "en": "Look! Baby Dragon is much bigger than on day one!",
     "vars": []
   },
+  "rg_did_it": {
+    "who": "RONG",
+    "vi": "Được rồi!",
+    "en": "I did it!",
+    "vars": []
+  },
   "rg_eat": {
     "who": "RONG",
     "vi": "Măm măm! Ngon quá!",
     "en": "Yum yum! So tasty!",
+    "vars": []
+  },
+  "rg_flop": {
+    "who": "NAR",
+    "vi": "Ối! Rồng Con rơi xuống bãi cỏ mềm.",
+    "en": "Oops! Baby Dragon tumbled onto the soft grass.",
+    "vars": []
+  },
+  "rg_fly_think": {
+    "who": "NAR",
+    "vi": "Mình cổ vũ Rồng Con: chạy đà, rồi vẫy cánh!",
+    "en": "Let's cheer for Baby Dragon: a running start, then flap!",
+    "vars": []
+  },
+  "rg_fly_try": {
+    "who": "NAR",
+    "vi": "Rồng Con cũng muốn bay như cái diều.",
+    "en": "Baby Dragon wants to fly like the kite.",
+    "vars": []
+  },
+  "rg_glide": {
+    "who": "NAR",
+    "vi": "Rồng Con bay được một chút rồi!",
+    "en": "Baby Dragon flew a little bit!",
     "vars": []
   },
   "rg_grow": {
@@ -915,16 +1415,70 @@
     "en": "Baby Dragon eats words to grow. Let's find words for it!",
     "vars": []
   },
+  "rg_oops": {
+    "who": "RONG",
+    "vi": "Ối! Hihi!",
+    "en": "Oops! Hehe!",
+    "vars": []
+  },
   "rg_sleep": {
     "who": "NAR",
     "vi": "Rồng Con ngủ rồi.",
     "en": "Baby Dragon is asleep.",
     "vars": []
   },
+  "rg_wings": {
+    "who": "NAR",
+    "vi": "Cánh của Rồng Con to hơn rồi!",
+    "en": "Baby Dragon's wings are bigger now!",
+    "vars": []
+  },
   "rp_d1": {
     "who": "NAR",
     "vi": "Cá vui.",
     "en": "The fish is happy.",
+    "vars": []
+  },
+  "rp_d10": {
+    "who": "NAR",
+    "vi": "Con muốn có diều.",
+    "en": "I want a kite.",
+    "vars": []
+  },
+  "rp_d11_save": {
+    "who": "NAR",
+    "vi": "Con để dành xu.",
+    "en": "I am saving coins.",
+    "vars": []
+  },
+  "rp_d11_spend": {
+    "who": "NAR",
+    "vi": "Con ăn kem.",
+    "en": "I had an ice cream.",
+    "vars": []
+  },
+  "rp_d12": {
+    "who": "NAR",
+    "vi": "Con xây lại tháp.",
+    "en": "I built the tower again.",
+    "vars": []
+  },
+  "rp_d13": {
+    "who": "NAR",
+    "vi": "Con mua diều rồi.",
+    "en": "I bought a kite.",
+    "vars": []
+  },
+  "rp_d14a": {
+    "who": "NAR",
+    "vi": "Diều bay cao.",
+    "en": "The kite flies high.",
+    "vars": []
+  },
+  "rp_d14b": {
+    "who": "NAR",
+    "vi": "Cảm ơn bà.",
+    "en": "Thank you, Grandma.",
     "vars": []
   },
   "rp_d2": {
@@ -969,6 +1523,66 @@
     "en": "Grandma, I love you.",
     "vars": []
   },
+  "rp_d8": {
+    "who": "NAR",
+    "vi": "Heo đất ăn xu.",
+    "en": "The piggy bank eats coins.",
+    "vars": []
+  },
+  "rp_d9": {
+    "who": "NAR",
+    "vi": "Con có ba xu.",
+    "en": "I have three coins.",
+    "vars": []
+  },
+  "rs_better_1": {
+    "who": "NAR",
+    "vi": "Lần này con làm tốt hơn rồi!",
+    "en": "You did better this time!",
+    "vars": []
+  },
+  "rs_chua": {
+    "who": "NAR",
+    "vi": "Con chưa làm được… CHƯA thôi!",
+    "en": "You can't do it… YET!",
+    "vars": []
+  },
+  "rs_feel_1": {
+    "who": "NAR",
+    "vi": "Buồn một chút cũng không sao.",
+    "en": "It's okay to feel a bit sad.",
+    "vars": []
+  },
+  "rs_feel_rong": {
+    "who": "NAR",
+    "vi": "Rồng Con buồn một chút. Không sao đâu.",
+    "en": "Baby Dragon feels a bit sad. That's okay.",
+    "vars": []
+  },
+  "rs_getup_1": {
+    "who": "NAR",
+    "vi": "Mình đứng dậy nào!",
+    "en": "Let's get back up!",
+    "vars": []
+  },
+  "rs_motto": {
+    "who": "BA",
+    "vi": "Thất bại là mẹ thành công.",
+    "en": "Failure is the mother of success.",
+    "vars": []
+  },
+  "rs_motto_kid": {
+    "who": "NAR",
+    "vi": "Ngã rồi đứng dậy, mình sẽ giỏi hơn.",
+    "en": "Fall down, get up, and you will get better.",
+    "vars": []
+  },
+  "rs_think_1": {
+    "who": "NAR",
+    "vi": "Lần này mình thử cách khác nhé?",
+    "en": "Shall we try a different way this time?",
+    "vars": []
+  },
   "st_egg": {
     "who": "NAR",
     "vi": "Trong thư có một quả trứng!",
@@ -985,6 +1599,36 @@
     "who": "NAR",
     "vi": "Chim én mang thư về cho bà.",
     "en": "The swallow takes the letter to Grandma.",
+    "vars": []
+  },
+  "tw_fall": {
+    "who": "NAR",
+    "vi": "Ối! Tháp đổ rồi!",
+    "en": "Oh no! The tower fell down!",
+    "vars": []
+  },
+  "tw_how": {
+    "who": "NAR",
+    "vi": "Chạm vào từng hòn đá để xếp lên.",
+    "en": "Tap each stone to stack it up.",
+    "vars": []
+  },
+  "tw_rong": {
+    "who": "NAR",
+    "vi": "Rồng Con cũng xếp một cái tháp.",
+    "en": "Baby Dragon stacks a tower too.",
+    "vars": []
+  },
+  "tw_stand": {
+    "who": "NAR",
+    "vi": "Tháp đứng vững rồi!",
+    "en": "The tower stands up tall!",
+    "vars": []
+  },
+  "tw_think": {
+    "who": "NAR",
+    "vi": "Hòn đá to ở dưới thì tháp vững hơn.",
+    "en": "A big stone at the bottom makes the tower steady.",
     "vars": []
   },
   "ui_arrow": {
@@ -1019,10 +1663,22 @@
     "en": "Play again",
     "vars": []
   },
+  "ui_btn_good": {
+    "who": "NAR",
+    "vi": "Điều hay",
+    "en": "Good side",
+    "vars": []
+  },
   "ui_btn_hear": {
     "who": "NAR",
     "vi": "Nghe lại",
     "en": "Listen again",
+    "vars": []
+  },
+  "ui_btn_need": {
+    "who": "NAR",
+    "vi": "Cần",
+    "en": "Need",
     "vars": []
   },
   "ui_btn_new_day": {
@@ -1037,6 +1693,30 @@
     "en": "No",
     "vars": []
   },
+  "ui_btn_nohat": {
+    "who": "NAR",
+    "vi": "Không mũ",
+    "en": "No hat",
+    "vars": []
+  },
+  "ui_btn_notyet": {
+    "who": "NAR",
+    "vi": "Điều chưa hay",
+    "en": "Not-so-good side",
+    "vars": []
+  },
+  "ui_btn_save": {
+    "who": "NAR",
+    "vi": "Để dành",
+    "en": "Save",
+    "vars": []
+  },
+  "ui_btn_spend": {
+    "who": "NAR",
+    "vi": "Ăn kem",
+    "en": "Ice cream",
+    "vars": []
+  },
   "ui_btn_start": {
     "who": "NAR",
     "vi": "Bắt đầu",
@@ -1047,6 +1727,12 @@
     "who": "NAR",
     "vi": "Đổi",
     "en": "Switch",
+    "vars": []
+  },
+  "ui_btn_want": {
+    "who": "NAR",
+    "vi": "Muốn",
+    "en": "Want",
     "vars": []
   },
   "ui_closed": {
@@ -1061,6 +1747,12 @@
     "en": "Let's keep playing!",
     "vars": []
   },
+  "ui_heo": {
+    "who": "NAR",
+    "vi": "Heo đất của con nè!",
+    "en": "Here is your piggy bank!",
+    "vars": []
+  },
   "ui_i_am": {
     "who": "KID",
     "vi": "Mình là {name}!",
@@ -1073,6 +1765,12 @@
     "who": "NAR",
     "vi": "Hộp thư của bà. Chạm vào thư để nghe lại.",
     "en": "Grandma's letter box. Tap a letter to hear it again.",
+    "vars": []
+  },
+  "ui_parent_money": {
+    "who": "NAR",
+    "vi": "Đây là trò chơi giả vờ để học thói quen tiết kiệm, không phải lời khuyên tài chính.",
+    "en": "This is a pretend game about saving habits, not financial advice.",
     "vars": []
   },
   "ui_pick": {
@@ -1105,6 +1803,12 @@
     "en": "A new day comes tomorrow!",
     "vars": []
   },
+  "ui_week2_done": {
+    "who": "NAR",
+    "vi": "Con giỏi quá! Hết tuần hai rồi. Rồng Con và heo đất chờ con nhé.",
+    "en": "Well done! That's the end of week two. Baby Dragon and the piggy bank are waiting for you.",
+    "vars": []
+  },
   "ui_week_done": {
     "who": "NAR",
     "vi": "Con giỏi quá! Hết tuần một rồi. Rồng Con đang chờ chuyến phiêu lưu mới cùng con.",
@@ -1123,6 +1827,12 @@
     "en": "pond",
     "vars": []
   },
+  "w_ba": {
+    "who": "WORD",
+    "vi": "ba",
+    "en": "three",
+    "vars": []
+  },
   "w_ba_huyen": {
     "who": "WORD",
     "vi": "bà",
@@ -1133,6 +1843,12 @@
     "who": "WORD",
     "vi": "bạn",
     "en": "friend",
+    "vars": []
+  },
+  "w_bay": {
+    "who": "WORD",
+    "vi": "bay",
+    "en": "fly",
     "vars": []
   },
   "w_be": {
@@ -1171,6 +1887,12 @@
     "en": "swim",
     "vars": []
   },
+  "w_bon_sac": {
+    "who": "WORD",
+    "vi": "bốn",
+    "en": "four",
+    "vars": []
+  },
   "w_ca": {
     "who": "WORD",
     "vi": "ca",
@@ -1189,6 +1911,18 @@
     "en": "fish",
     "vars": []
   },
+  "w_cam_hoi": {
+    "who": "WORD",
+    "vi": "cảm",
+    "en": "thank",
+    "vars": []
+  },
+  "w_cao": {
+    "who": "WORD",
+    "vi": "cao",
+    "en": "high",
+    "vars": []
+  },
   "w_co": {
     "who": "WORD",
     "vi": "co",
@@ -1201,10 +1935,52 @@
     "en": "grass",
     "vars": []
   },
+  "w_co_huyen": {
+    "who": "WORD",
+    "vi": "cò",
+    "en": "stork",
+    "vars": []
+  },
+  "w_co_sac": {
+    "who": "WORD",
+    "vi": "có",
+    "en": "have",
+    "vars": []
+  },
+  "w_com": {
+    "who": "WORD",
+    "vi": "cơm",
+    "en": "rice",
+    "vars": []
+  },
   "w_con": {
     "who": "WORD",
     "vi": "con",
     "en": "I (a child talking to a grown-up)",
+    "vars": []
+  },
+  "w_danh_huyen": {
+    "who": "WORD",
+    "vi": "dành",
+    "en": "keep",
+    "vars": []
+  },
+  "w_dat_sac": {
+    "who": "WORD",
+    "vi": "đất",
+    "en": "clay",
+    "vars": []
+  },
+  "w_de_hoi": {
+    "who": "WORD",
+    "vi": "để",
+    "en": "to",
+    "vars": []
+  },
+  "w_dieu_huyen": {
+    "who": "WORD",
+    "vi": "diều",
+    "en": "kite",
     "vars": []
   },
   "w_dua": {
@@ -1237,6 +2013,48 @@
     "en": "wind",
     "vars": []
   },
+  "w_hai": {
+    "who": "WORD",
+    "vi": "hai",
+    "en": "two",
+    "vars": []
+  },
+  "w_heo": {
+    "who": "WORD",
+    "vi": "heo",
+    "en": "pig",
+    "vars": []
+  },
+  "w_heo_sac": {
+    "who": "WORD",
+    "vi": "héo",
+    "en": "wilted",
+    "vars": []
+  },
+  "w_ho": {
+    "who": "WORD",
+    "vi": "hô",
+    "en": null,
+    "vars": []
+  },
+  "w_ho_hoi": {
+    "who": "WORD",
+    "vi": "hổ",
+    "en": "tiger",
+    "vars": []
+  },
+  "w_ho_huyen": {
+    "who": "WORD",
+    "vi": "hồ",
+    "en": "pool",
+    "vars": []
+  },
+  "w_kem": {
+    "who": "WORD",
+    "vi": "kem",
+    "en": "ice cream",
+    "vars": []
+  },
   "w_la": {
     "who": "WORD",
     "vi": "la",
@@ -1253,6 +2071,12 @@
     "who": "WORD",
     "vi": "lá",
     "en": "leaf",
+    "vars": []
+  },
+  "w_lai_nang": {
+    "who": "WORD",
+    "vi": "lại",
+    "en": "again",
     "vars": []
   },
   "w_ma": {
@@ -1279,6 +2103,12 @@
     "en": "beak",
     "vars": []
   },
+  "w_mot_nang": {
+    "who": "WORD",
+    "vi": "một",
+    "en": "one",
+    "vars": []
+  },
   "w_mu": {
     "who": "WORD",
     "vi": "mu",
@@ -1289,6 +2119,36 @@
     "who": "WORD",
     "vi": "mũ",
     "en": "hat",
+    "vars": []
+  },
+  "w_mua": {
+    "who": "WORD",
+    "vi": "mua",
+    "en": "buy",
+    "vars": []
+  },
+  "w_mua_sac": {
+    "who": "WORD",
+    "vi": "múa",
+    "en": "dance",
+    "vars": []
+  },
+  "w_muon_sac": {
+    "who": "WORD",
+    "vi": "muốn",
+    "en": "want",
+    "vars": []
+  },
+  "w_nam": {
+    "who": "WORD",
+    "vi": "năm",
+    "en": "five",
+    "vars": []
+  },
+  "w_nam_huyen": {
+    "who": "WORD",
+    "vi": "nằm",
+    "en": "lie down",
     "vars": []
   },
   "w_ngua": {
@@ -1303,6 +2163,12 @@
     "en": "horse",
     "vars": []
   },
+  "w_nuoc_sac": {
+    "who": "WORD",
+    "vi": "nước",
+    "en": "water",
+    "vars": []
+  },
   "w_o_hoi": {
     "who": "WORD",
     "vi": "ở",
@@ -1315,6 +2181,18 @@
     "en": "hey (calling someone)",
     "vars": []
   },
+  "w_on": {
+    "who": "WORD",
+    "vi": "ơn",
+    "en": "you",
+    "vars": []
+  },
+  "w_roi_huyen": {
+    "who": "WORD",
+    "vi": "rồi",
+    "en": "already",
+    "vars": []
+  },
   "w_sua": {
     "who": "WORD",
     "vi": "sưa",
@@ -1325,6 +2203,12 @@
     "who": "WORD",
     "vi": "sữa",
     "en": "milk",
+    "vars": []
+  },
+  "w_thap_sac": {
+    "who": "WORD",
+    "vi": "tháp",
+    "en": "tower",
     "vars": []
   },
   "w_tho": {
@@ -1357,16 +2241,82 @@
     "en": "duck",
     "vars": []
   },
+  "w_vo": {
+    "who": "WORD",
+    "vi": "vơ",
+    "en": null,
+    "vars": []
+  },
+  "w_vo_hoi": {
+    "who": "WORD",
+    "vi": "vở",
+    "en": "notebook",
+    "vars": []
+  },
+  "w_vo_nga": {
+    "who": "WORD",
+    "vi": "vỡ",
+    "en": "broken",
+    "vars": []
+  },
   "w_vui": {
     "who": "WORD",
     "vi": "vui",
     "en": "happy",
     "vars": []
   },
+  "w_xay": {
+    "who": "WORD",
+    "vi": "xây",
+    "en": "build",
+    "vars": []
+  },
+  "w_xu": {
+    "who": "WORD",
+    "vi": "xu",
+    "en": "coin",
+    "vars": []
+  },
   "w_yeu": {
     "who": "WORD",
     "vi": "yêu",
     "en": "love",
+    "vars": []
+  },
+  "xu_bank": {
+    "who": "ME",
+    "vi": "Bỏ xu vào heo đất nào!",
+    "en": "Let's put the coins in the piggy bank!",
+    "vars": []
+  },
+  "xu_bank_done": {
+    "who": "NAR",
+    "vi": "Heo đất có thêm xu rồi!",
+    "en": "The piggy bank has more coins!",
+    "vars": []
+  },
+  "xu_count": {
+    "who": "NAR",
+    "vi": "Mình đếm xu nhé.",
+    "en": "Let's count the coins.",
+    "vars": []
+  },
+  "xu_earn": {
+    "who": "NAR",
+    "vi": "Con được xu rồi!",
+    "en": "You earned coins!",
+    "vars": []
+  },
+  "xu_tap": {
+    "who": "NAR",
+    "vi": "Chạm vào từng xu để đếm nhé.",
+    "en": "Tap each coin to count it.",
+    "vars": []
+  },
+  "xu_zero": {
+    "who": "NAR",
+    "vi": "Heo đất chưa có xu.",
+    "en": "The piggy bank has no coins yet.",
     "vars": []
   }
 }

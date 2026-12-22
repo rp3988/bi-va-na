@@ -2,11 +2,12 @@
 import { el } from './dom.js';
 import { createOverlay } from './overlay.js';
 import { uiText } from './words.js';
+import { LINE } from '../engine/lineIds.js';
 
 const VOICE = { ok: 'có / ready', missing: 'thiếu / missing', pending: 'đang tìm / checking' };
 
 export function createParentCorner(root, deps, onClose) {
-  const { content, voice, getProgress, settings, readExpiry } = deps;
+  const { content, voice, getProgress, settings, readExpiry, coinHud } = deps;
   const overlay = createOverlay(root, onClose);
   let expiry = '';
   // A script line in both languages, like the rest of this page.
@@ -49,6 +50,22 @@ export function createParentCorner(root, deps, onClose) {
     return el('ul', {}, ...rows.map(([key, value]) => el('li', { text: `${key}: ${value}` })));
   }
 
+  /** One plain row: the coins saved and each money choice made. Nothing until there has been a coin. */
+  function money(progress) {
+    const ledger = Object.entries(progress.coins ?? {}).sort();
+    const { bank, collection } = content.story ?? {};
+    if (!coinHud || !bank || !ledger.some(([, day]) => day.earned > 0)) return [];
+    const item = collection.items.find((i) => i.sprite === bank.sprite);
+    const choices = ledger.filter(([, day]) => day.choice).map(([id, day]) => {
+      const number = Number(id.slice(1));
+      return `Ngày ${number} / Day ${number}: ${both(day.choice === 'spend' ? LINE.spendLabel : LINE.saveLabel)}`;
+    });
+    const name = item ? `${item.name.vi} / ${item.name.en}` : 'Coins';
+    const row = el('p', { text: [`${name}: ${coinHud.total()}`, ...choices].join(' \u00b7 ') });
+    row.dataset.money = String(coinHud.total());
+    return [section('Tiết kiệm / Saving', row, el('p', { text: both(LINE.parentMoney) }))];
+  }
+
   function draw() {
     const progress = getProgress();
     const status = voice.status();
@@ -80,6 +97,7 @@ export function createParentCorner(root, deps, onClose) {
       section('Chứng chỉ / Certificate', el('p', { text: `Hết hạn / Expires: ${expiry || both('ui_unknown')}` })),
       section('Số phút mỗi ngày / Minutes per day', table(progress.minutesPerDay)),
       section('Phải nhờ gợi ý / Answers shown, per day', table(progress.stuckCounts)),
+      ...money(progress),
       section('Trợ giúp / Help',
         el('p', { text: 'Thêm giọng tiếng Việt (các bước cần kiểm tra lại): Cài đặt, Trợ năng, Nội dung được đọc, Giọng nói, Tiếng Việt, tải một giọng. Đóng hẳn trò chơi rồi mở lại.' }),
         el('p', { text: 'To add the Vietnamese voice (steps to be confirmed): Settings, Accessibility, Spoken Content, Voices, Vietnamese, download one. Then close the game fully and open it again.' }),

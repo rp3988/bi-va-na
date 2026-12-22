@@ -1,0 +1,53 @@
+{
+  "id": "d009",
+  "week": 2,
+  "title": {"vi": "Ba con cá", "en": "Three fish"},
+  "weather": "rain",
+  "outfitChoices": ["raincoat", "uniform", "swim"],
+  "lines": {
+    "weather": "d1_weather",
+    "dress": "dr_d1",
+    "recap": "pm_recap_d9",
+    "intro": "d9_intro",
+    "task": "pair_task",
+    "end": "d9_end"
+  },
+  "letter": {"lines": ["d9_letter"], "slots": ["w_ba", "w_ba_huyen"], "after": []},
+  "morning": "bedroom_v1",
+  "special": [],
+  "place": "river",
+  "encounter": {
+    "friend": "huyen",
+    "visit": true,
+    "at": [6, 9],
+    "rounds": [
+      {"word": "w_ba", "options": ["w_ba", "w_ba_huyen"]},
+      {"word": "w_ba_huyen", "options": ["w_ba_huyen", "w_ba"]}
+    ],
+    "shuffle": true
+  },
+  "fixes": [
+    {
+      "slot": "w_ba",
+      "base": "w_ba",
+      "at": [6, 11],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    },
+    {
+      "slot": "w_ba_huyen",
+      "base": "w_ba",
+      "at": [9, 9],
+      "prompt": "pair_pick",
+      "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
+    }
+  ],
+  "activities": [
+    {"do": "talk", "talk": {"npc": "fish_seller", "lines": ["d9_help"]}},
+    {"do": "help", "targets": [[4, 7], [8, 10]], "art": "basket"},
+    {"do": "say", "lines": ["help_thanks_2"]},
+    {"do": "earnCoins", "amount": 2}
+  ],
+  "replies": [{"line": "rp_d9", "tiles": ["w_con", "w_co_sac", "w_ba", "w_xu"]}],
+  "wins": {"sticker": "basket", "feeds": 3}
+}

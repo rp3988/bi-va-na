@@ -5,12 +5,14 @@ export function createWordCard(root, { gfx, words, voice }) {
   let done = null;
   let shown = null;
 
-  function render(wordId) {
+  /** `pictureOf` names the word whose picture goes on the card, when it is not the one written. */
+  function render(wordId, pictureOf = wordId) {
     shown = wordId;
     const word = words[wordId];
+    const { picture } = words[pictureOf];
     const card = el('button', { className: 'word', label: word.text, onClick: () => speakFromTap(voice, () => voice.speakWord(wordId)) },
       el('span', { className: 'bigword', text: word.text }));
-    if (word.picture) card.append(copyCanvas(gfx.picture(word.picture), 'px wordpic'));
+    if (picture) card.append(copyCanvas(gfx.picture(picture), 'px wordpic'));
     root.replaceChildren(card);
     root.hidden = false;
   }

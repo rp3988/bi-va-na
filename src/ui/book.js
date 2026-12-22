@@ -6,6 +6,7 @@ import { el, copyCanvas, speakFromTap } from './dom.js';
 import { createOverlay } from './overlay.js';
 import { markOf } from '../engine/steps/fixSlot.js';
 import { stageFor } from '../state/petGrowth.js';
+import { pipRow } from './coinHud.js';
 
 const SWIPE_PX = 40;
 
@@ -19,7 +20,8 @@ export function bookPages(content, progress) {
       ...day.fixes.map((fix) => fix.slot),
       ...(day.encounter?.rounds.map((round) => round.word) ?? []),
     ]);
-    const joinedOn = finished.find((day) => day.encounter?.friend === item.id || day.joinCollection === item.id);
+    const joinedOn = finished.find((day) => day.encounter?.friend === item.id || day.joinCollection === item.id
+      || day.activities?.some((step) => step.do === 'join' && step.id === item.id));
     return {
       item,
       met,
@@ -35,7 +37,7 @@ export function bookPages(content, progress) {
 const itemArt = (gfx, sprite) => (sprite.startsWith('pic_') ? gfx.picture(sprite.slice(4)) : gfx.portrait(sprite));
 
 export function createBook(root, deps, onClose) {
-  const { content, gfx, lines, words, voice, speakLine, getLangMode, getProgress } = deps;
+  const { content, gfx, lines, words, voice, speakLine, getLangMode, getProgress, coinHud } = deps;
   const overlay = createOverlay(root, onClose);
   let pages = [];
   let at = 0;
@@ -53,7 +55,17 @@ export function createBook(root, deps, onClose) {
       const name = content.story.speakers?.RONG;
       if (name) box.append(el('h2', { text: name }));
     } else {
-      box.append(copyCanvas(itemArt(gfx, page.item.sprite), 'px bookart'));
+      const art = copyCanvas(itemArt(gfx, page.item.sprite), 'px bookart');
+      // The bank's own page: its coins as pips, and tapping the picture counts them.
+      const isBank = page.met && coinHud && page.item.sprite === content.story.bank?.sprite;
+      if (isBank) {
+        const count = el('button', {
+          className: 'booktap', label: page.item.name[getLangMode() === 'en' ? 'en' : 'vi'],
+          onClick: () => coinHud.tap(() => overlay.open),
+        }, art);
+        count.dataset.bankPage = String(coinHud.total());
+        box.append(count, pipRow(gfx, content.story.bank.coinSprite, coinHud.total()));
+      } else box.append(art);
       if (page.met) {
         box.append(...named(page.item.name));
         if (page.item.mark) box.append(el('p', { className: 'bookmark', text: `\u25CC${page.item.mark}` }));

@@ -5,22 +5,31 @@
 import { nameFor } from './text.js';
 import { praiser } from './tries.js';
 import { totalFeeds, stageFor } from '../state/petGrowth.js';
+import { bankBefore, newDayCoins } from '../state/coins.js';
 
-export function createRun(day, dayNumber, reached = dayNumber) {
+export function createRun(day, dayNumber, reached = dayNumber, bank = 0) {
   return {
     dayId: day.id, dayNumber, reached, jobs: new Set(), outfit: null, colour: null,
     hatched: !day.special.some((s) => s.do === 'hatchPet'),
     fixed: new Set(), repliesDone: 0, marks: [], finished: false,
+    // Today's coins: a scratch copy, written to progress only when the day is first finished.
+    coins: newDayCoins(bank),
+    // How the last free try ended ('stood' or 'fell'), for the setbacks that follow it.
+    outcome: null,
   };
 }
 
 export function createContext({ content, day, progress, ui, voice, world, save, rng = Math.random }) {
   const dayNumber = content.curriculum.days.findIndex((d) => d.id === day.id) + 1;
   const played = content.curriculum.days.map((d, i) => (progress.daysDone.includes(d.id) ? i + 1 : 0));
+  // The maps show what belongs to the day being played, so a replay of an early day hides later things.
+  world?.setDay(dayNumber);
   const ctx = {
     content, day, progress, ui, voice, world, save, rng,
-    run: createRun(day, dayNumber, Math.max(dayNumber, ...played)),
+    run: createRun(day, dayNumber, Math.max(dayNumber, ...played), bankBefore(progress, content.curriculum, day.id)),
     praise: praiser(rng),
+    /** The one timer for steps: a beat for something moving on screen. */
+    sleep: (ms) => new Promise((resolve) => { setTimeout(resolve, ms); }),
 
     vars: () => ({ name: nameFor(progress.gender), color: ctx.run.colour?.line }),
 
