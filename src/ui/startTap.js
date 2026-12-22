@@ -25,6 +25,7 @@ function onFreshPress(button, action) {
 /**
  * The two full-frame screens: "Bắt đầu" (every launch and return, so sound can start from a real
  * tap) and the Bi / Na choice. Callbacks run synchronously inside the tap (iPhone speech rule).
+ * A callback may return the promise of the line it says: the screen then stays until it has been heard.
  */
 import { el, copyCanvas } from './dom.js';
 import { onLongPress } from './longPress.js';
@@ -76,10 +77,11 @@ export function createStartScreens({ start, tapStart }, { gfx, lines, wardrobe, 
           button.focus({ preventScroll: true });
         };
         // A tap anywhere starts (small fingers), except while asking the parent a question.
-        tapStart.onclick = () => {
+        tapStart.onclick = async () => {
           if (tapStart.dataset.asking) return;
           tapStart.onclick = null;
-          onTap();
+          const said = onTap();
+          if (said) await said;
           tapStart.hidden = true;
           resolve();
         };
@@ -89,11 +91,15 @@ export function createStartScreens({ start, tapStart }, { gfx, lines, wardrobe, 
 
     pickChild(questionId, onPick) {
       return new Promise((resolve) => {
+        let chosen = false;
         const choice = (gender, name) => {
           const button = el('button', {
             className: 'child',
-            onClick: () => {
-              onPick(gender);
+            onClick: async () => {
+              if (chosen) return; // the first choice stands while its line is being said
+              chosen = true;
+              const said = onPick(gender);
+              if (said) await said;
               start.hidden = true;
               resolve(gender);
             },

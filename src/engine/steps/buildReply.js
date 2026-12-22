@@ -14,6 +14,7 @@ export async function run(ctx, { reply = ctx.day.reply } = {}) {
   await ctx.say(LINE.reply);
   const board = ctx.ui.reply({ tiles: muddle(all, ctx.rng), length: all.length });
   const placed = new Set();
+  let lastWord = null;
   for (let i = 0; i < all.length; i += 1) {
     const isNext = (id) => !placed.has(id) && all.find((t) => t.id === id).wordId === all[i].wordId;
     const chooser = {
@@ -22,7 +23,7 @@ export async function run(ctx, { reply = ctx.day.reply } = {}) {
         const id = await board.next();
         // A tap replaces what was being said; the tile must not wait for the voice to finish.
         ctx.voice.cancel();
-        ctx.voice.speakWord(all.find((t) => t.id === id).wordId);
+        lastWord = ctx.voice.speakWord(all.find((t) => t.id === id).wordId);
         return id;
       },
     };
@@ -34,6 +35,8 @@ export async function run(ctx, { reply = ctx.day.reply } = {}) {
     placed.add(picked);
     board.place(picked, i);
   }
+  // The last tile's word is heard out before the sentence (a tap on the sentence would cut it off).
+  await lastWord;
   await ctx.say(line);
   await ctx.say(LINE.send);
   await board.send();

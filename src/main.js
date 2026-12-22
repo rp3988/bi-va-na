@@ -9,7 +9,6 @@ import { createContext } from './engine/context.js';
 import { runDay, today } from './engine/runDay.js';
 import { isOpen } from './engine/roam.js';
 import { LINE } from './engine/lineIds.js';
-import { nameFor } from './engine/text.js';
 import { loadProgress, saveProgress, freshProgress, switchChild } from './state/progress.js';
 import { readDevParams, overridesSave } from './state/devParams.js';
 import { createMap } from './world/grid.js';
@@ -22,6 +21,7 @@ import { createUI } from './ui/ui.js';
 import { applyTheme, themedGfx, accentFor } from './ui/theme.js';
 import { createControls } from './ui/controls.js';
 import { createStartScreens } from './ui/startTap.js';
+import { sayGoOn, sayIAm } from './ui/greeting.js';
 import { fitScreen, blockZoom } from './ui/layout.js';
 
 const IDLE_MS = 20000;
@@ -210,7 +210,7 @@ async function boot() {
   }
   const first = screens.tapStart(() => {
     voice.unlockFromTap();
-    if (progress.gender) voice.speak(overState().line, { name: nameFor(progress.gender) });
+    return sayGoOn(voice, { gender: progress.gender, isNew: pick().isNew });
   }, { offlineNode, change: change() });
 
   // After the first paint, so caching never delays the start screen.
@@ -229,7 +229,7 @@ async function boot() {
     voice.speak(LINE.pick, {});
     const gender = await screens.pickChild(LINE.pick, (choice) => {
       voice.unlockFromTap();
-      voice.speak(LINE.iAm, { name: nameFor(choice) });
+      return sayIAm(voice, choice);
     });
     progress = switchChild(progress, gender);
     theme();

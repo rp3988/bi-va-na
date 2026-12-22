@@ -31,7 +31,7 @@ export function artCanvas(gfx, art, className) {
 /** A tap replaces whatever is being said, so quick taps never queue up audio. */
 export function speakFromTap(voice, play) {
   voice.cancel();
-  play();
+  return play();
 }
 
 export const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
