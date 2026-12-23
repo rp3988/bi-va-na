@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'">
+<title>Bi và Na: Week 3 mock (dev only)</title>
+<link rel="stylesheet" href="../styles/fonts.css">
+<style>
+/* Same accents as styles/game.css: blue and green for Bi, pink and purple for Na. */
+:root { --backdrop: #a9d0f7; --accent: #2f7de1; --accent2: #3aa35b; --done: #bfe9c9; }
+:root[data-child="girl"] { --backdrop: #f7bbd8; --accent: #f06aa6; --accent2: #9b5fd6; --done: #e3d2f7; }
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { position: fixed; inset: 0; margin: 0; overflow: hidden; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+body { background: var(--backdrop); color: #20182a; font: 17px/1.3 "Baloo 2", system-ui, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 4px solid var(--accent2); outline-offset: 2px; }
+button:disabled { cursor: default; }
+canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+p, h1 { margin: 0; }
+#frame { position: absolute; inset: 0; max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px;
+  padding: max(6px, env(safe-area-inset-top)) 0 max(6px, env(safe-area-inset-bottom)); }
+
+/* Tester controls: not part of the game. */
+#mockbar { flex: none; display: flex; gap: 4px; margin: 0 6px; align-items: stretch; }
+#mockbar button { height: 44px; border: 3px solid #20182a; border-radius: 10px; background: #fff8e8; font-weight: 800; padding: 0; }
+#mockbar .child { width: 46px; }
+#mockbar .child[aria-pressed="true"] { background: var(--accent); }
+#mockbar .step { width: 44px; }
+#title { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  font: 800 14px/1.15 "Baloo 2", sans-serif; text-align: center; }
+#title small { font-weight: 600; font-size: 11px; opacity: .75; }
+
+/* The game's coin HUD. */
+#hud { flex: none; display: flex; align-items: center; justify-content: space-between; margin: 0 6px; min-height: 64px; gap: 6px; }
+#heoHud, #goal { height: 64px; display: flex; align-items: center; gap: 4px; padding: 2px 8px; background: #fff8e8;
+  border: 3px solid #20182a; border-radius: 14px; }
+#heoHud > canvas { width: 48px; height: 48px; }
+#heoHud.bump { animation: pop .4s; }
+.pips { display: flex; gap: 2px; align-items: center; }
+.pips canvas { width: 20px; height: 20px; }
+.pips canvas.empty { filter: grayscale(1); opacity: .25; }
+#goal canvas.kite { width: 40px; height: 40px; }
+@keyframes pop { from { transform: scale(.7); } 60% { transform: scale(1.12); } }
+
+#case { flex: none; display: flex; justify-content: center; padding: 8px 0; background: #ff8a3d;
+  border: solid #20182a; border-width: 4px 0; }
+#screen { position: relative; box-shadow: 0 0 0 5px #2a2440; border-radius: 4px; background: #000; overflow: hidden; }
+#cv { width: 100%; height: 100%; }
+#card { position: absolute; left: 0; right: 0; top: 4px; display: flex; justify-content: center; pointer-events: none; }
+#card .word { display: flex; align-items: center; gap: 10px; background: #fff; border: 4px solid #20182a; border-radius: 16px; padding: 0 16px; }
+#card .big { font: 800 52px/1.2 "Baloo 2", sans-serif; }
+#card .en { font-size: 18px; color: #6a5a7a; }
+#card .word > div { display: flex; flex-direction: column; align-items: center; }
+#card canvas { width: 72px; height: 72px; }
+
+#lower { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; margin: 2px 6px 0; }
+#loop { flex: none; display: flex; gap: 3px; }
+#loop span { flex: 1; text-align: center; font: 800 12px/1.15 "Baloo 2", sans-serif; background: #fff8e8; border: 2px solid #20182a;
+  border-radius: 8px; padding: 2px 0; opacity: .55; }
+#loop span.on { background: var(--accent); opacity: 1; }
+#loop span.was { background: var(--done); opacity: 1; }
+#dialog { flex: none; min-height: 92px; display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: #fff8e8;
+  border: 4px solid #20182a; border-radius: 10px; box-shadow: inset 0 0 0 3px #d8a45a; }
+#dialog.tap { cursor: pointer; }
+#dialog .who { flex: none; display: flex; flex-direction: column; align-items: center; font: 800 12px/1.1 "Baloo 2", sans-serif; }
+#dialog .who canvas { width: 48px; height: 48px; }
+#dialog .text { flex: 1; }
+#dialog .main { font: 600 21px/1.3 "Baloo 2", sans-serif; }
+#dialog .sub { font-size: 15px; line-height: 1.25; color: #6a5a7a; }
+#next { flex: none; width: 64px; height: 64px; border: 3px solid #20182a; border-radius: 14px; background: var(--accent); font-size: 26px; }
+#actions { flex: 1; min-height: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 8px; }
+.big-btn { flex: 1 1 0; max-width: 190px; min-width: 96px; height: 100%; max-height: 150px; min-height: 80px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px;
+  background: #fff; border: 4px solid #20182a; border-radius: 18px; font-weight: 800; font-size: 20px; line-height: 1.15; }
+.big-btn canvas { width: auto; height: auto; max-width: 100%; }
+.big-btn small { font-weight: 600; font-size: 13px; color: #6a5a7a; }
+.big-btn.wobble { animation: wobble .4s; }
+.big-btn.glow { border-color: var(--accent2); box-shadow: 0 0 0 4px var(--accent), 0 0 18px 6px var(--accent); }
+.big-btn.done { background: var(--done); }
+.big-btn.gone { visibility: hidden; }
+@keyframes wobble { 20%, 60% { transform: translateX(-8px) rotate(-4deg); } 40%, 80% { transform: translateX(8px) rotate(4deg); } }
+.six .big-btn { flex: 0 0 31%; height: calc(50% - 4px); min-height: 76px; font-size: 16px; }
+.four .big-btn { max-width: 100px; min-width: 64px; }
+.five .big-btn { max-width: 90px; min-width: 56px; flex-basis: 56px; }
+.mocknote { flex-basis: 100%; text-align: center; font: 600 13px/1.2 "Baloo 2", sans-serif; opacity: .8; }
+.flycoin { position: fixed; z-index: 9; width: 40px; height: 40px; pointer-events: none; transition: transform .45s ease-in; }
+
+@media (max-height: 700px) {
+  #frame { gap: 4px; }
+  #mockbar button { height: 36px; }
+  #hud { min-height: 50px; }
+  #heoHud, #goal { height: 50px; }
+  #heoHud > canvas { width: 36px; height: 36px; }
+  #case { padding: 6px 0; }
+  #dialog { min-height: 76px; padding: 4px 8px; }
+  #dialog .main { font-size: 17px; line-height: 1.22; }
+  #dialog .sub { font-size: 13px; }
+  #dialog .who canvas { width: 36px; height: 36px; }
+  #next { width: 56px; height: 56px; }
+  .big-btn { font-size: 16px; border-width: 3px; min-height: 64px; }
+  .big-btn small { font-size: 11px; }
+  .six .big-btn { min-height: 58px; font-size: 13px; }
+  #card .big { font-size: 40px; }
+  #card canvas { width: 56px; height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Week 3 mock additions */
+#over { position: absolute; inset: 0; pointer-events: none; }
+#over > * { pointer-events: auto; }
+#screen { --px: 2.4; }
+.ribbon { position: absolute; left: 0; right: 0; top: 0; text-align: center; background: var(--accent); color: #fff; border-bottom: 3px solid #20182a;
+  font: 800 calc(var(--px) * 7px)/1.5 "Baloo 2", sans-serif; text-shadow: 0 1px 0 rgba(0,0,0,.35); }
+.ribbon small { font-weight: 600; font-size: .75em; opacity: .9; margin-left: .4em; }
+.glyph { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); border: 0; background: transparent; padding: 0 8px;
+  font: 800 calc(var(--px) * 46px)/1.1 "Baloo 2", sans-serif; color: #5a3010; letter-spacing: .04em; }
+.glyph.pulse { animation: pop .35s; }
+.glyph:focus-visible { outline: 4px solid var(--accent2); border-radius: 12px; }
+.chip { position: absolute; left: 50%; transform: translateX(-50%); background: #fff; border: 3px solid #20182a; border-radius: 999px;
+  padding: 0 14px; font: 800 20px/1.4 "Baloo 2", sans-serif; white-space: nowrap; }
+.chip.say { top: 58%; }
+.chip[hidden] { display: none; }
+.fruit { position: absolute; width: 13.75%; aspect-ratio: 1; margin: -6.9% 0 0 -6.9%; border-radius: 50%; border: 3px solid #5a3010; background: #fff8e8;
+  font: 800 calc(var(--px) * 15px)/1 "Baloo 2", sans-serif; color: #5a3010; padding: 0; display: flex; align-items: center; justify-content: center; }
+.fruit.new { animation: pop .6s; }
+.fruit.tapped { animation: pop .35s; box-shadow: 0 0 0 4px var(--accent); }
+.gap { font-family: "Baloo 2", "Apple Symbols", "Arial Unicode MS", Menlo, sans-serif; color: var(--accent); background: rgba(255, 138, 61, .25); border-radius: 10px; padding: 0 6px; animation: pulsegap 1.2s infinite alternate; }
+@keyframes pulsegap { from { box-shadow: 0 0 0 0 var(--accent); } to { box-shadow: 0 0 0 5px var(--accent); } }
+.big-btn.letterbtn { font-size: 58px; line-height: 1; max-width: 120px; }
+#card .chip { position: static; transform: none; margin-top: 4px; font-size: 16px; }
+#card { flex-direction: column; align-items: center; }
+#card .word { margin: 0; }
+.five .fruit { font-size: calc(var(--px) * 13px); }
+</style>
+</head>
+<body>
+<main id="frame">
+  <nav id="mockbar" aria-label="Mock controls (not part of the game)">
+    <button type="button" class="child" data-child="boy" aria-pressed="true">Bi</button>
+    <button type="button" class="child" data-child="girl" aria-pressed="false">Na</button>
+    <button type="button" class="step" id="prev" aria-label="Previous screen">◀</button>
+    <h1 id="title"></h1>
+    <button type="button" class="step" id="forward" aria-label="Next screen">▶</button>
+    <button type="button" class="step" id="restart" aria-label="Start this screen again">↻</button>
+  </nav>
+  <div id="hud">
+    <button type="button" id="heoHud"></button>
+    <div id="goal" role="img"></div>
+  </div>
+  <div id="case"><div id="screen">
+    <canvas id="cv" width="160" height="144" role="img" aria-label="Màn hình trò chơi"></canvas>
+    <div id="over"></div>
+    <div id="card" aria-live="polite"></div>
+  </div></div>
+  <div id="lower">
+    <div id="loop" aria-label="Five steps (mock label)" hidden></div>
+    <div id="dialog" role="group" aria-label="Lời thoại" aria-live="polite"></div>
+    <div id="actions" role="group" aria-label="Chọn một"></div>
+  </div>
+</main>
+<script type="module">
+// DEV ONLY clickable mock of the 3 new Week 3 screens (spec §10, W3-0): the letter card, the letter fix
+// with the gap, and the letter-tree book page. Not linked from the game, never precached or published,
+// no network beyond this app's own art files. No sound at all: the mock only shows the line text.
+import { loadArt, sprite, portrait, picture, tile } from '../src/gfx/index.js';
+import { paint } from '../src/gfx/pixels.js';
+import { PALETTES } from '../src/gfx/sprites/kids.js';
+import { swapColour } from '../src/ui/theme.js';
+
+
+// Copied by script from docs/week3-voice-script.md (and Weeks 1-2 for reused lines): id -> [who, vi, en].
+const LINES = {
+  ui_week3_done: ["NAR","Con giỏi quá! Hết tuần ba rồi. Cây chữ cái của con có năm quả rồi.","Well done! That's the end of week three. Your letter tree has five fruits now."],
+  ui_tree_tap: ["NAR","Cây chữ cái của con nè! Chạm vào quả để nghe nhé.","Here is your letter tree! Tap a fruit to hear it."],
+  lt_a: ["WORD","a","—"],
+  lt_b: ["WORD","bờ","—"],
+  lt_c: ["WORD","cờ","—"],
+  lt_e: ["WORD","e","—"],
+  lt_ee: ["WORD","ê","—"],
+  lt_intro: ["NAR","Đây là chữ cái mới hôm nay.","Here is today's new letter."],
+  lt_known: ["NAR","Con biết thêm một chữ cái rồi!","You know one more letter!"],
+  letter_task: ["NAR","Mưa làm mất một chữ cái trong thư của bà. Mình đi tìm nhé!","The rain washed a letter out of Grandma's letter. Let's go and find it!"],
+  letter_pick: ["NAR","Chữ cái nào còn thiếu? Con chọn nhé.","Which letter is missing? You choose."],
+  letter_lost: ["NAR","Ồ, chữ này thiếu một chữ cái.","Oh, this word is missing a letter."],
+  letter_back: ["NAR","Chữ cái về đúng chỗ rồi!","The letter is back in its place!"],
+  ee_roof: ["NAR","Cái mái nhà nhỏ là của chữ ê, không phải mũ đâu nhé!","The little roof is part of the letter. It is not a hat!"],
+  tree_join: ["NAR","Cây chữ cái vào sổ của con rồi! Mỗi chữ cái là một quả.","The letter tree is in your book! Each letter is a fruit."],
+  tree_grow: ["NAR","Cây chữ cái có thêm một quả!","The letter tree has a new fruit!"],
+  fb_good_1: ["NAR","Giỏi lắm!","Great job!"],
+  fb_good_2: ["NAR","Đúng rồi!","That's right!"],
+  fb_good_3: ["NAR","Hay quá!","Wonderful!"],
+  fb_try_1: ["NAR","Thử lại nhé!","Let's try again!"],
+  fb_show: ["NAR","Đây nè! Chạm vào đây.","Here it is! Tap here."],
+  fb_word_lost: ["NAR","Chữ này mất mũ rồi!","This word lost its hat!"],
+  xu_earn: ["NAR","Con được xu rồi!","You earned coins!"],
+};
+
+const $ = (id) => document.getElementById(id);
+const OUT = '#20182a';
+const COPPER = '#c8641a';
+const ORANGE = '#f28c28';
+const CREAM = '#fff8e8';
+const BROWN = '#8a5a2a';
+const DARK = '#5a3010';
+const TAN = '#c9945a';
+
+function el(tag, { text, className, label, onClick } = {}, ...children) {
+  const node = document.createElement(tag);
+  if (tag === 'button') node.type = 'button';
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  if (label) node.setAttribute('aria-label', label);
+  if (onClick) node.addEventListener('click', onClick);
+  node.append(...children);
+  return node;
+}
+
+/* ---------- Mock-only pixel art: flat shapes with one dark outline, like content/art ---------- */
+function art(w, h, draw, outline = true) {
+  const grid = Array.from({ length: h }, () => Array(w).fill(null));
+  const put = (x, y, c) => { if (x >= 0 && y >= 0 && x < w && y < h) grid[y][x] = c; };
+  const g = {
+    dot: put,
+    rect(x, y, rw, rh, c) { for (let j = 0; j < rh; j += 1) for (let i = 0; i < rw; i += 1) put(x + i, y + j, c); },
+    oval(cx, cy, rx, ry, c) {
+      for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) {
+        if (((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2 <= 1) put(x, y, c);
+      }
+    },
+    line(x0, y0, x1, y1, c) {
+      const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+      for (let i = 0; i <= n; i += 1) put(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), c);
+    },
+  };
+  draw(g);
+  if (outline) {
+    const edge = [];
+    for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) {
+      if (!grid[y][x] && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => grid[y + b]?.[x + a] && grid[y + b][x + a] !== OUT)) edge.push([x, y]);
+    }
+    for (const [x, y] of edge) grid[y][x] = OUT;
+  }
+  const colours = [];
+  const rows = grid.map((row) => row.map((c) => {
+    if (!c) return '.';
+    if (!colours.includes(c)) colours.push(c);
+    return String.fromCharCode(65 + colours.indexOf(c));
+  }).join(''));
+  return paint(rows, (ch) => (ch === '.' ? null : colours[ch.charCodeAt(0) - 65]));
+}
+
+const coin = () => art(12, 12, (g) => { g.oval(6, 6, 4.8, 4.8, COPPER); g.oval(6, 6, 3.4, 3.4, ORANGE); g.rect(5, 4, 2, 4, COPPER); g.dot(4, 3, CREAM); });
+
+
+/* ---------- Mock-only art: the letter tree page and the road sign ---------- */
+const GREEN = '#6aa84f';
+const PICS = {
+  sign: () => art(18, 24, (g) => {
+    g.rect(8, 12, 3, 12, BROWN); g.rect(1, 1, 16, 12, TAN); g.rect(2, 2, 14, 10, CREAM);
+    g.rect(4, 5, 10, 1, TAN); g.rect(4, 8, 7, 1, TAN);
+  }),
+  tree: () => art(160, 144, (g) => {
+    // Trunk and roots, then an autumn canopy: brown and orange, a few green leaves.
+    g.rect(70, 82, 20, 52, BROWN); g.rect(74, 82, 4, 50, TAN);
+    g.line(70, 128, 58, 138, BROWN); g.line(90, 128, 102, 138, BROWN); g.rect(56, 134, 48, 4, BROWN);
+    g.line(72, 100, 52, 80, BROWN); g.line(88, 98, 108, 78, BROWN);
+    g.oval(80, 54, 62, 40, ORANGE); g.oval(50, 66, 34, 24, COPPER); g.oval(112, 66, 34, 24, COPPER); g.oval(80, 36, 38, 24, ORANGE);
+    g.oval(34, 78, 12, 8, BROWN); g.oval(128, 78, 12, 8, BROWN); g.oval(80, 88, 30, 10, BROWN);
+    for (const [x, y] of [[22, 60], [138, 56], [86, 16], [40, 40], [122, 44], [66, 94]]) { g.oval(x, y, 4, 3, GREEN); }
+    for (const [x, y] of [[30, 30], [128, 28], [100, 18], [58, 22], [76, 40], [92, 62]]) { g.oval(x, y, 3, 2.4, DARK); }
+  }, false),
+};
+const rowClass = (n) => (n >= 5 ? 'five' : n >= 4 ? 'four' : '');
+const FRUIT_SPOTS = { a: [48, 54], b: [80, 34], c: [112, 54], e: [64, 74], ee: [100, 74] };
+const LETTERS = { a: ['a', 'A', 'lt_a'], b: ['b', 'B', 'lt_b'], c: ['c', 'C', 'lt_c'], e: ['e', 'E', 'lt_e'], ee: ['ê', 'Ê', 'lt_ee'] };
+
+/* The gap: spec 4.3. NFD, find the letter without its 5 tone marks, replace the letter (keeping its
+   breve, circumflex or horn out of the way) by U+25CC, and keep the tone mark on the gap. */
+const TONE = /[\u0300\u0301\u0303\u0309\u0323]/g;
+function gapText(text, letter) {
+  const clusters = text.normalize('NFD').match(/\P{M}\p{M}*/gu) ?? [];
+  const at = clusters.findIndex((c) => c.replace(TONE, '').normalize('NFC') === letter.normalize('NFC'));
+  if (at < 0) throw new Error(`no ${letter} in ${text}`);
+  const tones = clusters[at].match(TONE)?.join('') ?? '';
+  const part = (list) => list.join('').normalize('NFC');
+  return { before: part(clusters.slice(0, at)), gap: `\u25cc${tones}`, after: part(clusters.slice(at + 1)) };
+}
+
+
+const cache = new Map();
+const pic = (name) => {
+  if (!cache.has(name)) cache.set(name, name === 'coin' ? coin() : PICS[name] ? PICS[name]() : picture(name));
+  return cache.get(name);
+};
+function copy(source, scale = 1) {
+  const c = el('canvas');
+  c.width = source.width; c.height = source.height;
+  c.getContext('2d').drawImage(source, 0, 0);
+  if (scale) { c.style.width = `${source.width * scale}px`; c.style.height = `${source.height * scale}px`; }
+  return c;
+}
+/** An existing sprite with some colours changed (neutral clothes for the Week 2 sellers). */
+function recolour(id, pairs) {
+  const c = copy(sprite(id), 0);
+  const context = c.getContext('2d');
+  const image = context.getImageData(0, 0, c.width, c.height);
+  for (const [from, to] of pairs) swapColour(image.data, from, to);
+  context.putImageData(image, 0, 0);
+  return c;
+}
+
+/* ---------- The heo đất: the game's own picture, plus our lid underneath ---------- */
+function heo(open) {
+  const c = el('canvas');
+  c.width = 32; c.height = 38;
+  const x = c.getContext('2d');
+  x.drawImage(picture('heodat'), 0, 0);
+  const box = (bx, by, w, h, colour) => { x.fillStyle = colour; x.fillRect(bx, by, w, h); };
+  if (open) {
+    // The opening under the belly, and the round lid swung down on its hinge.
+    box(11, 27, 10, 3, OUT); box(12, 28, 8, 2, DARK);
+    box(8, 28, 6, 10, OUT); box(9, 29, 4, 8, TAN); box(10, 32, 2, 2, DARK);
+  } else {
+    box(12, 27, 8, 3, OUT); box(13, 27, 6, 2, TAN); box(15, 28, 2, 1, DARK);
+  }
+  return c;
+}
+
+
+const state = { child: 'boy', index: 0, bank: 0, pocket: 0, goal: false, choice: null, run: 0 };
+const CANCEL = Symbol('cancel');
+let abort = [];
+const step = (start) => new Promise((resolve, reject) => { abort.push(() => reject(CANCEL)); start(resolve); });
+const pause = (ms) => step((done) => setTimeout(done, ms));
+
+/* ---------- Screen (160x144) ---------- */
+const cv = $('cv');
+const ctx = cv.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+const draw = (source, x, y, scale = 1) => { ctx.imageSmoothingEnabled = false; ctx.drawImage(source, x, y, source.width * scale, source.height * scale); };
+const kidLook = (outfit) => ({ gender: state.child, colorHex: PALETTES[state.child][0], outfit: outfit ? `${outfit}_${state.child}` : null });
+const kid = (outfit, dir = 'd') => sprite('kid', { ...kidLook(outfit), dir, frame: 0 });
+function ground(set, pathFrom = 6, base = 'G') {
+  for (let y = 0; y < 9; y += 1) for (let x = 0; x < 10; x += 1) {
+    const ch = y >= pathFrom && y < pathFrom + 2 && set !== 'bedroom' ? 'P' : base;
+    draw(tile(set, ch), x * 16, y * 16);
+  }
+}
+function room() {
+  for (let y = 0; y < 9; y += 1) for (let x = 0; x < 10; x += 1) draw(tile('bedroom', y < 3 ? 'W' : 'f'), x * 16, y * 16);
+}
+let repaint = () => {};
+const scene = (paintScene) => { repaint = paintScene; ctx.clearRect(0, 0, 160, 144); repaint(); };
+const redraw = () => scene(repaint);
+
+
+function hud() {
+  const total = state.bank + state.pocket;
+  const pips = el('span', { className: 'pips' });
+  for (let i = 0; i < 5; i += 1) { const c = copy(pic('coin'), 0); if (i >= total) c.className = 'empty'; pips.append(c); }
+  const button = $('heoHud');
+  button.replaceChildren(copy(heo(false), 0), pips);
+  button.setAttribute('aria-label', `Heo đất: ${total} xu`);
+  $('goal').hidden = true;
+}
+
+const NAMES = { ME: 'Mẹ', RONG: 'Rồng Con', NPC: 'Cô bác', KID: null };
+function line(id, { wait = true } = {}) {
+  const [who, vi, en] = LINES[id];
+  const box = $('dialog');
+  const parts = [];
+  const face = who === 'KID' ? copy(kid(null), 0) : who === 'NAR' ? null : portrait(who);
+  const name = who === 'KID' ? (state.child === 'boy' ? 'Bi' : 'Na') : NAMES[who];
+  if (face) parts.push(el('div', { className: 'who' }, face, el('span', { text: name })));
+  parts.push(el('div', { className: 'text' }, el('p', { className: 'main', text: vi }), el('p', { className: 'sub', text: en })));
+  box.dataset.line = id;
+  box.onclick = null;
+  box.classList.toggle('tap', wait);
+  if (!wait) { box.replaceChildren(...parts); return Promise.resolve(); }
+  return step((done) => {
+    const next = el('button', { text: '▼', label: 'Tiếp' });
+    next.id = 'next';
+    box.replaceChildren(...parts, next);
+    // A short guard so that the tap that led here does not also skip this line.
+    const from = performance.now();
+    box.onclick = () => {
+      if (performance.now() - from < 250) return;
+      box.onclick = null;
+      next.remove();
+      box.classList.remove('tap');
+      done();
+    };
+  });
+}
+const lines = async (...ids) => { for (const id of ids) await line(id); };
+const tell = (id) => line(id, { wait: false });
+
+function card(vi, en, image) {
+  if (!vi) { $('card').replaceChildren(); return; }
+  const text = el('div', {}, el('span', { className: 'big', text: vi }), el('span', { className: 'en', text: en ?? '' }));
+  $('card').replaceChildren(el('div', { className: 'word' }, ...(image ? [copy(image, 0)] : []), text));
+}
+const NUMBERS = [['một', 'one'], ['hai', 'two'], ['ba', 'three'], ['bốn', 'four'], ['năm', 'five']];
+const count = (n) => card(...NUMBERS[n - 1]);
+
+function big({ image, scale = 2, text, sub, label, className = '', onClick }) {
+  const b = el('button', { className: `big-btn ${className}`, label, onClick });
+  if (image) b.append(copy(image, window.innerHeight < 700 ? Math.min(scale, image.width <= 20 ? 2.2 : 1.25) : scale));
+  if (text) b.append(el('span', { text }));
+  if (sub) b.append(el('small', { text: sub }));
+  return b;
+}
+function actions(buttons, className = '') {
+  $('actions').className = className;
+  $('actions').replaceChildren(...buttons);
+}
+/** Waits for one of the buttons. Each item: the options of big() plus `value`. */
+const choose = (items, className) => step((done) => {
+  actions(items.map((item) => big({ ...item, onClick: () => { actions([]); done(item.value); } })), className);
+});
+const note = (text) => el('p', { className: 'mocknote', text });
+
+/** Every button must be tapped once, in any order. */
+const tapEach = (items, onTap, className) => step((done) => {
+  let left = items.length;
+  let tapped = 0;
+  actions(items.map((item) => big({ ...item, onClick: async (event) => {
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    button.disabled = true;
+    button.classList.add('gone');
+    tapped += 1;
+    onTap(tapped, item, button);
+    left -= 1;
+    if (!left) done();
+  } })), className);
+});
+
+
+/* ---------- Mock overlay helpers ---------- */
+const over = (...nodes) => $('over').replaceChildren(...nodes);
+const flash = (node, name) => { node.classList.remove(name); void node.offsetWidth; node.classList.add(name); };
+const outfitFor = (kind) => kind;
+/** The page behind the letter card: neutral cream and orange frame, the theme only on the ribbon and button. */
+function cardPage() {
+  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, 160, 144);
+  ctx.fillStyle = OUT; ctx.fillRect(4, 4, 152, 136);
+  ctx.fillStyle = ORANGE; ctx.fillRect(6, 6, 148, 132);
+  ctx.fillStyle = CREAM; ctx.fillRect(9, 9, 142, 126);
+  ctx.fillStyle = TAN; for (let x = 12; x < 148; x += 8) { ctx.fillRect(x, 124, 4, 1); }
+}
+const chipSay = (text) => {
+  const c = $('over').querySelector('.chip.say');
+  if (!c) return;
+  c.textContent = `♪ ${text}`;
+  c.hidden = false;
+  clearTimeout(c.timer);
+  c.timer = setTimeout(() => { c.hidden = true; }, 1600);
+};
+
+/* ---------- Screen 1: the letter card ---------- */
+async function letterCard(id, { before = [] } = {}) {
+  const [lower, upper, sound] = LETTERS[id];
+  scene(() => {
+    cardPage();
+    draw(kid(null, 'r'), 14, 100, 1.5);
+    draw(sprite('pet_small'), 122, 100, 1.5);
+  });
+  over();
+  await lines(...before);
+  await lines('lt_intro');
+  const glyph = el('button', { className: 'glyph', text: `${upper} ${lower}`, label: `Chữ cái ${lower}. Chạm để nghe lại`, onClick: () => { flash(glyph, 'pulse'); chipSay(LINES[sound][1]); } });
+  const say = el('span', { className: 'chip say', text: '', hidden: true });
+  over(el('div', { className: 'ribbon' }, 'Chữ cái mới', el('small', { text: 'New letter' })), glyph, say);
+  glyph.lang = 'vi';
+  chipSay(LINES[sound][1]);
+  // The card waits for a tap on the arrow. It has no timer.
+  await step((done) => {
+    const next = el('button', { text: '▼', label: 'Tiếp' });
+    next.id = 'next';
+    const box = $('dialog');
+    box.classList.remove('tap');
+    box.replaceChildren(el('div', { className: 'text' }, el('p', { className: 'main', text: 'Chạm chữ để nghe lại.' }), el('p', { className: 'sub', text: 'Tap the letter to hear it again. (mock: no sound; the game says it in Vietnamese)' })), next);
+    next.addEventListener('click', () => { next.remove(); done(); });
+  });
+  over();
+}
+
+/* ---------- Screen 2: the letter fix ---------- */
+function wordCard(parts, image, sayText) {
+  const word = el('div', { className: 'word' });
+  if (image) word.append(copy(image, 0));
+  const big = el('span', { className: 'big' });
+  if (typeof parts === 'string') big.textContent = parts;
+  else big.append(parts.before, el('span', { className: 'gap', text: parts.gap }), parts.after);
+  word.append(el('div', {}, big));
+  const kids = [word];
+  if (sayText) kids.push(el('span', { className: 'chip', text: `♪ ${sayText}` }));
+  $('card').replaceChildren(...kids);
+}
+const FIXES = {
+  ca: { text: 'cá', en: 'fish', letter: 'a', choices: ['a', 'b'], pic: () => pic('fish'), outfit: 'raincoat', set: 'river', note: 'mock: Day 15, cá' },
+  me: { text: 'mẹ', en: 'mother', letter: 'e', choices: ['e', 'a', 'c'], pic: () => portrait('ME'), outfit: 'uniform', set: 'village', note: 'mock: Day 18, mẹ. The tone mark stays on the gap.' },
+};
+async function fixLetter(key) {
+  const f = FIXES[key];
+  scene(() => {
+    ground(f.set);
+    draw(pic('sign'), 76, 50, 2);
+    draw(kid(f.outfit, 'r'), 30, 78, 2);
+    draw(sprite('pet_small'), 118, 90, 2);
+  });
+  const gap = gapText(f.text, f.letter);
+  await tell('letter_lost');
+  wordCard(gap, f.pic(), f.text);
+  await pause(1200);
+  await tell('letter_pick');
+  let misses = 0;
+  await step((done) => {
+    const buttons = f.choices.map((id) => big({
+      text: LETTERS[id][0], className: 'letterbtn', label: `Chữ cái ${LETTERS[id][0]}`,
+      onClick: (event) => {
+        const b = event.currentTarget;
+        if (id === f.letter) { actions([]); done(); return; }
+        misses += 1;
+        flash(b, 'wobble');
+        if (misses >= 3) buttons.find((x) => x.dataset.id === f.letter).classList.add('glow');
+      },
+    }));
+    f.choices.forEach((id, i) => { buttons[i].dataset.id = id; });
+    actions([...buttons, note(f.note)], rowClass(f.choices.length));
+  });
+  wordCard(f.text, f.pic(), f.text);
+  await lines('letter_back');
+  await tell('fb_good_1');
+  await pause(900);
+  card();
+}
+
+/* ---------- Screen 3: the letter-tree book page ---------- */
+function treePage(shown, grew) {
+  scene(() => {
+    ctx.fillStyle = CREAM; ctx.fillRect(0, 0, 160, 144);
+    ctx.fillStyle = TAN; ctx.fillRect(0, 134, 160, 10);
+    draw(pic('tree'), 0, 0);
+  });
+  const fruits = shown.map((id) => {
+    const [x, y] = FRUIT_SPOTS[id];
+    const [lower, , sound] = LETTERS[id];
+    const b = el('button', { className: `fruit${id === grew ? ' new' : ''}`, text: lower, label: `Quả ${lower}. Chạm để nghe` });
+    b.style.left = `${x / 160 * 100}%`; b.style.top = `${y / 144 * 100}%`;
+    b.addEventListener('click', () => { flash(b, 'tapped'); card(LINES[sound][1]); clearTimeout(treePage.t); treePage.t = setTimeout(() => card(), 1400); });
+    return b;
+  });
+  over(el('div', { className: 'ribbon' }, 'Cây chữ cái', el('small', { text: 'Letter tree' })), ...fruits);
+}
+
+const SCREENS = [
+  {
+    title: 'Letter card', en: 'chữ cái mới (Day 16: b, then Day 19: ê)', bank: 1,
+    async run() {
+      await letterCard('b');
+      await letterCard('ee', { before: [] });
+      await lines('ee_roof');
+      await lines('lt_known');
+    },
+  },
+  {
+    title: 'Letter fix', en: 'tìm chữ cái thiếu (the tone mark stays on the gap)', bank: 1,
+    async run() {
+      await lines('letter_task');
+      await fixLetter('ca');
+      await fixLetter('me');
+      await lines('lt_known');
+    },
+  },
+  {
+    title: 'Letter tree', en: 'cây chữ cái, trang trong sổ', bank: 2,
+    async run() {
+      const order = ['a', 'b', 'c', 'e', 'ee'];
+      let n = 1;
+      treePage(order.slice(0, n), 'a');
+      await lines('tree_join');
+      for (;;) {
+        await tell('ui_tree_tap');
+        if (n === 5) { await lines('ui_week3_done'); break; }
+        const next = await choose([
+          { value: 'more', text: '+ 1 quả', sub: 'mock: next day' },
+          { value: 'stay', text: 'Xong', sub: 'mock: stay here' },
+        ]);
+        if (next === 'stay') break;
+        n += 1;
+        treePage(order.slice(0, n), order[n - 1]);
+        await lines('tree_grow');
+      }
+    },
+  },
+];
+
+async function go(index) {
+  state.index = (index + SCREENS.length) % SCREENS.length;
+  const current = SCREENS[state.index];
+  const stop = abort;
+  abort = [];
+  for (const cancel of stop) cancel();
+  const run = ++state.run;
+  state.goal = !!current.goal;
+  state.bank = current.bank ?? 0;
+  state.pocket = current.pocket ?? 0;
+  card();
+  over();
+  actions([]);
+  $('title').replaceChildren(`${state.index + 1}/${SCREENS.length} ${current.title}`, el('br'), el('small', { text: current.en }));
+  hud();
+  document.body.dataset.screen = String(state.index + 1);
+  try {
+    await current.run();
+    if (run !== state.run) return;
+    const next = await choose([
+      { value: state.index, text: '↻', sub: 'mock: again' },
+      { value: state.index + 1, text: '▶', sub: 'mock: next screen' },
+    ]);
+    go(next);
+  } catch (error) {
+    if (error !== CANCEL) throw error;
+  }
+}
+
+/** The largest sharp scale, like ui/layout.js. */
+function fit() {
+  const dpr = window.devicePixelRatio || 1;
+  const width = Math.min(window.innerWidth, 500);
+  const height = window.innerHeight * (window.innerHeight < 700 ? .34 : .4);
+  const scale = Math.max(1, Math.floor(Math.min(width * dpr / 160, height * dpr / 144))) / dpr;
+  $('screen').style.width = `${160 * scale}px`;
+  $('screen').style.height = `${144 * scale}px`;
+  $('screen').style.setProperty('--px', String(scale));
+}
+
+function setChild(child) {
+  state.child = child;
+  document.documentElement.dataset.child = child;
+  for (const b of document.querySelectorAll('#mockbar .child')) b.setAttribute('aria-pressed', String(b.dataset.child === child));
+  go(state.index);
+}
+
+document.addEventListener('gesturestart', (event) => event.preventDefault());
+for (const b of document.querySelectorAll('#mockbar .child')) b.addEventListener('click', () => setChild(b.dataset.child));
+$('prev').addEventListener('click', () => go(state.index - 1));
+$('forward').addEventListener('click', () => go(state.index + 1));
+$('restart').addEventListener('click', () => go(state.index));
+let peek = 0;
+$('heoHud').addEventListener('click', () => {
+  // Shows the number for a moment, then puts back whatever card was there.
+  const before = [...$('card').childNodes].filter((n) => !n.dataset.peek);
+  const total = state.bank + state.pocket;
+  if (total) count(Math.min(5, total)); else card(LINES.xu_zero[1], LINES.xu_zero[2]);
+  const shown = $('card').firstChild;
+  shown.dataset.peek = '1';
+  const mine = ++peek;
+  setTimeout(() => { if (mine === peek && $('card').firstChild === shown) $('card').replaceChildren(...before); }, 1200);
+});
+window.addEventListener('resize', () => { fit(); });
+
+await loadArt('../');
+fit();
+// ?child=girl&screen=3 opens one screen directly (used for screenshots).
+const query = new URLSearchParams(location.search);
+state.index = Math.max(0, Number(query.get('screen') ?? 1) - 1);
+setChild(query.get('child') === 'girl' ? 'girl' : 'boy');
+</script>
+</body>
+</html>
