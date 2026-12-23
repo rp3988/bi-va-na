@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Dev only: not linked from the game, never precached, nothing loaded from another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self'; img-src 'self' data:; connect-src 'self'">
+<title>Bi và Na: nghe thử nhạc / music demo (dev only)</title>
+<style>
+:root{--ink:#20182a;--paper:#fff8e8;--bg:#d8d4c8;--orange:#e8822a;--grey:#8a8478}
+*{box-sizing:border-box}
+body{margin:0;padding:12px 12px 80px;background:var(--bg);color:var(--ink);font:17px/1.35 system-ui,-apple-system,sans-serif;max-width:520px;margin-inline:auto}
+h1{font-size:22px;margin:4px 0}
+h2{font-size:19px;margin:22px 0 8px;border-top:2px solid var(--ink);padding-top:12px}
+p{margin:6px 0}
+.small{font-size:14px;color:#4a4458}
+.warn{background:#fff3c4;border:2px solid var(--ink);border-radius:10px;padding:8px}
+button{font:inherit;font-weight:700;min-height:56px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);padding:8px 12px;margin:4px 0;width:100%;text-align:left;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+button.on{background:var(--orange);color:#fff}
+button[disabled]{opacity:.45}
+.row{display:flex;gap:8px}
+.row button{flex:1;text-align:center}
+#start{background:var(--orange);color:#fff;font-size:22px;text-align:center;min-height:72px}
+label{display:block;font-weight:700;margin:8px 0 2px}
+input[type=range]{width:100%;height:40px}
+.meter{height:14px;border:2px solid var(--ink);border-radius:7px;background:var(--paper);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--orange);transition:width .1s}
+.dialog{background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:10px;margin:8px 0}
+.dialog .who{font-size:14px;color:#4a4458}
+.dialog .main{font-size:21px;margin:4px 0}
+.dialog .sub{font-size:15px;color:#4a4458}
+.practice{background:var(--orange);color:#fff;border-radius:6px;padding:0 6px;font-size:1.25em}
+.prompt{font-size:19px;font-weight:700;min-height:28px}
+#mic{font-size:40px;text-align:center;min-height:96px;border-radius:48px}
+#mic.rec{background:#c33;color:#fff}
+#next{text-align:center}
+#diag{font:13px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:8px}
+fieldset{border:2px solid var(--ink);border-radius:10px;margin:8px 0}
+legend{font-weight:700;font-size:15px}
+fieldset label{display:inline;font-weight:400;margin-right:12px}
+</style>
+</head>
+<body>
+<h1>Bi và Na · Nghe thử nhạc</h1>
+<p class="small">Music listen page for the owner (dev only). Everything here is made in code on the phone: no music files, nothing from the internet, nothing saved.</p>
+<p class="warn">Bật âm lượng vừa phải. Thử cả khi <b>gạt im lặng</b> bật và tắt, rồi cho đội biết khác nhau thế nào (mục 7).<br><span class="small">Turn the volume to medium. Try with the silent switch on and off and tell the team what changes (section 7).</span></p>
+
+<button id="start">▶ Bắt đầu · Tap to start sound</button>
+<p id="startNote" class="small">iPhone chỉ cho phát âm thanh sau một lần chạm. / The iPhone allows sound only after a tap.</p>
+
+<h2>1. Nhạc nền · Background tune</h2>
+<p class="small">"Đi dạo trong làng" (our own tune, about 45 s, loops). Soft kalimba and a low bass, a light wooden tick.</p>
+<div class="row"><button id="loopPlay">▶ Đi dạo / Village walk</button><button id="loopStop">■ Dừng / Stop</button></div>
+<label for="vol">Âm lượng nhạc / Music volume: <span id="volOut">30</span>%</label>
+<input id="vol" type="range" min="0" max="100" step="5" value="30">
+<button id="musicSwitch" class="on">Nhạc: BẬT · Music: ON (parent switch)</button>
+<p class="small">Nhạc thực tế lúc giọng đọc nói / Music level right now:</p>
+<div class="meter"><i id="meter"></i></div>
+
+<h2>2. Nhạc vui ngắn · Happy jingles</h2>
+<button data-jingle="feed">Rồng Con ăn chữ · Rồng Con eats a word</button>
+<button data-jingle="found">Gặp bạn Mũ · A hat friend is found</button>
+<button data-jingle="dayDone">Xong một ngày · Day done</button>
+<button data-jingle="coinIn">Bỏ xu vào heo đất · Coin into the heo đất</button>
+<button data-jingle="cheer">Rồng Con khen · Rồng Con cheers (say-the-word)</button>
+
+<h2>3. Tiếng động nhỏ · Small sounds</h2>
+<div class="row"><button data-sfx="tap">Chạm / Tap</button><button data-sfx="coin">Xu / Coin</button><button data-sfx="letter">Mở thư / Letter</button></div>
+
+<h2>4. Dân ca · Folk melodies (treat)</h2>
+<p class="warn"><b>Bản nháp.</b> Ghi nốt theo trí nhớ, chưa so với bản nhạc gốc. Nếu nghe không giống bài anh biết, cho đội biết bài nào.<br><span class="small"><b>Draft.</b> Notes written from memory, not yet checked against a score. Tell us which ones do not sound like the song you know. Instrumental only, played on a soft flute sound.</span></p>
+<button data-folk="bacKimThang">Bắc Kim Thang (dân ca Nam Bộ)</button>
+<button data-folk="trongCom">Trống cơm (dân ca quan họ Bắc Ninh)</button>
+<button data-folk="lyCayBong">Lý cây bông (dân ca Nam Bộ)</button>
+<button id="folkStop">■ Dừng / Stop</button>
+
+<h2>5. Giọng đọc luôn thắng · Voice wins</h2>
+<p class="small">The tune plays, then Mẹ's line is spoken: the music goes quiet under the voice and comes back after. A jingle asked for during the line waits until the line ends.</p>
+<button id="duckDemo">▶ Nhạc + giọng đọc / Music + voice</button>
+<button id="duckJingle">▶ Thử chen nhạc vui khi đang nói / Ask for a jingle mid-line</button>
+
+<h2>6. Nói theo · Say the word</h2>
+<div class="dialog">
+  <div class="who">Kể chuyện / Story</div>
+  <p class="main" id="sayMain">Chữ "<span class="practice">cá</span>" trong thư mất mũ. Tìm bạn Mũ trong bụi cỏ nhé!</p>
+  <p class="sub">The word for fish lost its hat. Find a hat friend in the tall grass!</p>
+</div>
+<button id="sayListen">1 · ▶ Nghe câu và chữ "cá" / Hear the line and the word</button>
+<p class="prompt" id="prompt"></p>
+<button id="mic" disabled aria-label="Micrô / Microphone">🎤</button>
+<div class="meter"><i id="recBar"></i></div>
+<p class="small" id="micNote">Chạm 🎤, nói "cá", rồi chờ (tối đa 3 giây) hoặc chạm lại. / Tap 🎤, say "cá", then wait (3 s at most) or tap again.</p>
+<button id="next">▼ Tiếp / Next (always works)</button>
+<fieldset><legend>Cách ghi (kỹ thuật) / Recording method (technical)</legend>
+  <label><input type="radio" name="method" value="webaudio" checked> A: Web Audio (chosen)</label>
+  <label><input type="radio" name="method" value="recorder"> B: MediaRecorder</label>
+</fieldset>
+<p class="warn small">Riêng tư: tiếng của bé chỉ nằm trong bộ nhớ của máy vài giây, không lưu, không gửi đi đâu. Nghe lại xong là xoá. / Privacy: your child's voice stays in the phone's memory for a few seconds only. It is never saved or sent anywhere, and it is erased right after it is played back.</p>
+
+<h2>7. Kết quả thử · What the iPhone says</h2>
+<p class="small">Chụp màn hình phần này gửi đội nếu có gì lạ. / Screenshot this box for the team if anything sounds wrong.</p>
+<fieldset id="sessionBox" hidden><legend>Gạt im lặng / Silent switch test</legend>
+  <label><input type="radio" name="session" value="auto" checked> Mặc định / default</label>
+  <label><input type="radio" name="session" value="playback"> Phát cả khi im lặng / play on silent</label>
+</fieldset>
+<div id="diag">…</div>
+
+<!-- Real game clips (Linh vi_VN voice), the same files the game plays. -->
+<script>
+'use strict';
+const CLIPS = {
+  lineVi: '../audio/voices/vi-1f2a6045590a3180.m4a', // d1_task (vi)
+  wordVi: '../audio/voices/vi-72aa9020c3304189.m4a', // w_ca_sac: "cá"
+};
+const SLOW_RATE = 0.7; // the build makes a real slow clip instead (spec 7.4)
+const MAX_RECORD_S = 3;
+
+// ---------------------------------------------------------------- notes
+const SEMI = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 };
+function hz(name) {
+  const m = /^([A-G])([#b]?)(\d)$/.exec(name);
+  if (!m) throw new Error(`bad note ${name}`);
+  return 440 * 2 ** ((SEMI[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (Number(m[3]) - 4) * 12) / 12);
+}
+/** "E4:1 G4:.5 -:1" -> [{ note, beats }], '-' is a rest. */
+function parse(text) {
+  return text.trim().split(/\s+/).map((t) => {
+    const [note, beats] = t.split(':');
+    return { note: note === '-' ? null : note, beats: Number(beats) };
+  });
+}
+
+// ---------------------------------------------------------------- tunes (all data, our own unless marked folk)
+const TUNES = {
+  // Our own: 16 bars at 84 bpm, C major pentatonic (C D E G A). Bars 9-16 drop the melody to breathe.
+  villageWalk: {
+    bpm: 84,
+    melody: parse(`E4:1 G4:.5 A4:.5 G4:1 E4:1  D4:1 E4:.5 G4:.5 E4:2  A4:1 C5:.5 A4:.5 G4:1 E4:1  G4:1 A4:.5 G4:.5 D4:2
+                   E4:1 G4:.5 A4:.5 C5:1 A4:1  G4:1 E4:.5 D4:.5 E4:2  D4:1 E4:.5 G4:.5 A4:1 G4:.5 E4:.5  D4:1 C4:3
+                   -:4 -:2 G4:.5 A4:.5 C5:1  A4:2 G4:2  -:2 E4:.5 D4:.5 C4:1
+                   -:4 -:2 A4:.5 C5:.5 D5:1  C5:2 A4:2  -:4`),
+    bass: parse(`C3:2 G2:2 G2:2 D3:2 A2:2 E3:2 G2:2 D3:2  C3:2 G2:2 A2:2 E3:2 D3:2 A2:2 C3:2 G2:2
+                 C3:2 G2:2 A2:2 E3:2 C3:2 G2:2 G2:2 D3:2  C3:2 G2:2 A2:2 E3:2 D3:2 A2:2 C3:2 G2:2`),
+    tickEvery: 2, // a soft wooden tick on beats 2 and 4
+  },
+  jingles: {
+    feed: { bpm: 150, voice: 'kalimba', notes: parse('G3:.25 -:.25 G3:.25 -:.25 D5:.5 E5:.5 A5:1') },
+    found: { bpm: 132, voice: 'kalimba', notes: parse('A4:.5 C5:.5 D5:.5 E5:1 G5:.5 E5:1.5') },
+    dayDone: { bpm: 96, voice: 'kalimba', notes: parse('C5:.5 A4:.5 G4:.5 A4:.5 C5:1 D5:.5 E5:2'), bass: parse('C3:2 F2:2 C3:2') },
+    coinIn: { bpm: 160, voice: 'bell', notes: parse('E6:.5 A6:.5 -:.25 C3:.75 D5:.25 E5:.25 G5:1') },
+    cheer: { bpm: 140, voice: 'kalimba', notes: parse('E5:.5 G5:.5 A5:.5 G5:.5 C6:1.5') },
+  },
+  // Folk: DRAFT transcriptions from memory (not checked against a score). Instrumental only.
+  folk: {
+    bacKimThang: { bpm: 112, notes: parse(`G4:.5 G4:.5 D4:1 E4:.5 G4:.5 A4:.5 G4:.5  G4:.5 E4:.5 D4:.5 D4:.5 D4:.5 E4:.5 G4:1
+                                           A4:.5 G4:.5 E4:.5 G4:.5 D4:.5 E4:.5 D4:1  D4:.5 E4:.5 G4:.5 A4:.5 C5:.5 A4:.5 G4:.5 E4:.5 G4:2`) },
+    trongCom: { bpm: 96, notes: parse(`A4:.5 A4:.5 D5:.5 D5:.5 D5:.5 C5:.5 A4:1  G4:.5 A4:.5 C5:.5 A4:.5 G4:.5 A4:.5 G4:.5 E4:.5 G4:.5 D4:1.5
+                                       A4:.5 C5:.5 D5:.5 C5:.5 A4:.5 G4:.5 A4:1  G4:.5 E4:.5 D4:2`) },
+    lyCayBong: { bpm: 100, notes: parse(`C5:.5 C5:.5 A4:.5 C5:.5 A4:.5 G4:.5 E4:.5 G4:1  A4:.5 G4:.5 E4:.5 D4:.5 C4:1
+                                         D4:.5 E4:.5 G4:.5 A4:.5 C5:.5 A4:.5 G4:1  E4:.5 D4:.5 E4:.5 G4:.5 C4:2`) },
+  },
+};
+
+// ---------------------------------------------------------------- the sound engine
+let ctx = null;
+let bus = null;
+let noise = null;
+const state = { musicOn: true, level: 0.3, voiceBusy: false, recording: false, duck: 1, lastError: '' };
+
+function setup() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) { state.lastError = 'no Web Audio'; return; }
+  ctx = new AC();
+  const master = ctx.createGain();
+  master.gain.value = 0.9;
+  // A limiter so nothing can ever jump out loud (headphones, small ears).
+  const limit = ctx.createDynamicsCompressor();
+  limit.threshold.value = -14; limit.knee.value = 6; limit.ratio.value = 12; limit.attack.value = 0.003; limit.release.value = 0.25;
+  master.connect(limit).connect(ctx.destination);
+  const music = ctx.createGain(); // level x on/off
+  const duck = ctx.createGain(); // 1, or lower while a voice speaks
+  const fx = ctx.createGain(); // jingles and small sounds
+  const voice = ctx.createGain(); // the child's recording
+  music.connect(duck).connect(master);
+  fx.connect(master);
+  voice.connect(master);
+  bus = { master, music, duck, fx, voice };
+  applyMusicLevel();
+  const len = ctx.sampleRate * 0.5;
+  noise = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = noise.getChannelData(0);
+  for (let i = 0; i < len; i += 1) data[i] = Math.random() * 2 - 1;
+  ctx.onstatechange = diag;
+}
+
+function applyMusicLevel() {
+  if (!bus) return;
+  const target = state.musicOn ? state.level * 0.5 : 0; // 100% on the slider is still only half loud
+  bus.music.gain.setTargetAtTime(target, ctx.currentTime, 0.05);
+  bus.fx.gain.setTargetAtTime(state.musicOn ? 0.55 : 0, ctx.currentTime, 0.02);
+}
+
+/** Voice always wins: the tune drops to a quarter under a line, to nothing while recording. */
+function setDuck() {
+  if (!bus) return;
+  const want = state.recording ? 0 : state.voiceBusy ? 0.22 : 1;
+  if (want === state.duck) return;
+  const t = ctx.currentTime;
+  const g = bus.duck.gain;
+  g.cancelScheduledValues(t);
+  g.setValueAtTime(g.value, t);
+  g.linearRampToValueAtTime(want, t + (want < state.duck ? 0.15 : 0.6));
+  state.duck = want;
+}
+
+function env(gainNode, t, attack, peak, decay) {
+  gainNode.gain.setValueAtTime(0.0001, t);
+  gainNode.gain.linearRampToValueAtTime(peak, t + attack);
+  gainNode.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+}
+
+function osc(type, freq, t, stop, dest, peak, attack, decay) {
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  env(g, t, attack, peak, decay);
+  o.connect(g).connect(dest);
+  o.start(t);
+  o.stop(stop);
+  return o;
+}
+
+// Soft, round voices only. No square or pulse waves and no noise drums: those are the sound of
+// old handheld games, which we never copy (DEC-KG-005, DEC-KG-013).
+const VOICES = {
+  kalimba(f, t, dur, dest, vel = 1) {
+    const decay = Math.min(1.4, 0.35 + dur * 0.9);
+    osc('sine', f, t, t + decay + 0.1, dest, 0.5 * vel, 0.004, decay);
+    osc('triangle', f, t, t + decay * 0.6, dest, 0.12 * vel, 0.004, decay * 0.5);
+    osc('sine', f * 4.02, t, t + 0.08, dest, 0.05 * vel, 0.002, 0.05); // the little tine click
+  },
+  bell(f, t, dur, dest, vel = 1) {
+    osc('sine', f, t, t + 1.3, dest, 0.35 * vel, 0.002, 1.2);
+    osc('sine', f * 2.76, t, t + 0.6, dest, 0.12 * vel, 0.002, 0.5);
+    osc('sine', f * 5.4, t, t + 0.25, dest, 0.05 * vel, 0.001, 0.2);
+  },
+  bass(f, t, dur, dest, vel = 1) {
+    const o = ctx.createOscillator();
+    const lp = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(f, t);
+    lp.type = 'lowpass'; lp.frequency.value = 500;
+    env(g, t, 0.01, 0.55 * vel, Math.min(0.9, dur * 0.8));
+    o.connect(lp).connect(g).connect(dest);
+    o.start(t); o.stop(t + dur + 0.1);
+  },
+  flute(f, t, dur, dest, vel = 1) {
+    // A soft bamboo-flute-like voice (sáo): sine, slow breath in, a gentle vibrato after a moment.
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    const lfo = ctx.createOscillator();
+    const depth = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f, t);
+    lfo.frequency.value = 5;
+    depth.gain.setValueAtTime(0, t);
+    depth.gain.linearRampToValueAtTime(f * 0.006, t + Math.min(0.3, dur));
+    lfo.connect(depth).connect(o.frequency);
+    const end = t + dur;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.42 * vel, t + 0.06);
+    g.gain.setValueAtTime(0.42 * vel, Math.max(t + 0.06, end - 0.08));
+    g.gain.linearRampToValueAtTime(0.0001, end + 0.05);
+    o.connect(g).connect(dest);
+    osc('triangle', f * 2, t, end + 0.05, dest, 0.04 * vel, 0.08, dur); // a little breath on top
+    o.start(t); lfo.start(t); o.stop(end + 0.1); lfo.stop(end + 0.1);
+  },
+  tick(t, dest) {
+    osc('sine', 1100, t, t + 0.06, dest, 0.12, 0.001, 0.04);
+    osc('sine', 740, t, t + 0.08, dest, 0.08, 0.001, 0.06);
+  },
+};
+
+/** Plays a note list from time t; returns the end time. */
+function playNotes(notes, bpm, voice, t, dest, vel) {
+  const beat = 60 / bpm;
+  for (const n of notes) {
+    if (n.note) VOICES[voice](hz(n.note), t, n.beats * beat, dest, vel);
+    t += n.beats * beat;
+  }
+  return t;
+}
+const length = (notes) => notes.reduce((s, n) => s + n.beats, 0);
+
+// ------------------------------- background loop: a small look-ahead scheduler (no timers drift)
+const loop = { on: false, timer: null, nextBar: 0, barTime: 0, bars: null };
+function buildBars(tune) {
+  // Flatten melody + bass into per-beat events, cut into 4-beat bars.
+  const events = [];
+  let b = 0;
+  for (const n of tune.melody) { if (n.note) events.push({ beat: b, beats: n.beats, voice: 'kalimba', note: n.note, vel: 0.9 }); b += n.beats; }
+  const total = b;
+  b = 0;
+  for (const n of tune.bass) { if (n.note) events.push({ beat: b, beats: n.beats, voice: 'bass', note: n.note, vel: 0.8 }); b += n.beats; }
+  for (let t = 1; t < total; t += tune.tickEvery) events.push({ beat: t, voice: 'tick' });
+  const bars = [];
+  for (let i = 0; i < total / 4; i += 1) bars.push(events.filter((e) => e.beat >= i * 4 && e.beat < i * 4 + 4));
+  return bars;
+}
+function loopStart() {
+  if (!ready()) return;
+  if (loop.on) return;
+  stopFolk();
+  loop.on = true;
+  loop.bars ??= buildBars(TUNES.villageWalk);
+  loop.nextBar = 0;
+  loop.barTime = ctx.currentTime + 0.1;
+  loopTick();
+  loop.timer = setInterval(loopTick, 50);
+  mark('loopPlay', true);
+}
+function loopTick() {
+  const beat = 60 / TUNES.villageWalk.bpm;
+  // After the page was hidden the clock jumped: start again from now instead of catching up.
+  if (loop.barTime < ctx.currentTime - 0.2) loop.barTime = ctx.currentTime + 0.05;
+  while (loop.barTime < ctx.currentTime + 0.3) {
+    const bar = loop.bars[loop.nextBar];
+    for (const e of bar) {
+      const t = loop.barTime + (e.beat - loop.nextBar * 4) * beat;
+      if (e.voice === 'tick') VOICES.tick(t, bus.music);
+      else VOICES[e.voice](hz(e.note), t, e.beats * beat, bus.music, e.vel);
+    }
+    loop.barTime += 4 * beat;
+    loop.nextBar = (loop.nextBar + 1) % loop.bars.length;
+  }
+}
+function loopStop() {
+  loop.on = false;
+  clearInterval(loop.timer);
+  mark('loopPlay', false);
+}
+
+// ------------------------------- jingles: never on top of a spoken line
+let jingleWaiting = null;
+let jingleGain = null;
+function jingle(name) {
+  if (!ready() || !state.musicOn) return;
+  if (state.voiceBusy || state.recording) { jingleWaiting = name; return; } // plays when the line ends
+  const j = TUNES.jingles[name];
+  jingleGain = ctx.createGain();
+  jingleGain.connect(bus.fx);
+  const t = ctx.currentTime + 0.03;
+  const end = playNotes(j.notes, j.bpm, j.voice, t, jingleGain, 1);
+  if (j.bass) playNotes(j.bass, j.bpm, 'bass', t, jingleGain, 0.7);
+  // The background tune steps back while a jingle plays.
+  bus.music.gain.setTargetAtTime(state.musicOn ? state.level * 0.2 : 0, t, 0.05);
+  bus.music.gain.setTargetAtTime(state.musicOn ? state.level * 0.5 : 0, end + 0.2, 0.3);
+}
+function cutJingle() {
+  // A line started: a jingle still ringing fades out at once.
+  if (jingleGain) { jingleGain.gain.setTargetAtTime(0, ctx.currentTime, 0.03); jingleGain = null; }
+}
+
+function sfx(name) {
+  if (!ready() || !state.musicOn) return;
+  const t = ctx.currentTime + 0.01;
+  if (name === 'tap') {
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(660, t); o.frequency.exponentialRampToValueAtTime(420, t + 0.05);
+    env(g, t, 0.002, 0.35, 0.06); o.connect(g).connect(bus.fx); o.start(t); o.stop(t + 0.1);
+  } else if (name === 'coin') {
+    VOICES.bell(hz('A6'), t, 0.3, bus.fx, 0.6);
+  } else if (name === 'letter') {
+    const src = ctx.createBufferSource(); const bp = ctx.createBiquadFilter(); const g = ctx.createGain();
+    src.buffer = noise; bp.type = 'bandpass'; bp.Q.value = 1.2;
+    bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(3000, t + 0.3);
+    env(g, t, 0.05, 0.25, 0.3); src.connect(bp).connect(g).connect(bus.fx); src.start(t); src.stop(t + 0.4);
+    VOICES.kalimba(hz('E5'), t + 0.3, 0.3, bus.fx, 0.5);
+    VOICES.kalimba(hz('A5'), t + 0.42, 0.5, bus.fx, 0.5);
+  }
+}
+
+// ------------------------------- folk melodies
+let folkGain = null;
+function playFolk(name) {
+  if (!ready()) return;
+  loopStop(); stopFolk();
+  const f = TUNES.folk[name];
+  folkGain = ctx.createGain();
+  folkGain.connect(bus.music);
+  const t = ctx.currentTime + 0.05;
+  playNotes(f.notes, f.bpm, 'flute', t, folkGain, 1);
+  // A soft drone on the home note, like a đàn bầu or a held note under the flute.
+  const home = f.notes.at(-1).note.replace(/\d$/, '3');
+  VOICES.bass(hz(home), t, length(f.notes) * 60 / f.bpm, folkGain, 0.25);
+}
+function stopFolk() {
+  if (folkGain) { folkGain.gain.setTargetAtTime(0, ctx.currentTime, 0.05); folkGain = null; }
+}
+
+// ------------------------------- the voice: the game's own clip player (an audio element)
+const clip = new Audio();
+clip.preload = 'auto';
+function voiceBusy(on) {
+  state.voiceBusy = on;
+  if (on) cutJingle();
+  setDuck();
+  if (!on && jingleWaiting) {
+    const name = jingleWaiting;
+    jingleWaiting = null;
+    setTimeout(() => { if (!state.voiceBusy) jingle(name); }, 300);
+  }
+}
+function playClip(src, rate = 1) {
+  return new Promise((resolve) => {
+    let done = false;
+    const end = (ok) => { if (done) return; done = true; voiceBusy(false); resolve(ok); };
+    clip.onended = () => end(true);
+    clip.onerror = () => { state.lastError = `clip error ${clip.error?.code ?? '?'}`; diag(); end(false); };
+    clip.src = src;
+    clip.playbackRate = rate;
+    clip.preservesPitch = true;
+    clip.webkitPreservesPitch = true;
+    voiceBusy(true);
+    clip.play().catch((e) => { state.lastError = `clip ${e.name}`; diag(); end(false); });
+    setTimeout(() => end(false), 15000);
+  });
+}
+
+// ------------------------------- the child's voice: memory only, never saved, never sent
+const rec = { stream: null, chunks: null, node: null, src: null, timer: null, started: 0, recorder: null, stopping: null };
+let turn = 0; // bumped by Next: anything still waiting from the old step is dropped
+const method = () => document.querySelector('input[name=method]:checked').value;
+
+async function micTap() {
+  if (!ready()) return;
+  if (state.recording) { stopRecording(); return; }
+  sfx('tap');
+  setPrompt('…');
+  const mine = turn;
+  try {
+    rec.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  } catch (e) {
+    if (mine === turn) noMic(e?.name ?? 'no microphone');
+    return;
+  }
+  if (mine !== turn) { // Next was tapped while the iPhone was asking: never record after that
+    rec.stream.getTracks().forEach((t) => t.stop());
+    rec.stream = null;
+    return;
+  }
+  if (ctx.state !== 'running') await ctx.resume().catch(() => {});
+  state.recording = true; setDuck();
+  $('mic').classList.add('rec');
+  setPrompt('Con nói đi! 🎙️ / Say it now!');
+  rec.started = performance.now();
+  rec.turn = mine;
+  rec.chunks = [];
+  if (method() === 'recorder' && window.MediaRecorder) {
+    rec.recorder = new MediaRecorder(rec.stream);
+    rec.recorder.ondataavailable = (e) => { if (e.data.size) rec.chunks.push(e.data); };
+    rec.stopping = new Promise((r) => { rec.recorder.onstop = r; });
+    rec.recorder.start();
+  } else {
+    rec.src = ctx.createMediaStreamSource(rec.stream);
+    rec.node = ctx.createScriptProcessor(4096, 1, 1);
+    rec.node.onaudioprocess = (e) => { if (state.recording) rec.chunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
+    const sink = ctx.createGain(); sink.gain.value = 0; // nothing of the mic is heard live
+    rec.src.connect(rec.node).connect(sink).connect(ctx.destination);
+  }
+  rec.timer = setInterval(() => {
+    const s = (performance.now() - rec.started) / 1000;
+    $('recBar').style.width = `${Math.min(100, (s / MAX_RECORD_S) * 100)}%`;
+    if (s >= MAX_RECORD_S) stopRecording();
+  }, 50);
+}
+
+async function stopRecording() {
+  if (!state.recording) return;
+  state.recording = false;
+  clearInterval(rec.timer);
+  $('mic').classList.remove('rec');
+  $('recBar').style.width = '0';
+  let buffer = null;
+  try {
+    if (rec.recorder) {
+      rec.recorder.stop();
+      await rec.stopping;
+      const blob = new Blob(rec.chunks, { type: rec.recorder.mimeType });
+      buffer = await ctx.decodeAudioData(await blob.arrayBuffer());
+    } else {
+      rec.node.disconnect(); rec.src.disconnect();
+      buffer = toBuffer(rec.chunks);
+    }
+  } catch (e) {
+    state.lastError = `record ${e?.name ?? e}`;
+  }
+  // The microphone is released at once: the red dot goes, and iOS returns to normal playback.
+  rec.stream?.getTracks().forEach((t) => t.stop());
+  Object.assign(rec, { stream: null, chunks: null, node: null, src: null, recorder: null, stopping: null });
+  setDuck();
+  diag();
+  await playBack(buffer, rec.turn);
+  buffer = null; // forgotten
+}
+
+/** Joins the pieces, trims the silence before the word and makes a quiet voice audible. */
+function toBuffer(chunks) {
+  const total = chunks.reduce((s, c) => s + c.length, 0);
+  if (!total) return null;
+  const all = new Float32Array(total);
+  let at = 0;
+  for (const c of chunks) { all.set(c, at); at += c.length; }
+  let first = all.findIndex((v) => Math.abs(v) > 0.02);
+  if (first < 0) first = 0;
+  first = Math.max(0, first - Math.round(ctx.sampleRate * 0.05));
+  const part = all.subarray(first);
+  const peak = part.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
+  const gain = Math.min(6, 0.7 / peak);
+  const out = ctx.createBuffer(1, part.length, ctx.sampleRate);
+  const data = out.getChannelData(0);
+  for (let i = 0; i < part.length; i += 1) data[i] = part[i] * gain;
+  return out;
+}
+
+async function playBack(buffer, mine) {
+  // The game's word first, then the child's, then Rồng Con cheers. Nothing is judged.
+  if (mine !== turn) return;
+  setPrompt('Nghe chữ của trò chơi… / The game says it…');
+  await playClip(CLIPS.wordVi, SLOW_RATE);
+  if (mine !== turn) return;
+  if (buffer) {
+    setPrompt('Còn đây là con nói! / And this is you!');
+    voiceBusy(true);
+    await new Promise((resolve) => {
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(bus.voice);
+      src.onended = resolve;
+      rec.playing = src;
+      src.start();
+      setTimeout(resolve, (buffer.duration + 1) * 1000);
+    });
+    voiceBusy(false);
+  }
+  if (mine !== turn) return;
+  setPrompt('Rồng Con: Hay quá! 🎉 / Great saying!');
+  setTimeout(() => jingle('cheer'), 350);
+}
+
+function noMic(why) {
+  state.lastError = `mic: ${why}`;
+  diag();
+  // Never stuck and never "wrong": the step becomes "say it out loud".
+  setPrompt('Con nói to lên nhé, rồi chạm Tiếp. / Say it out loud, then tap Next.');
+  $('micNote').textContent = 'Không dùng được micrô: vẫn chơi tiếp bình thường. / No microphone: the game just goes on.';
+}
+
+async function sayListen() {
+  if (!ready()) return;
+  const mine = turn;
+  $('mic').disabled = true;
+  setPrompt('');
+  await playClip(CLIPS.lineVi);
+  await pause(400);
+  setPrompt('Nghe chậm: "cá" / Slowly: "cá"');
+  await playClip(CLIPS.wordVi, SLOW_RATE);
+  await pause(250);
+  if (mine !== turn) return;
+  // In the game this is a recorded line (say_your_turn); here it is shown only.
+  setPrompt('Con nói theo nhé! / Your turn: say it with me!');
+  $('mic').disabled = false;
+}
+
+// ------------------------------- page wiring
+const $ = (id) => document.getElementById(id);
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const setPrompt = (text) => { $('prompt').textContent = text; };
+const mark = (id, on) => $(id).classList.toggle('on', on);
+function ready() {
+  if (!ctx) { $('startNote').textContent = 'Chạm "Bắt đầu" trước. / Tap "Start" first.'; return false; }
+  return true;
+}
+
+// Inside the tap: create and resume the sound engine, and unlock the clip player (iOS rule).
+$('start').addEventListener('click', () => {
+  if (!ctx) setup();
+  if (!ctx) { diag(); return; }
+  ctx.resume();
+  clip.src = CLIPS.wordVi; clip.muted = true;
+  clip.play().then(() => { clip.pause(); clip.muted = false; }).catch(() => { clip.muted = false; });
+  $('start').textContent = '✓ Âm thanh đã bật · Sound is on';
+  $('startNote').textContent = '';
+  diag();
+});
+$('loopPlay').addEventListener('click', loopStart);
+$('loopStop').addEventListener('click', loopStop);
+$('vol').addEventListener('input', (e) => { state.level = Number(e.target.value) / 100; $('volOut').textContent = e.target.value; applyMusicLevel(); });
+$('musicSwitch').addEventListener('click', () => {
+  state.musicOn = !state.musicOn;
+  $('musicSwitch').textContent = state.musicOn ? 'Nhạc: BẬT · Music: ON (parent switch)' : 'Nhạc: TẮT · Music: OFF (parent switch)';
+  mark('musicSwitch', state.musicOn);
+  applyMusicLevel();
+});
+document.querySelectorAll('[data-jingle]').forEach((b) => b.addEventListener('click', () => jingle(b.dataset.jingle)));
+document.querySelectorAll('[data-sfx]').forEach((b) => b.addEventListener('click', () => sfx(b.dataset.sfx)));
+document.querySelectorAll('[data-folk]').forEach((b) => b.addEventListener('click', () => playFolk(b.dataset.folk)));
+$('folkStop').addEventListener('click', stopFolk);
+$('duckDemo').addEventListener('click', async () => {
+  if (!ready()) return;
+  loopStart();
+  await pause(2500);
+  await playClip(CLIPS.lineVi);
+});
+$('duckJingle').addEventListener('click', async () => {
+  if (!ready()) return;
+  loopStart();
+  const line = playClip(CLIPS.lineVi);
+  await pause(800);
+  jingle('feed'); // asked for mid-line: it waits, then plays after the line
+  await line;
+});
+$('sayListen').addEventListener('click', sayListen);
+$('mic').addEventListener('click', micTap);
+$('next').addEventListener('click', () => {
+  turn += 1;
+  if (state.recording) stopRecording();
+  try { rec.playing?.stop(); } catch { /* already ended */ }
+  rec.playing = null;
+  clip.pause(); voiceBusy(false);
+  setPrompt('(Tiếp: câu sau) / (Next: the next line)');
+  $('mic').disabled = true;
+});
+document.querySelectorAll('input[name=session]').forEach((r) => r.addEventListener('change', () => {
+  try { navigator.audioSession.type = r.value; } catch (e) { state.lastError = `audioSession ${e.name}`; }
+  diag();
+}));
+// A hidden page plays nothing (battery); the game resumes from its start tap.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { loopStop(); stopFolk(); if (state.recording) stopRecording(); ctx?.suspend(); }
+});
+
+function diag() {
+  const md = navigator.mediaDevices;
+  const lines = [
+    `sound engine: ${ctx ? ctx.state : 'not started'}${ctx ? ` · ${ctx.sampleRate} Hz` : ''}`,
+    `audioSession: ${navigator.audioSession ? navigator.audioSession.type : 'not available'}`,
+    `microphone API: ${md?.getUserMedia ? 'yes' : 'no'} · MediaRecorder: ${window.MediaRecorder ? 'yes' : 'no'}`,
+    `secure page: ${window.isSecureContext ? 'yes' : 'no'} · Home Screen app: ${navigator.standalone ? 'yes' : 'no'}`,
+    `music ${state.musicOn ? 'on' : 'off'} ${Math.round(state.level * 100)}% · under voice ${Math.round(state.duck * 100)}%`,
+    `last problem: ${state.lastError || 'none'}`,
+  ];
+  $('diag').textContent = lines.join('\n');
+  if (navigator.audioSession) $('sessionBox').hidden = false;
+}
+setInterval(() => {
+  if (!bus) return;
+  $('meter').style.width = `${Math.round((state.musicOn ? state.level : 0) * state.duck * 100)}%`;
+}, 100);
+diag();
+// Hooks for the silent browser check only (tools never play sound aloud).
+window.__demo = { TUNES, hz, length, state, toBuffer: (c) => toBuffer(c), jingle, voiceBusy, get ctx() { return ctx; } };
+</script>
+</body>
+</html>
