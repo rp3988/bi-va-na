@@ -2,6 +2,7 @@
 import { cameraFor, VIEW_W, VIEW_H, TILE } from './camera.js';
 import { arrowPlacement } from './arrow.js';
 import { exitToward } from './grid.js';
+import { CHILD_COLOURED } from '../engine/bikeIds.js';
 
 /** Over each way out: closed if it opens on a later day, else its clothes gate (shut or open). */
 export function gateMarks(map, passes, isOpen = () => true) {
@@ -21,8 +22,10 @@ export function arrowTarget(world) {
 }
 
 /**
- * scene: { kid: (dir, frame) => canvas, pet: id|null, marks: [{id, at}], rain: boolean }
- * (marks are extra sprites: gates, the friend met, the "!" bubble)
+ * scene: { kid: (dir, frame) => canvas, pet: id|null, marks: [{id, at}], rain: boolean,
+ *   look?: { gender, colorHex }, ride?: { child: (dir, frame) => canvas, dad: (dir, frame) => canvas } }
+ * (marks are extra sprites: gates, the friend met, the "!" bubble). `look` colours the bike things
+ * (contracts.js section 12); with `ride` and world.riding the child is drawn on the bike and Ba walks behind.
  * Returns the camera, which tap-to-walk needs.
  */
 export function drawWorld(context, world, gfx, scene, now) {
@@ -34,6 +37,8 @@ export function drawWorld(context, world, gfx, scene, now) {
   const visible = (x, y) => x - camera.x > -TILE && x - camera.x < VIEW_W
     && y - camera.y > -TILE && y - camera.y < VIEW_H;
 
+  const spriteOf = (id) => (scene.look && CHILD_COLOURED.includes(id) ? gfx.sprite(id, scene.look) : gfx.sprite(id));
+
   context.imageSmoothingEnabled = false;
   context.fillStyle = '#20182a';
   context.fillRect(0, 0, VIEW_W, VIEW_H);
@@ -44,7 +49,10 @@ export function drawWorld(context, world, gfx, scene, now) {
 
   for (const thing of [...map.objects.filter(map.shown), ...map.npcs.filter(map.shown), ...scene.marks]) {
     const id = thing.sprite ?? thing.id;
-    if (thing.sprite || scene.marks.includes(thing)) put(gfx.sprite(id), thing.at[0] * TILE, thing.at[1] * TILE);
+    if (thing.sprite || scene.marks.includes(thing)) put(spriteOf(id), thing.at[0] * TILE, thing.at[1] * TILE);
+  }
+  if (world.bike?.map === map.id && !world.riding) {
+    put(spriteOf('bike_parked'), world.bike.at[0] * TILE, world.bike.at[1] * TILE);
   }
 
   // The way to today's place blinks.
@@ -60,7 +68,11 @@ export function drawWorld(context, world, gfx, scene, now) {
   }
 
   const frame = world.move && world.move.t < 0.5 ? 1 : 0;
-  put(scene.kid(world.hero.dir, frame), hx, hy - 2);
+  if (world.riding && positions.dad && scene.ride) {
+    const [dx, dy] = positions.dad.map((v) => v * TILE);
+    put(scene.ride.dad(world.dad.dir, frame), dx, dy);
+  }
+  put((world.riding && scene.ride ? scene.ride.child : scene.kid)(world.hero.dir, frame), hx, hy - 2);
 
   if (scene.rain) {
     const drop = gfx.sprite('fx_rain');

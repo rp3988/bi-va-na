@@ -12,7 +12,7 @@
     "task": "pair_task",
     "end": "d11_end"
   },
-  "letter": {"lines": ["d11_letter"], "slots": ["w_ho_huyen", "w_ho_hoi"], "after": []},
+  "letter": {"lines": ["d11_letter"], "slots": ["w_bo_huyen", "w_bo_hoi"], "after": []},
   "morning": "bedroom_v1",
   "special": [],
   "place": "pool",
@@ -21,22 +21,22 @@
     "visit": true,
     "at": [10, 4],
     "rounds": [
-      {"word": "w_ho_hoi", "options": ["w_ho_hoi", "w_ho_huyen"]},
-      {"word": "w_ho_huyen", "options": ["w_ho_huyen", "w_ho_hoi"]}
+      {"word": "w_bo_hoi", "options": ["w_bo_hoi", "w_bo_huyen"]},
+      {"word": "w_bo_huyen", "options": ["w_bo_huyen", "w_bo_hoi"]}
     ],
     "shuffle": true
   },
   "fixes": [
     {
-      "slot": "w_ho_huyen",
-      "base": "w_ho",
+      "slot": "w_bo_huyen",
+      "base": "w_bo",
       "at": [6, 4],
       "prompt": "pair_pick",
       "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
     },
     {
-      "slot": "w_ho_hoi",
-      "base": "w_ho",
+      "slot": "w_bo_hoi",
+      "base": "w_bo",
       "at": [11, 5],
       "prompt": "pair_pick",
       "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]

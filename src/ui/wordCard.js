@@ -1,7 +1,10 @@
 /** Teaching words are always shown big (Baloo 2) with their picture (spec 3.1, 7.3). */
 import { el, copyCanvas, speakFromTap } from './dom.js';
 
-export function createWordCard(root, { gfx, words, voice }) {
+/** The tone marks as shown on a part word's card. */
+const TONE_MARKS = { sac: '\u0301', huyen: '\u0300', hoi: '\u0309', nga: '\u0303', nang: '\u0323' };
+
+export function createWordCard(root, { gfx, words, voice, speakLine }) {
   let done = null;
   let shown = null;
 
@@ -14,6 +17,18 @@ export function createWordCard(root, { gfx, words, voice }) {
       el('span', { className: 'bigword', text: word.text }));
     if (picture) card.append(copyCanvas(gfx.picture(picture), 'px wordpic'));
     root.replaceChildren(card);
+    // A bike part word shows one tone mark for each marked syllable; tapping it says its name.
+    if (word.kind === 'part') {
+      const tones = (word.marks ?? []).filter((mark) => TONE_MARKS[mark]);
+      root.append(el('div', { className: 'tonerow' }, ...tones.map((mark) => {
+        const button = el('button', {
+          className: 'tonemark', text: `\u25CC${TONE_MARKS[mark]}`, label: mark,
+          onClick: () => speakFromTap(voice, () => speakLine(`h_${mark}`)),
+        });
+        button.dataset.mark = mark;
+        return button;
+      })));
+    }
     root.hidden = false;
   }
 

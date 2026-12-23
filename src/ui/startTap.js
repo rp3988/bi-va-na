@@ -40,8 +40,8 @@ export function createStartScreens({ start, tapStart }, { gfx, lines, wardrobe, 
    * `back` redraws the screen if the parent says no.
    */
   function title(screen, change, back) {
-    if (!change) return el('h1', { text: 'Bi & Na' });
-    const hold = el('button', { className: 'title', text: 'Bi & Na' });
+    if (!change) return el('h1', { text: 'Bi và Na' });
+    const hold = el('button', { className: 'title', text: 'Bi và Na' });
     onLongPress(hold, () => {
       const name = nameFor(change.to);
       // Staying is the big, obvious choice: a child who got this far must not switch by accident.
@@ -112,7 +112,7 @@ export function createStartScreens({ start, tapStart }, { gfx, lines, wardrobe, 
           return button;
         };
         start.replaceChildren(
-          el('h1', { text: 'Bi & Na' }),
+          el('h1', { text: 'Bi và Na' }),
           el('p', { className: 'question', text: lines[questionId]?.vi ?? '' }),
           el('p', { className: 'tip', text: lines[questionId]?.en ?? '' }),
           el('div', { className: 'children' }, choice('boy', 'Bi'), choice('girl', 'Na')),

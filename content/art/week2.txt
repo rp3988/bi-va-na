@@ -1164,7 +1164,7 @@ Ow............wO
 
 # id: fish_seller
 # size: 16x16
-# legend: .=none q=#8a5a2a o=#20182a h=#3a2418 k=#f4c09a r=#c8641a g=#9aa4ae w=#fff8e8 z=#c9945a n=#8a5a2a
+# legend: .=none q=#f06aa6 o=#20182a h=#3a2418 k=#f4c09a r=#c8641a g=#9b5fd6 w=#fff8e8 z=#c9945a n=#8a5a2a
 ................
 ...qqqqqqqqqq...
 ...qqqqqqqqqq...
@@ -1184,7 +1184,7 @@ Ow............wO
 
 # id: kite_seller
 # size: 16x16
-# legend: .=none q=#f28c28 o=#20182a h=#3a2418 k=#f4c09a r=#c83a3a g=#c8641a w=#fff8e8 z=#c9945a n=#8a5a2a
+# legend: .=none q=#f28c28 o=#20182a h=#3a2418 k=#f4c09a r=#c83a3a g=#c8641a w=#3aa35b z=#c9945a n=#8a5a2a
 ................
 ...qqqqqqqqqq...
 ...qqqqqqqqqq...
@@ -1204,7 +1204,7 @@ Ow............wO
 
 # id: pool_keeper
 # size: 16x16
-# legend: .=none o=#20182a c=#fff8e8 l=#d8dee4 h=#3a2418 k=#f4c09a r=#c83a3a n=#6b7280 N=#5a3010
+# legend: .=none o=#20182a c=#fff8e8 l=#d8dee4 h=#3a2418 k=#f4c09a r=#c83a3a n=#2f7de1 N=#5a3010
 ......occco.....
 ....ooccccco....
 ...occccccccoo..

@@ -45,7 +45,7 @@ export function createUI({
   const coinHud = createCoinHud(byId('lower'), screen, { ...deps, content, getProgress, blocked: busy });
   const showJobs = createIconBar(byId('jobs'));
   const overlayDeps = {
-    ...deps, content, getProgress, getFixed, settings, coinHud, readExpiry: () => readCertExpiry('./'),
+    ...deps, content, getProgress, getFixed, getKid, settings, coinHud, readExpiry: () => readCertExpiry('./'),
   };
   const book = createBook(byId('book'), overlayDeps, resume);
   const letterBox = createLetterBox(byId('letterbox'), overlayDeps, resume);
@@ -110,6 +110,8 @@ export function createUI({
     },
     /** A or a tap on "next": goes to whatever is waiting. False when nothing is. */
     advance: () => sheets.some((sheet) => sheet.open) || dialog.advance() || wordCards.advance() || letters.advance(),
+    /** Like advance, but a tap on the picture cannot skip a line that has only just come up. */
+    tapAdvance: () => sheets.some((sheet) => sheet.open) || dialog.tapAdvance() || wordCards.advance() || letters.advance(),
     covered: () => sheets.some((sheet) => sheet.open),
     closeSheets,
     drawLanguage: () => {

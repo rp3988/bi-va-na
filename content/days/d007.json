@@ -24,7 +24,7 @@
   "fixes": [],
   "replies": [
     {"line": "rp_d7a", "tiles": ["w_be_sac", "w_an", "w_ca_sac"]},
-    {"line": "rp_d7b", "tiles": ["w_ba_huyen", "w_oi", "w_con", "w_yeu", "w_ba_huyen"]}
+    {"line": "rp_d7b", "tiles": ["w_ba_huyen", "w_oi", "w_con", "w_thuong", "w_ba_huyen"]}
   ],
   "bedtimeExtra": ["d7_ba_1", "d7_ba_2"],
   "wins": {"sticker": "cake", "feeds": 2}

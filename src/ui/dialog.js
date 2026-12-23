@@ -2,14 +2,18 @@
 import { el, copyCanvas, speakFromTap } from './dom.js';
 import { fillLine, shownText } from '../engine/text.js';
 
-const FIXED_SPEAKERS = ['ME', 'BA', 'GIO', 'RONG', 'NPC'];
+/** Taps on the speech box are ignored this long after a line appears, so mashing cannot skip a spoken
+ * instruction (QA K1, owner yes 2026-12-23). The next arrow and the repeat button are not held back. */
+export const TAP_GUARD_MS = 700;
+const FIXED_SPEAKERS = ['ME', 'BA', 'GIO', 'RONG', 'NPC', 'DAD'];
 
 export function createDialog(root, {
-  lines, gfx, voice, speakLine, getLangMode, getKid, speakerNames = {},
+  lines, gfx, voice, speakLine, getLangMode, getKid, speakerNames = {}, now = () => performance.now(),
 }) {
   let done = null;
   let current = null;
   let namedSprite = null;
+  let shownAt = 0;
 
   function portraitFor(who) {
     if (who === 'KID') return gfx.sprite('kid', { ...getKid(), dir: 'd', frame: 0 });
@@ -30,6 +34,17 @@ export function createDialog(root, {
     return true;
   }
 
+  function tapText() {
+    if (now() - shownAt >= TAP_GUARD_MS) advance();
+  }
+
+  /** A tap on the picture: held back like the box. False when no line is up. */
+  function tapAdvance() {
+    if (!done) return false;
+    tapText();
+    return true;
+  }
+
   function replay() {
     if (current) speakFromTap(voice, () => speakLine(current.id, current.vars));
   }
@@ -44,7 +59,7 @@ export function createDialog(root, {
     const who = el('div', { className: 'who' });
     if (portrait) who.append(copyCanvas(portrait, 'px portrait'));
     if (name) who.append(el('span', { className: 'name', text: name }));
-    const text = el('div', { className: 'text', onClick: advance },
+    const text = el('div', { className: 'text', onClick: tapText },
       el('p', { className: 'main', text: main }),
       el('p', { className: 'sub', text: sub }));
     const again = el('button', {
@@ -56,6 +71,7 @@ export function createDialog(root, {
     const next = el('button', { className: 'next', text: '\u25BC', label: 'Tiếp', onClick: advance });
     root.replaceChildren(who, text, el('div', { className: 'side' }, again, next));
     root.hidden = false;
+    shownAt = now();
   }
 
   function say(id, vars = {}) {
@@ -74,7 +90,7 @@ export function createDialog(root, {
   }
 
   return {
-    say, advance, replay, respeak,
+    say, advance, tapAdvance, replay, respeak,
     get open() { return done !== null; },
     speaker(spriteId) { namedSprite = spriteId; },
   };

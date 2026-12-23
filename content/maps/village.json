@@ -1,6 +1,7 @@
 {
   "id": "village",
   "tileset": "village",
+  "ride": true,
   "rows": [
     "TTTTTTTPTTPTTTTTTTTT",
     "TGGGGGGGGGGGGGGGGGGT",

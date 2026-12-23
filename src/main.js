@@ -11,13 +11,13 @@ import { isOpen } from './engine/roam.js';
 import { LINE } from './engine/lineIds.js';
 import { loadProgress, saveProgress, freshProgress, switchChild } from './state/progress.js';
 import { readDevParams, overridesSave } from './state/devParams.js';
-import { createMap } from './world/grid.js';
 import { createWorld } from './world/world.js';
 import { drawWorld, gateMarks } from './world/render.js';
-import { exitToward } from './world/grid.js';
+import { createMap, exitToward } from './world/grid.js';
 import { passesGate } from './engine/wardrobe.js';
-import { tapToTile } from './world/camera.js';
+import { tapToTarget } from './world/camera.js';
 import { createUI } from './ui/ui.js';
+import { bikeButtonShown, petInBasket } from './engine/bike.js';
 import { applyTheme, themedGfx, accentFor } from './ui/theme.js';
 import { createControls } from './ui/controls.js';
 import { createStartScreens } from './ui/startTap.js';
@@ -97,6 +97,8 @@ async function boot() {
   const canvas = byId('cv');
   const context = canvas.getContext('2d');
   let camera = { x: 0, y: 0 };
+  const bikeButton = byId('btnBike');
+  bikeButton.addEventListener('click', () => { idle = 0; world.requestBike(); });
   let paused = true;
   let idle = 0;
   const countPlay = createMinuteCounter(() => {
@@ -112,8 +114,8 @@ async function boot() {
     onA: () => { idle = 0; if (!ui.advance()) world.pressA(); },
     onTap: (event) => {
       idle = 0;
-      // A tap on the picture also moves a line on, like a tap on the box.
-      if (!ui.advance()) world.tap(tapToTile(event, canvas.getBoundingClientRect(), camera), performance.now());
+      // A tap on the picture also moves a line on, like a tap on the box (and is held back the same way).
+      if (!ui.tapAdvance()) world.tap(tapToTarget(event, canvas.getBoundingClientRect(), camera, world.map?.tapTargets() ?? []), performance.now());
     },
     onStepKey: (dir) => { idle = 0; if (world.active && !world.move && !ui.covered()) { world.stop(); world.step(dir); } },
   });
@@ -136,10 +138,21 @@ async function boot() {
         idle += dt;
         if (idle > IDLE_MS) { idle = 0; voice.speak(LINE.arrow, ctx.vars()); }
       } else idle = 0;
+      // The bike button shows only when every rule holds; it is a picture, never text.
+      const showBike = bikeButtonShown(ctx);
+      if (bikeButton.hidden === showBike) bikeButton.hidden = !showBike;
+      const look = ctx.kidLook();
+      // Before the pet can fly it rides in the front basket (ride_pet_*), and Ba walks behind the child.
+      const basket = petInBasket(ctx);
       camera = drawWorld(context, world, pointers, {
         accent: accentFor(progress.gender),
-        kid: (dir, step) => gfx.sprite('kid', { ...ctx.kidLook(), dir, frame: step }),
-        pet: ctx.run.hatched ? ctx.stage().sprite : null,
+        kid: (dir, step) => gfx.sprite('kid', { ...look, dir, frame: step }),
+        look: { gender: look.gender, colorHex: look.colorHex },
+        ride: {
+          child: (dir, step) => gfx.sprite(basket ? 'ride_pet' : 'ride', { ...look, dir, frame: step }),
+          dad: (dir, step) => gfx.sprite('dad', { dir, frame: step }),
+        },
+        pet: ctx.run.hatched && !basket ? ctx.stage().sprite : null,
         marks: [
           ...gateMarks(world.map, (needs) => passesGate(ctx.run.outfit, needs), (exit) => isOpen(ctx, exit)),
           ...ctx.run.marks,

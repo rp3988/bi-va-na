@@ -6,6 +6,8 @@ import { LINE } from './lineIds.js';
 import { passesGate } from './wardrobe.js';
 import { chooseOutfit } from './dress.js';
 import { run as gate } from './steps/gate.js';
+import { BIKE_LINE } from './bikeIds.js';
+import { toggleRide, parkedBikeMenu } from './bike.js';
 
 export const MORNING_JOBS = ['bed', 'wash', 'dress', 'eat'];
 export const JOB_OBJECT = { bed: 'bed', wash: 'sink', dress: 'wardrobe', eat: 'table' };
@@ -36,6 +38,9 @@ async function tryExit(ctx, { exit, door }) {
 }
 
 export async function handleIdle(ctx, action) {
+  // The bike button, and the parked bike (the world got the child off before it told us).
+  if (action.type === 'bike') return ctx.run.bikeBusy ? undefined : toggleRide(ctx);
+  if (action.type === 'use' && action.object.kind === 'bike') return ctx.run.bikeBusy ? undefined : parkedBikeMenu(ctx);
   if (action.type === 'exit') return tryExit(ctx, action);
   if (action.type === 'talk') return ctx.sayAll(action.npc.talk?.default ?? []);
   if (action.type !== 'use') return undefined;
@@ -60,6 +65,11 @@ export async function roamUntil(ctx, { objective, wants }) {
   for (;;) {
     ctx.world.objective = objective();
     const action = await ctx.world.nextAction();
+    // The first time the world gets the child off the bike today, Ba says so; later ones are silent.
+    if (action.gotOff && !ctx.run.offSaid) {
+      ctx.run.offSaid = true;
+      await ctx.say(BIKE_LINE.getOff);
+    }
     if (wants(action)) {
       ctx.world.objective = null;
       return action;

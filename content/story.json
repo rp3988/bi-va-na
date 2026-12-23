@@ -22,10 +22,28 @@
       {"id": "nang", "sprite": "friend_cham", "hiLine": "f_nang_hi", "joinLine": "f_nang_join", "mark": "̣", "name": {"vi": "Chấm", "en": "Dotty"}},
       {"id": "gio", "sprite": "wind", "hiLine": "d6_wind_3", "joinLine": "f_gio_join", "mark": null, "name": {"vi": "Gió", "en": "the Wind"}, "kind": "page"},
       {"id": "heodat", "sprite": "pic_heodat", "hiLine": "d7_gift_rong", "joinLine": "f_heodat_join", "mark": null, "kind": "page", "name": {"vi": "Heo đất", "en": "Piggy bank"}},
-      {"id": "kite", "sprite": "pic_kite", "hiLine": "kt_got", "joinLine": "f_kite_join", "mark": null, "kind": "page", "name": {"vi": "Cái diều", "en": "Kite"}}
+      {"id": "kite", "sprite": "pic_kite", "hiLine": "kt_got", "joinLine": "f_kite_join", "mark": null, "kind": "page", "name": {"vi": "Cái diều", "en": "Kite"}},
+      {"id": "bike", "kind": "diagram", "sprite": "bike_diagram", "joinLine": "f_bike_join", "mark": null, "name": {"vi": "Xe đạp", "en": "Bike"}, "parts": [
+        {"word":"p_bom","at":[5,14]},
+        {"word":"p_vo_xe","at":[4,35]},
+        {"word":"p_sen","at":[21,31]},
+        {"word":"p_ban_dap","at":[33,44]},
+        {"word":"p_banh_xe","at":[58,35]},
+        {"word":"p_oc","at":[54,12]},
+        {"word":"p_tay_lai","at":[58,6]},
+        {"word":"p_thang","at":[56,10]},
+        {"word":"p_yen_xe","at":[20,8]},
+        {"word":"g_non","at":null},
+        {"word":"g_goi","at":null},
+        {"word":"g_khuyu","at":null},
+        {"word":"g_bao_tay","at":null},
+        {"word":"g_giay","at":null},
+        {"word":"g_den","at":null},
+        {"word":"g_chuong","at":null}
+      ]}
     ]
   },
   "bank": {"sprite": "pic_heodat", "coinSprite": "coin", "tapLine": "ui_heo"},
   "letters": {"speaker": "BA", "boxLine": "ui_letters"},
-  "speakers": {"ME": "Mẹ", "BA": "Bà", "GIO": "Gió", "RONG": "Rồng Con", "HAT": "Bạn Mũ", "NPC": "Cô bác"}
+  "speakers": {"ME": "Má", "BA": "Bà", "DAD": "Ba", "GIO": "Gió", "RONG": "Rồng Con", "HAT": "Bạn Mũ", "NPC": "Cô bác"}
 }

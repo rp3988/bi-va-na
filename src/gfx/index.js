@@ -7,6 +7,7 @@ import { parseArt, paint } from './pixels.js';
 import {
   PALETTES, VIEWS, girlify, applyOverlay, guardColor, tokenColors,
 } from './sprites/kids.js';
+import { BIKE_ART, CHILD_COLOURED } from '../engine/bikeIds.js';
 
 export const TILE = 16;
 
@@ -101,11 +102,66 @@ function kid({ dir = 'd', frame = 0, gender, colorHex, outfit = null } = {}) {
   return canvas;
 }
 
+const PIGTAILS_SIDE = [[2, 4], [2, 5], [2, 6], [2, 7], [1, 5], [1, 6]];
+const PIGTAILS = [[2, 4], [2, 5], [2, 6], [1, 5], [1, 4], [13, 4], [13, 5], [13, 6], [14, 5], [14, 4]];
+const BOW_PIXELS = [[11, 0], [13, 0], [11, 1], [12, 1], [13, 1]];
+
+/**
+ * Na on the bike: pigtails and bow only. The kid's girlify also redraws rows 13 and 14 as a skirt,
+ * which would wipe the bike, so the riding frames never use it.
+ */
+export function girlifyRide(rows, side) {
+  const grid = rows.map((row) => row.split(''));
+  for (const [x, y] of side ? PIGTAILS_SIDE : PIGTAILS) grid[y][x] = 'H';
+  for (const [x, y] of BOW_PIXELS) grid[y][x] = 'B';
+  return grid.map((row) => row.join(''));
+}
+
+/**
+ * Bike art drawn in the child's guarded colour (contracts.js section 12): the `@shirt` token is the
+ * playing child's colour, a colour of the other gender falls back to the child's first colour. The
+ * riding child (ride_*) also gets the girl's pigtails and bow, like the kid.
+ */
+function childArt(key, { gender, colorHex } = {}, mirror = false) {
+  const [width, height] = BIKE_ART[key] ?? [TILE, TILE];
+  const block = art.get(key);
+  if (!PALETTES[gender] || !block) return placeholder(key, Math.max(width, height));
+  const { color, fallback } = guardColor(gender, colorHex);
+  const rider = key.startsWith('ride_');
+  const rows = gender === 'girl' && rider ? girlifyRide(block.rows, key.includes('_side')) : block.rows;
+  const tokens = tokenColors(gender, color);
+  const legend = { '.': 'none', H: '@hair', P: '@pants', B: '@bow', ...block.legend };
+  const canvas = paint(rows, (ch) => tokens[legend[ch]] ?? legend[ch], mirror);
+  if (fallback) canvas.dataset.debug = 'palette-fallback';
+  return canvas;
+}
+
 /** Cached and shared: draw it with drawImage, or copy it before putting it in the page. */
 export function sprite(id, options = {}) {
   if (id === 'kid') {
     const { dir, frame, gender, colorHex, outfit } = options;
     return cached(`kid|${dir}|${frame}|${gender}|${colorHex}|${outfit}`, () => kid(options));
+  }
+  // The riding child by direction, like the kid: sprite('ride' | 'ride_pet', { dir, frame, gender, colorHex }).
+  if (id === 'ride' || id === 'ride_pet') {
+    const { dir = 'd', frame = 0, gender, colorHex } = options;
+    const view = VIEWS[dir] ?? 'front';
+    return cached(`${id}|${dir}|${frame}|${gender}|${colorHex}`,
+      () => childArt(`${id}_${view}${frame ? 1 : 0}`, options, dir === 'l'));
+  }
+  // Ba walking, by direction: fixed boy colours, no child tokens.
+  if (id === 'dad') {
+    const { dir = 'd', frame = 0 } = options;
+    return cached(`dad|${dir}|${frame}`, () => {
+      const key = `dad_${VIEWS[dir] ?? 'front'}${frame ? 1 : 0}`;
+      const block = art.get(key);
+      if (!block) return placeholder(key, TILE);
+      return paint(block.rows, (ch) => block.legend[ch], dir === 'l');
+    });
+  }
+  // Without a child (the art gallery, tests) these draw like any still, in the boy's first colour.
+  if (options.gender && CHILD_COLOURED.includes(id)) {
+    return cached(`${id}|${options.gender}|${options.colorHex}`, () => childArt(id, options));
   }
   const key = framed(id, options.frame);
   return cached(key, () => still(key, TILE));

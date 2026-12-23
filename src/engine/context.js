@@ -6,6 +6,7 @@ import { nameFor } from './text.js';
 import { praiser } from './tries.js';
 import { totalFeeds, stageFor } from '../state/petGrowth.js';
 import { bankBefore, newDayCoins } from '../state/coins.js';
+import { hasBike, homeBikeSpot, petInBasket } from './bike.js';
 
 export function createRun(day, dayNumber, reached = dayNumber, bank = 0) {
   return {
@@ -16,6 +17,8 @@ export function createRun(day, dayNumber, reached = dayNumber, bank = 0) {
     coins: newDayCoins(bank),
     // How the last free try ended ('stood' or 'fell'), for the setbacks that follow it.
     outcome: null,
+    // The bike (contracts.js section 12). Nothing here is saved.
+    bikeFixed: false, gearOnToday: false, riding: false, bikeAt: null, offSaid: false, bikeBusy: false,
   };
 }
 
@@ -67,5 +70,18 @@ export function createContext({ content, day, progress, ui, voice, world, save, 
 
     friend: (id) => content.story.collection.items.find((item) => item.id === id),
   };
+  if (world) {
+    // Riding needs the child's bike and the gear on; the world also needs a map that says ride === true.
+    world.rideAllowed = () => hasBike(progress, ctx.run) && ctx.run.gearOnToday === true;
+    world.petInBasket = () => petInBasket(ctx);
+    world.onRide = ({ riding, bike }) => {
+      ctx.run.riding = riding;
+      if (!riding) ctx.run.bikeAt = bike;
+    };
+    // A new day: the bike waits by the home door (only for a child who has one).
+    world.riding = false;
+    world.dad = null;
+    world.parkBike(hasBike(progress, ctx.run) ? homeBikeSpot(world) : null);
+  }
   return ctx;
 }

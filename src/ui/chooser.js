@@ -72,8 +72,12 @@ export function createChooser(container, cards, { gfx, lines, getLangMode, fly }
       void button.offsetWidth; // restart the animation
       button.classList.add('wobble');
     },
-    glow(id) {
-      buttons.get(id)?.classList.add('glow');
+    /** `big` is the stuck glow (3 ignored taps): the same glow, wider and a little bigger. */
+    glow(id, { big = false } = {}) {
+      const button = buttons.get(id);
+      if (!button) return;
+      button.classList.add('glow');
+      if (big) button.classList.add('big');
     },
     /** The card has been used up (a coin put away): it keeps its place but is gone. */
     take(id) {

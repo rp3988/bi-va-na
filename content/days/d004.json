@@ -12,7 +12,7 @@
     "task": "d4_task",
     "end": "d4_end"
   },
-  "letter": {"lines": ["d4_letter"], "slots": ["w_mu_nga", "w_sua_nga", "w_dua_nga"], "after": []},
+  "letter": {"lines": ["d4_letter"], "slots": ["w_muong_nga", "w_sua_nga", "w_dua_nga"], "after": []},
   "morning": "bedroom_v1",
   "special": [],
   "place": "school",
@@ -20,14 +20,14 @@
     "friend": "nga",
     "at": [11, 6],
     "rounds": [
-      {"word": "w_mu_nga", "options": ["w_mu_nga", "w_bo_huyen"]},
+      {"word": "w_muong_nga", "options": ["w_muong_nga", "w_bo_huyen"]},
       {"word": "w_sua_nga", "options": ["w_sua_nga", "w_tho_hoi"]},
-      {"word": "w_ca_sac", "options": ["w_ca_sac", "w_mu_nga"]}
+      {"word": "w_ca_sac", "options": ["w_ca_sac", "w_muong_nga"]}
     ],
     "shuffle": true
   },
   "fixes": [
-    {"slot": "w_mu_nga", "base": "w_mu", "at": [8, 3], "choices": ["sac", "huyen", "hoi", "nga"]},
+    {"slot": "w_muong_nga", "base": "w_muong", "at": [8, 3], "choices": ["sac", "huyen", "hoi", "nga"]},
     {"slot": "w_sua_nga", "base": "w_sua", "at": [10, 3], "choices": ["sac", "huyen", "hoi", "nga"]},
     {"slot": "w_dua_nga", "base": "w_dua", "at": [12, 3], "choices": ["sac", "huyen", "hoi", "nga"]}
   ],

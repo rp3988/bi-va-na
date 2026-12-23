@@ -180,7 +180,7 @@ GGGGGGGooGGGGGGG
 
 # id: farmer
 # size: 16x16
-# legend: .=none o=#20182a c=#f2e6c8 l=#c9945a h=#3a2418 k=#f4c09a r=#c83a3a n=#8a5a2a N=#5a3010
+# legend: .=none o=#20182a c=#d8a860 l=#c9945a h=#3a2418 k=#f4c09a r=#c83a3a n=#3aa35b N=#5a3010
 ......occco.....
 ....ooccccco....
 ...occccccccoo..

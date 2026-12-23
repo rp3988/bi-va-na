@@ -33,13 +33,25 @@ p, h1 { margin: 0; }
 #btnLang .mark-bubble { fill: var(--accent); }
 #iconbar > #btnParent { background: #b9b4c4; padding: 14px; }
 /* Today's four jobs are pictures to look at, not to press. */
-#jobs { display: grid; grid-template-columns: repeat(2, 30px); gap: 4px; }
-.job { position: relative; width: 30px; height: 30px; padding: 3px; background: #fff8e8;
-  border: 3px solid #20182a; border-radius: 10px; }
+#jobs { display: grid; grid-template-columns: repeat(2, 30px); gap: 4px; pointer-events: none; }
+/* Flat, with no raised border, so they no longer look like buttons. */
+.job { position: relative; width: 30px; height: 30px; padding: 3px; background: none; border: 0; }
 .job svg { display: block; width: 100%; height: 100%; fill: #20182a; }
-.job.done { background: var(--done); }
+.job.done { background: var(--done); border-radius: 10px; }
 .job .tick { position: absolute; right: -5px; bottom: -7px; font: 800 18px/1 system-ui; color: var(--done-ink);
   text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+
+/* With the bike button showing there are five buttons and the four job pictures in one row: more than 375 or
+   390 pt. On those phones each button is 56 pt (still well over the 44 pt touch minimum) and the jobs are
+   a little smaller, so nothing sits on anything (QA W12 M3, review L1). 428 pt fits as it is. */
+@media (max-width: 427px) {
+  #iconbar:has(#btnBike:not([hidden])) { gap: 4px; }
+  #iconbar:has(#btnBike:not([hidden])) > button { width: 56px; height: 56px; padding: 6px; }
+  #iconbar:has(#btnBike:not([hidden])) > #btnLang { padding: 3px; }
+  #iconbar:has(#btnBike:not([hidden])) > #btnParent { padding: 12px; }
+  #iconbar:has(#btnBike:not([hidden])) #jobs { grid-template-columns: repeat(2, 26px); }
+  #iconbar:has(#btnBike:not([hidden])) .job { width: 26px; height: 26px; padding: 2px; }
+}
 
 /* The case is a band across the phone, so the game screen can use the whole width. */
 #case { flex: none; display: flex; justify-content: center; padding: 8px 0; background: #ff8a3d;
@@ -83,7 +95,7 @@ p, h1 { margin: 0; }
 #dialog .main { font-size: 26px; line-height: 1.02; }
 #dialog .sub { font-size: 19px; line-height: 1.02; color: #6a5a7a; }
 #dialog .side { flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
-#dialog .again, #dialog .next { width: 44px; height: 44px; padding: 0; border: 3px solid #20182a;
+#dialog .again, #dialog .next { width: 56px; height: 56px; padding: 0; border: 3px solid #20182a;
   border-radius: 10px; background: #fff; font: 800 22px/1 system-ui; }
 #dialog .again.silent { opacity: .45; text-decoration: line-through; }
 
@@ -107,6 +119,9 @@ p, h1 { margin: 0; }
 .card.glow { border-color: var(--accent2); box-shadow: 0 0 0 5px var(--accent), 0 0 22px 8px var(--accent);
   animation: pulse .9s ease-in-out infinite alternate; }
 @keyframes pulse { to { transform: scale(1.06); } }
+/* The stuck glow (3 ignored taps): the same glow, clearly wider and bigger. Never a miss signal. */
+.card.glow.big { box-shadow: 0 0 0 9px var(--accent), 0 0 36px 16px var(--accent); animation-name: pulse-big; }
+@keyframes pulse-big { to { transform: scale(1.12); } }
 
 .stage { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 0; }
 .friendpic { width: 112px; height: 112px; max-height: 100%; object-fit: contain; }
@@ -116,15 +131,23 @@ p, h1 { margin: 0; }
 .hear { min-height: 46px; padding: 0 18px; background: var(--accent); border: 3px solid #20182a;
   border-radius: 12px; font-weight: 800; font-size: 19px; }
 
-/* Word card: the teaching word, at least 48 pt. */
+/* Word card: the teaching word, at least 48 pt. The next arrow (and the tone marks of a part word) sit
+   inside the game screen, over the card's bottom corners, so a two-word card on a small phone can never push
+   them under the coin boxes or the picture menu (QA W12 H1, M1). */
 #wordcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
   justify-content: flex-start; padding-top: 8px; gap: 6px; pointer-events: none; z-index: 1; }
-#wordcard .word, #wordcard .next { pointer-events: auto; border: 4px solid #20182a; border-radius: 16px;
-  background: #fff; }
+#wordcard .word, #wordcard .next, #wordcard .tonemark { pointer-events: auto; border: 4px solid #20182a;
+  border-radius: 16px; background: #fff; }
 #wordcard .word { display: flex; flex-direction: column; align-items: center; padding: 2px 28px 8px;
-  min-width: 170px; }
-#wordcard .next { width: 56px; height: 48px; }
-.bigword { font: 800 64px/1.25 "Baloo 2", system-ui, sans-serif; }
+  min-width: 170px; max-height: calc(100% - 12px); }
+#wordcard .next { position: absolute; right: 8px; bottom: 8px; width: 72px; height: 60px; padding: 0; }
+#wordcard .tonerow { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 4px; pointer-events: none; }
+#wordcard .tonemark { width: 48px; height: 60px; padding: 0; font: 800 30px/1 "Baloo 2", system-ui, sans-serif; }
+/* While a word card waits for "next" the picture menu under the screen is not needed: hiding it frees the A button.
+   A card without an arrow (the sưa / sữa choice) stays above a menu the child must use, so that menu stays. */
+#frame:has(#wordcard:not([hidden]) .next) #menu { visibility: hidden; }
+.bigword, .caption, .place, .flyword { font-family: "Baloo 2", system-ui, sans-serif; }
+.bigword { font: 800 64px/1.15 "Baloo 2", system-ui, sans-serif; }
 .quizbar .bigword { font-size: 50px; line-height: 1.1; }
 .wordpic { width: 96px; height: 96px; }
 
@@ -296,6 +319,15 @@ p, h1 { margin: 0; }
 .lidcoins { display: flex; gap: 6px; min-height: 40px; }
 .lidcoins canvas { width: 40px; height: 40px; }
 
+/* The bike page: picture in the middle, a column of labels each side (book.js). The box is 1.2 wide for 1 high,
+   so the percentages in book.js (PICTURE, LABEL_WIDTH) are the same on every phone. */
+.diagram { position: relative; flex: none; width: min(100%, 360px); aspect-ratio: 1.2; }
+.diagram .bookart { position: absolute; left: 31%; top: 32.9%; width: 38%; height: 34.2%; }
+.diagram svg { position: absolute; inset: 0; width: 100%; height: 100%; color: #7a4a2a; pointer-events: none; }
+.diagram line { stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.diagramlabel { min-height: 46px; padding: 0 10px; font: 800 20px/1.05 "Baloo 2", system-ui, sans-serif; white-space: nowrap;
+  background: #fff; border: 3px solid #20182a; border-radius: 12px; }
+.diagram .diagramlabel { position: absolute; z-index: 1; width: 30%; padding: 0 2px; font-size: 19px; transform: translateY(-50%); }
 .booktap { flex: none; padding: 0; background: none; border: 0; }
 .bookpage .pips .pip { width: 32px; height: 32px; }
 
@@ -327,6 +359,6 @@ p, h1 { margin: 0; }
   .cards.many .caption.mark { font-size: 40px; line-height: 1.1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #menu, #panel, .card.glow, .bank-icon.bump { animation: none; }
+  #menu, #panel, .card.glow, .card.glow.big, .bank-icon.bump { animation: none; }
   .flycoin { display: none; }
 }

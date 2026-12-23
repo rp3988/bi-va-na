@@ -1,4 +1,5 @@
-/** Today's morning jobs as picture ticks. Drawn here so no words are needed. */
+/** Today's morning jobs as picture ticks. Drawn here so no words are needed. They are pictures to look
+ * at, not buttons (owner yes 2026-12-23: the simpler option; the bar has no room for four 60 pt buttons). */
 import { el } from './dom.js';
 
 const ICONS = {

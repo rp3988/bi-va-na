@@ -81,7 +81,7 @@ export function createParentCorner(root, deps, onClose) {
     ], settings.reset, 'reset'), 'reset'));
 
     overlay.body.replaceChildren(el('div', { className: 'parent' },
-      el('h2', { text: 'Dành cho ba mẹ / For parents' }),
+      el('h2', { text: 'Dành cho ba má / For parents' }),
       section('Ngôn ngữ / Language', choices('langMode', progress.langMode,
         [['vi-en', 'VN + EN'], ['vi', 'Tiếng Việt'], ['en', 'English']])),
       section('Câu / Sentences', choices('level', progress.level, [[1, 'Ngắn / Short'], [2, 'Dài / Full']])),

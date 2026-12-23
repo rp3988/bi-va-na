@@ -11,31 +11,54 @@
     "intro": "d12_intro",
     "task": "pair_task"
   },
-  "letter": {"lines": ["d12_letter_1", "d12_letter_2"], "slots": ["w_vo_hoi", "w_vo_nga"], "after": []},
+  "letter": {"lines": ["d12_letter_1", "d12_letter_3"], "slots": ["w_sua_hoi", "w_sua_nga"], "after": []},
   "morning": "bedroom_v1",
-  "special": [],
+  "special": [
+    {"do": "walkTo", "map": "village", "at": [5, 5]},
+    {
+      "do": "fixBike",
+      "at": [6, 5],
+      "intro": "bk_intro",
+      "bike": "bike_flat",
+      "parts": [
+        {"target": "bike_flat", "frames": ["bike_tyre1", "bike_tyre2", "bike_ok"], "line": "bk_pump", "cards": ["p_bom", "p_vo_xe"]},
+        {"target": "chain_off", "frames": ["chain_on"], "line": "bk_chain", "cards": ["p_sen"]},
+        {"target": "pedal0", "frames": ["pedal1"], "line": "bk_pedal", "cards": ["p_ban_dap", "p_banh_xe"]},
+        {"target": "bolt0", "frames": ["bolt1", "bolt0"], "line": "bk_bolt", "cards": ["p_oc", "p_tay_lai"]},
+        {"target": "brake0", "frames": ["brake1"], "line": "bk_brake", "cards": ["p_thang"]},
+        {"target": "seat0", "frames": ["seat1"], "line": "bk_seat", "cards": ["p_yen_xe"]}
+      ],
+      "done": "bk_done",
+      "pair": [
+        {"line": "bk_mark_hoi", "word": "w_sua_hoi"},
+        {"line": "bk_mark_nga", "word": "w_sua_nga"}
+      ]
+    },
+    {"do": "getReady", "full": true},
+    {"do": "say", "lines": ["bk_safety"]}
+  ],
   "place": "hill",
   "encounter": {
     "friend": "nga",
     "visit": true,
     "at": [10, 7],
     "rounds": [
-      {"word": "w_vo_hoi", "options": ["w_vo_hoi", "w_vo_nga"]},
-      {"word": "w_vo_nga", "options": ["w_vo_nga", "w_vo_hoi"]}
+      {"word": "w_sua_hoi", "options": ["w_sua_hoi", "w_sua_nga"]},
+      {"word": "w_sua_nga", "options": ["w_sua_nga", "w_sua_hoi"]}
     ],
     "shuffle": true
   },
   "fixes": [
     {
-      "slot": "w_vo_hoi",
-      "base": "w_vo",
+      "slot": "w_sua_hoi",
+      "base": "w_sua",
       "at": [4, 3],
       "prompt": "pair_pick",
       "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
     },
     {
-      "slot": "w_vo_nga",
-      "base": "w_vo",
+      "slot": "w_sua_nga",
+      "base": "w_sua",
       "at": [7, 6],
       "prompt": "pair_pick",
       "choices": ["sac", "huyen", "hoi", "nga", "nang", "none"]
@@ -66,6 +89,6 @@
     {"do": "say", "lines": ["d12_end"]}
   ],
   "replies": [{"line": "rp_d12", "tiles": ["w_con", "w_xay", "w_lai_nang", "w_thap_sac"]}],
-  "bedtimeExtra": ["rs_motto", "rs_motto_kid"],
+  "bedtimeExtra": ["f_bike_join", "rs_motto", "rs_motto_kid"],
   "wins": {"sticker": "stonetower", "feeds": 3}
 }

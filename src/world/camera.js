@@ -22,6 +22,29 @@ export function tapToTile(point, rect, camera) {
   return [Math.floor(x / TILE), Math.floor(y / TILE)];
 }
 
+/** The smallest tap target for a child, in CSS points. */
+export const MIN_TARGET = 44;
+
+/**
+ * The tile a tap means. A tap on a person or thing is theirs; a tap just beside one counts as theirs
+ * too, so each is at least MIN_TARGET wide on a small phone (an iPhone SE tile is only 32 pt).
+ * `things` are the tiles of the people, objects and ways on the map.
+ */
+export function tapToTarget(point, rect, camera, things = []) {
+  const tile = tapToTile(point, rect, camera);
+  if (things.some((t) => t[0] === tile[0] && t[1] === tile[1])) return tile;
+  const k = rect.width / VIEW_W;
+  const pad = Math.max(0, (MIN_TARGET - TILE * k) / 2) / k;
+  const x = ((point.clientX - rect.left) / rect.width) * VIEW_W + camera.x;
+  const y = ((point.clientY - rect.top) / rect.height) * VIEW_H + camera.y;
+  const near = things
+    .map((t) => ({ t, d: Math.hypot(x - (t[0] * TILE + TILE / 2), y - (t[1] * TILE + TILE / 2)) }))
+    .filter(({ t }) => x >= t[0] * TILE - pad && x < (t[0] + 1) * TILE + pad
+      && y >= t[1] * TILE - pad && y < (t[1] + 1) * TILE + pad)
+    .sort((a, b) => a.d - b.d)[0];
+  return near ? near.t : tile;
+}
+
 /**
  * Canvas scale in CSS pixels per game pixel: the largest that fits and still covers a whole number of
  * device pixels, so the art stays sharp (8/3 on a 3x phone 428 wide). If that is more than 20% smaller

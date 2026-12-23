@@ -23,6 +23,8 @@ export function createMap(data) {
   const inside = (x, y) => x >= 0 && y >= 0 && x < width && y < height;
   const map = {
     id: data.id, tileset: data.tileset, rows: data.rows, start: data.start,
+    // Only exactly true lets the child ride; a missing or odd value means walk-only (fail closed).
+    ride: data.ride === true,
     width, height, objects, npcs, exits, inside, shown,
     /** The number of the day being played (world.setDay); until it is set, everything shows. */
     day: Infinity,
@@ -33,6 +35,8 @@ export function createMap(data) {
     doorExit: (door) => at(exits, door.at) ?? exits[0] ?? null,
     /** Something the child walks up to (or into) and uses, rather than stands on. */
     thingAt: (tile) => map.objectAt(tile) ?? map.npcAt(tile) ?? map.exitAt(tile),
+    /** Tiles of everything shown that can be tapped on (people, objects, ways). */
+    tapTargets: () => [...objects, ...npcs, ...exits].filter(shown).map((item) => item.at),
     isBlocked(x, y) {
       if (!inside(x, y)) return true;
       if (data.solid.includes(data.rows[y][x])) return true;

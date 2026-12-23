@@ -26,10 +26,14 @@ import { run as prosCons } from './prosCons.js';
 import { run as saveOrSpend } from './saveOrSpend.js';
 import { run as buyGoal } from './buyGoal.js';
 import { run as bank } from './bank.js';
+import { run as fixBike } from './fixBike.js';
+import { run as getReady } from './getReady.js';
+import { run as nameParts } from './nameParts.js';
 
 export const STEPS = {
   say, walkTo, useObject, menuPick, gate, readLetter, hatchPet, encounter, fixSlot, feedPet,
   buildReply, sticker, fadeTo, talk, join, bedtime,
   help, setback, stackTower, tapAction,
   earnCoins, needWant, showGoal, prosCons, saveOrSpend, buyGoal, bank,
+  fixBike, getReady, nameParts,
 };

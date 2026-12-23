@@ -9,13 +9,20 @@ import { stageFor } from '../state/petGrowth.js';
 import { pipRow } from './coinHud.js';
 
 const SWIPE_PX = 40;
+const DIAGRAM = { w: 64, h: 48 };
+// Where the picture and the label columns sit in the `.diagram` box, in percent (the same numbers are in game.css).
+const LABEL_WIDTH = 30;
+const PICTURE = { left: 31, width: 38, top: 32.9, height: 34.2 };
+const NS = 'http://www.w3.org/2000/svg';
 
 /** Page data for the saved progress. Words and stickers count only from finished days. */
 export function bookPages(content, progress) {
   const { story, words, curriculum, days } = content;
   const finished = curriculum.days.map((d) => days[d.id]).filter((d) => progress.daysDone.includes(d.id));
-  const items = story.collection.items.map((item) => {
-    const met = progress.friends.includes(item.id);
+  // The bike page is for a child who has the bike (Day 12 done); for anyone else there is no such page.
+  const shownItems = story.collection.items.filter((item) => item.kind !== 'diagram' || progress.daysDone.includes('d012'));
+  const items = shownItems.map((item) => {
+    const met = item.kind === 'diagram' || progress.friends.includes(item.id);
     const ids = finished.flatMap((day) => [
       ...day.fixes.map((fix) => fix.slot),
       ...(day.encounter?.rounds.map((round) => round.word) ?? []),
@@ -37,7 +44,7 @@ export function bookPages(content, progress) {
 const itemArt = (gfx, sprite) => (sprite.startsWith('pic_') ? gfx.picture(sprite.slice(4)) : gfx.portrait(sprite));
 
 export function createBook(root, deps, onClose) {
-  const { content, gfx, lines, words, voice, speakLine, getLangMode, getProgress, coinHud } = deps;
+  const { content, gfx, lines, words, voice, speakLine, getLangMode, getProgress, getKid, coinHud } = deps;
   const overlay = createOverlay(root, onClose);
   let pages = [];
   let at = 0;
@@ -48,7 +55,47 @@ export function createBook(root, deps, onClose) {
     return [el('h2', { text: name.vi }), ...(mode === 'vi-en' ? [el('p', { className: 'en', text: name.en })] : [])];
   };
 
+  /**
+   * The bike page: the 64x48 picture in the child's colour, in the middle. Part labels are page text (so they stay
+   * sharp) in two columns beside it, spaced evenly so no label can sit on another (QA W12 M2), each with a thin
+   * leader line to the point `at`; the gear words sit in a row under it. Tapping a label says the word.
+   * All numbers are percentages of the `.diagram` box, whose shape is fixed in game.css.
+   */
+  function diagramNode(item) {
+    const say = (id) => () => speakFromTap(voice, () => voice.speakWord(id));
+    const label = (id) => el('button', { className: 'diagramlabel', text: words[id].text, onClick: say(id) });
+    const { gender, colorHex } = getKid();
+    const picture = el('div', { className: 'diagram' }, copyCanvas(gfx.sprite(item.sprite, { gender, colorHex }), 'px bookart'));
+    const lines = document.createElementNS(NS, 'svg');
+    lines.setAttribute('viewBox', '0 0 100 100');
+    lines.setAttribute('preserveAspectRatio', 'none');
+    lines.setAttribute('aria-hidden', 'true');
+    const parts = item.parts.filter((part) => part.at);
+    const columns = [parts.filter((part) => part.at[0] < DIAGRAM.w / 2), parts.filter((part) => part.at[0] >= DIAGRAM.w / 2)]
+      .map((column) => column.sort((a, b) => a.at[1] - b.at[1] || a.at[0] - b.at[0]));
+    columns.forEach((column, side) => column.forEach(({ word, at }, index) => {
+      const y = ((index + 0.5) / column.length) * 100;
+      const leader = document.createElementNS(NS, 'line');
+      const target = [PICTURE.left + (at[0] / DIAGRAM.w) * PICTURE.width, PICTURE.top + (at[1] / DIAGRAM.h) * PICTURE.height];
+      for (const [name, value] of [['x1', side ? 100 - LABEL_WIDTH : LABEL_WIDTH], ['y1', y], ['x2', target[0]], ['y2', target[1]]]) {
+        leader.setAttribute(name, String(value));
+      }
+      lines.append(leader);
+      const tag = label(word);
+      Object.assign(tag.style, { top: `${y}%`, [side ? 'right' : 'left']: '0' });
+      picture.append(tag);
+    }));
+    picture.append(lines);
+    const gear = item.parts.filter((part) => !part.at);
+    return [picture, el('div', { className: 'bookwords diagramgear' }, ...gear.map((part) => label(part.word)))];
+  }
+
   function pageNode(page) {
+    if (page.item?.kind === 'diagram') {
+      const box = el('div', { className: 'bookpage bikepage' }, ...diagramNode(page.item));
+      box.append(...named(page.item.name));
+      return box;
+    }
     const box = el('div', { className: page.met ? 'bookpage' : 'bookpage empty' });
     if (page.pet) {
       box.append(copyCanvas(gfx.portrait(page.pet.sprite), 'px bookart'));
