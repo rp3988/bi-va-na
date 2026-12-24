@@ -333,6 +333,20 @@ p, h1 { margin: 0; }
 
 /* Short phones (375x667): tighter case and controls. */
 @media (max-height: 700px) {
+  /* Part word cards: the tone marks sit in a row under the picture, not over it, and the word and picture
+     are a little smaller, so all of them fit the game screen (QA W12 N2). */
+  #wordcard.parts .bigword { font-size: 40px; line-height: 1.05; }
+  #wordcard.parts .word { padding-bottom: 4px; }
+  #wordcard.parts .wordpic { width: 72px; height: 72px; }
+  #wordcard.parts .tonerow { position: static; align-self: flex-start; margin-left: 8px; }
+  /* The bike page: title on top, smaller picture box, tighter gear rows, so it fits without scrolling (QA W12 N3). */
+  .bikepage { gap: 4px; padding: 6px; }
+  .bikepage .booktitle { flex: none; display: flex; align-items: baseline; justify-content: center; gap: 10px; }
+  .bikepage h2 { font-size: 24px; }
+  .bikepage .diagram { width: min(100%, 276px); }
+  .bikepage .diagramlabel { min-height: 44px; font-size: 17px; }
+  .bikepage .diagramgear { gap: 4px; }
+  .bikepage .diagramgear .diagramlabel { padding: 0 8px; }
   #case { padding: 6px 0; }
   #screen { margin: 2px 0; box-shadow: 0 0 0 5px #2a2440; }
   #dpad { grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 64px); }
@@ -362,3 +376,14 @@ p, h1 { margin: 0; }
   #menu, #panel, .card.glow, .card.glow.big, .bank-icon.bump { animation: none; }
   .flycoin { display: none; }
 }
+
+/* The bonus day (Tết): a picture button in the child's own theme frame (the .bigbutton frame is --accent),
+   only the envelope picture inside is red (DEC-KG-016). No colour of its own here: blue or green for Bi,
+   pink or purple for Na come from --accent. */
+#jobs[hidden] { display: none; }
+.bigbutton.bonusdoor { display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 6px 18px; font-size: 26px; line-height: 1.1; }
+.bonuspic { flex: none; width: 64px; height: 64px; }
+.bonuslabel { text-align: left; }
+.bonuspage .bonusplay { margin-top: 6px; }
+.versionline { margin-top: 14px; font-size: 13px; color: #8a8494; }

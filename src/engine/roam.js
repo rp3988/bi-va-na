@@ -37,7 +37,12 @@ async function tryExit(ctx, { exit, door }) {
   return travel(ctx, exit);
 }
 
+/** In a bonus day there are no morning jobs and the way out stays shut, so these say nothing. */
+const quietInBonus = (action) => action.type === 'bike' || action.type === 'exit'
+  || (action.type === 'use' && ['bike', 'door', ...Object.values(JOB_OBJECT)].includes(action.object.kind));
+
 export async function handleIdle(ctx, action) {
+  if (ctx.run.isBonus && quietInBonus(action)) return undefined;
   // The bike button, and the parked bike (the world got the child off before it told us).
   if (action.type === 'bike') return ctx.run.bikeBusy ? undefined : toggleRide(ctx);
   if (action.type === 'use' && action.object.kind === 'bike') return ctx.run.bikeBusy ? undefined : parkedBikeMenu(ctx);

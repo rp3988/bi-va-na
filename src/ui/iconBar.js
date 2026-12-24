@@ -11,7 +11,7 @@ const ICONS = {
 const NS = 'http://www.w3.org/2000/svg';
 
 export function createIconBar(root) {
-  return function showJobs(done) {
+  function showJobs(done) {
     root.replaceChildren(...Object.entries(ICONS).map(([job, [name, path]]) => {
       const svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('viewBox', '0 0 24 24');
@@ -25,5 +25,8 @@ export function createIconBar(root) {
       if (done.has(job)) item.append(el('span', { className: 'tick', text: '\u2713' }));
       return item;
     }));
-  };
+  }
+  /** The bar is out of sight (a bonus day has no morning jobs) or back. */
+  showJobs.hide = (on) => { root.hidden = on; };
+  return showJobs;
 }

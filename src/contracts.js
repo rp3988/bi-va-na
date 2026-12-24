@@ -329,4 +329,9 @@
  *   portrait_DAD use fixed boy colours (blue shirt, dark grey trousers). pic_* are neutral.
  */
 
+/* ------------------------------------------------------------------ 13. Bonus days  (docs/tet-bonus-spec.md, DEC-KG-018)
+ * KG-TET-0. In its own file, src/contractsBonus.js, so this one stays under 400 lines. Same rules:
+ * everyone codes against it, and a change needs the senior dev's okay.
+ */
+
 export {};

@@ -31,6 +31,7 @@ import { el, copyCanvas } from './dom.js';
 import { onLongPress } from './longPress.js';
 import { uiNode } from './words.js';
 import { nameFor } from '../engine/text.js';
+import { BONUS_BUTTON_CLASS } from '../engine/bonusIds.js';
 
 export function createStartScreens({ start, tapStart }, { gfx, lines, wardrobe, holdMs, getLangMode = () => 'vi-en' }) {
   const words = (tag, id, options) => uiNode(tag, lines, id, getLangMode(), options);
@@ -124,11 +125,16 @@ export function createStartScreens({ start, tapStart }, { gfx, lines, wardrobe, 
     /**
      * The day is over. `state()` says whether a new day may start (a parent can unlock it, or the
      * date changed); returns a function that redraws the screen.
+     * `extras` (an array, or a function asked again on every redraw; `state().extras` wins when it has one):
+     * picture buttons after "play again", [{ id, picture, label, onPlay }]. `picture` is the id `gfx.picture`
+     * draws and `label` a line id. The button is a `bigbutton`, so it wears the child's own theme frame.
      */
-    finished({ state, onPlay, change }) {
+    finished({ state, onPlay, change, extras }) {
       const draw = () => {
         delete start.dataset.asking;
-        const { isNew, line } = state();
+        const seen = state();
+        const { isNew, line } = seen;
+        const offered = seen.extras ?? (typeof extras === 'function' ? extras() : extras) ?? [];
         const button = (id, replay) => words('button', id, {
           className: replay ? 'bigbutton' : 'bigbutton newday',
           onClick: () => {
@@ -137,11 +143,25 @@ export function createStartScreens({ start, tapStart }, { gfx, lines, wardrobe, 
             onPlay({ replay });
           },
         });
+        // The picture sits beside the words, not inside them: a language change rewrites the words only.
+        const extraButton = (extra) => {
+          const node = el('button', {
+            className: `bigbutton ${BONUS_BUTTON_CLASS}`,
+            onClick: () => {
+              start.hidden = true;
+              start.classList.remove('finished');
+              extra.onPlay();
+            },
+          }, copyCanvas(gfx.picture(extra.picture), 'px bonuspic'), words('span', extra.label, { className: 'bonuslabel' }));
+          node.dataset.bonus = extra.id;
+          return node;
+        };
         start.replaceChildren(
           title(start, change, draw),
           words('p', line, { className: 'question' }),
           ...(isNew ? [button('ui_btn_new_day', false)] : []),
           button('ui_btn_again', true),
+          ...offered.map(extraButton),
         );
         // The icon bar stays usable above this screen: book, letters, parent corner, language.
         start.classList.add('finished');

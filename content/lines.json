@@ -1763,6 +1763,12 @@
     "en": "I have three coins.",
     "vars": []
   },
+  "rp_tet": {
+    "who": "NAR",
+    "vi": "Chúc bà năm mới vui.",
+    "en": "Happy New Year, Grandma.",
+    "vars": []
+  },
   "rs_better_1": {
     "who": "NAR",
     "vi": "Lần này con làm tốt hơn rồi!",
@@ -1827,6 +1833,164 @@
     "who": "NAR",
     "vi": "Chim én mang thư về cho bà.",
     "en": "The swallow takes the letter to Grandma.",
+    "vars": []
+  },
+  "tet_ba_call_1": {
+    "who": "BA",
+    "vi": "Á, bà thấy con rồi! Năm mới con mạnh khỏe, vui nha.",
+    "en": "Oh, I can see you! Be healthy and happy this new year.",
+    "vars": []
+  },
+  "tet_ba_call_2": {
+    "who": "BA",
+    "vi": "Bà thương con. Hết Tết bà gọi con nữa nha.",
+    "en": "I love you. I'll call you again after the New Year.",
+    "vars": []
+  },
+  "tet_ba_night": {
+    "who": "BA",
+    "vi": "Cảm ơn con chúc Tết bà. Tết này bà có con ở trong tim.",
+    "en": "Thank you for your New Year wish. This New Year, you are in my heart.",
+    "vars": []
+  },
+  "tet_book_open": {
+    "who": "NAR",
+    "vi": "Bà gửi con một bao lì xì Tết nè. Mình mở nha!",
+    "en": "Grandma sent you a New Year envelope. Let's open it!",
+    "vars": []
+  },
+  "tet_book_play": {
+    "who": "NAR",
+    "vi": "Chạm bao lì xì để nghe lại thư của bà nha.",
+    "en": "Tap the envelope to hear Grandma's letter again.",
+    "vars": []
+  },
+  "tet_dad_done": {
+    "who": "DAD",
+    "vi": "Xong rồi! Cảm ơn con phụ Ba nha.",
+    "en": "Done! Thanks for helping me.",
+    "vars": []
+  },
+  "tet_dad_fire": {
+    "who": "DAD",
+    "vi": "Ba nấu bánh trên bếp. Con đứng xa bếp lửa nha.",
+    "en": "I'll cook the cakes on the stove. Stay far from the fire.",
+    "vars": []
+  },
+  "tet_dad_wrap": {
+    "who": "DAD",
+    "vi": "Con gói bánh tét với Ba nha. Chậm chậm thôi, lá chuối mềm lắm.",
+    "en": "Wrap a rice cake with me. Slowly, the banana leaf is soft.",
+    "vars": []
+  },
+  "tet_door": {
+    "who": "NAR",
+    "vi": "Có quà Tết của bà nè! Chạm bao lì xì đỏ nha.",
+    "en": "There's a New Year present from Grandma! Tap the red envelope.",
+    "vars": []
+  },
+  "tet_hung": {
+    "who": "NAR",
+    "vi": "Bao lì xì treo trên cành mai rồi. Đẹp quá!",
+    "en": "The envelope is hanging on the branch. So pretty!",
+    "vars": []
+  },
+  "tet_keep": {
+    "who": "NAR",
+    "vi": "Bao lì xì của bà vô sổ của con rồi. Mở sổ ra là đọc lại thư của bà nha.",
+    "en": "Grandma's envelope is in your book now. Open the book to read her letter again.",
+    "vars": []
+  },
+  "tet_kid_rong": {
+    "who": "KID",
+    "vi": "Giỏi lắm! Tới Tết ở nhà bà, Má với Ba sẽ thấy bạn nha.",
+    "en": "Very well! At Grandma's house, Mom and Dad will see you.",
+    "vars": []
+  },
+  "tet_kid_shh": {
+    "who": "KID",
+    "vi": "Dạ, hông có gì đâu Má!",
+    "en": "Oh, it's nothing, Mom!",
+    "vars": []
+  },
+  "tet_kid_wish": {
+    "who": "KID",
+    "vi": "Con chúc bà năm mới vui, khỏe!",
+    "en": "Happy New Year, Grandma! Be happy and well!",
+    "vars": []
+  },
+  "tet_letter_1": {
+    "who": "BA",
+    "vi": "Chúc mừng năm mới, {name} của bà!",
+    "en": "Happy New Year, my dear {name}!",
+    "vars": [
+      "name"
+    ]
+  },
+  "tet_letter_2": {
+    "who": "BA",
+    "vi": "Ở quê bà đang gói bánh tét, mà nhớ con lắm. Bao lì xì này con cất vô sổ nha.",
+    "en": "I'm wrapping rice cakes in the countryside, and I miss you so much. Keep this envelope in your book.",
+    "vars": []
+  },
+  "tet_lixi_arrive": {
+    "who": "NAR",
+    "vi": "Chim én mang tới một bao lì xì đỏ của bà. Trong bao có thư nè!",
+    "en": "The swallow brings a red envelope from Grandma. There's a letter inside!",
+    "vars": []
+  },
+  "tet_me_basket": {
+    "who": "ME",
+    "vi": "Má cất điện thoại vô giỏ rồi. Giờ mình gói bánh tét với Ba nha.",
+    "en": "The phone goes in the basket. Now let's wrap rice cakes with Dad.",
+    "vars": []
+  },
+  "tet_me_call": {
+    "who": "ME",
+    "vi": "Bà gọi nè con! Lại đây chúc Tết bà nha.",
+    "en": "Grandma is calling! Come and wish her a happy New Year.",
+    "vars": []
+  },
+  "tet_me_huh": {
+    "who": "ME",
+    "vi": "Ủa, tiếng gì vậy ta?",
+    "en": "Huh? What was that sound?",
+    "vars": []
+  },
+  "tet_me_mai": {
+    "who": "ME",
+    "vi": "Nè con, cành mai của nhà mình. Con treo bao lì xì của bà lên nha.",
+    "en": "Here's our apricot blossom branch. Hang Grandma's envelope on it.",
+    "vars": []
+  },
+  "tet_night": {
+    "who": "NAR",
+    "vi": "Tối rồi. Má với Ba đi ngủ rồi nè.",
+    "en": "It's night. Mom and Dad have gone to bed.",
+    "vars": []
+  },
+  "tet_open": {
+    "who": "NAR",
+    "vi": "Tết tới rồi! Nhà mình có cành mai vàng nè.",
+    "en": "It's New Year! Our home has a yellow apricot blossom branch.",
+    "vars": []
+  },
+  "tet_rong_out": {
+    "who": "RONG",
+    "vi": "Khè khè! Năm mới vui nha! Mình trốn giỏi hông?",
+    "en": "Puff puff! Happy New Year! Did I hide well?",
+    "vars": []
+  },
+  "tet_rong_peek": {
+    "who": "RONG",
+    "vi": "Khè!",
+    "en": "Puff!",
+    "vars": []
+  },
+  "tet_surprise": {
+    "who": "NAR",
+    "vi": "Suỵt! Rồng Con trốn sau chậu mai. Rồng Con để dành một bất ngờ cho Má với Ba đó.",
+    "en": "Shh! Baby Dragon is hiding behind the pot. He's saving a surprise for Mom and Dad.",
     "vars": []
   },
   "tw_fall": {
@@ -1955,6 +2119,12 @@
     "who": "NAR",
     "vi": "Đổi",
     "en": "Switch",
+    "vars": []
+  },
+  "ui_btn_tet": {
+    "who": "NAR",
+    "vi": "Tết ở nhà",
+    "en": "New Year at home",
     "vars": []
   },
   "ui_btn_want": {
@@ -2157,6 +2327,12 @@
     "en": "high",
     "vars": []
   },
+  "w_chuc_sac": {
+    "who": "WORD",
+    "vi": "chúc",
+    "en": "wish",
+    "vars": []
+  },
   "w_co": {
     "who": "WORD",
     "vi": "co",
@@ -2337,6 +2513,12 @@
     "en": "beak",
     "vars": []
   },
+  "w_moi_sac": {
+    "who": "WORD",
+    "vi": "mới",
+    "en": "new",
+    "vars": []
+  },
   "w_mot_nang": {
     "who": "WORD",
     "vi": "một",
@@ -2395,6 +2577,12 @@
     "who": "WORD",
     "vi": "nằm",
     "en": "lie down",
+    "vars": []
+  },
+  "w_nam_tet": {
+    "who": "WORD",
+    "vi": "năm",
+    "en": "year",
     "vars": []
   },
   "w_ngua": {

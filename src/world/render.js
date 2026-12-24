@@ -22,7 +22,7 @@ export function arrowTarget(world) {
 }
 
 /**
- * scene: { kid: (dir, frame) => canvas, pet: id|null, marks: [{id, at}], rain: boolean,
+ * scene: { kid: (dir, frame) => canvas, pet: id|null, marks: [{id, at}], rain: boolean, hiddenNpcs?: string[],
  *   look?: { gender, colorHex }, ride?: { child: (dir, frame) => canvas, dad: (dir, frame) => canvas } }
  * (marks are extra sprites: gates, the friend met, the "!" bubble). `look` colours the bike things
  * (contracts.js section 12); with `ride` and world.riding the child is drawn on the bike and Ba walks behind.
@@ -47,7 +47,10 @@ export function drawWorld(context, world, gfx, scene, now) {
     if (visible(x * TILE, y * TILE)) put(gfx.tile(map.tileset, ch, water), x * TILE, y * TILE);
   }));
 
-  for (const thing of [...map.objects.filter(map.shown), ...map.npcs.filter(map.shown), ...scene.marks]) {
+  // An NPC a scene step hid (Má and Ba at night in a bonus day) is not drawn; the others are.
+  const hidden = scene.hiddenNpcs ?? [];
+  const npcs = map.npcs.filter((npc) => map.shown(npc) && !hidden.includes(npc.id));
+  for (const thing of [...map.objects.filter(map.shown), ...npcs, ...scene.marks]) {
     const id = thing.sprite ?? thing.id;
     if (thing.sprite || scene.marks.includes(thing)) put(spriteOf(id), thing.at[0] * TILE, thing.at[1] * TILE);
   }

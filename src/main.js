@@ -7,6 +7,7 @@ import { pickDay, endLine } from './state/unlock.js';
 import { createMinuteCounter } from './state/minutes.js';
 import { createContext } from './engine/context.js';
 import { runDay, today } from './engine/runDay.js';
+import { createBonusContext, runBonus } from './engine/runBonus.js';
 import { isOpen } from './engine/roam.js';
 import { LINE } from './engine/lineIds.js';
 import { loadProgress, saveProgress, freshProgress, switchChild } from './state/progress.js';
@@ -23,6 +24,7 @@ import { createControls } from './ui/controls.js';
 import { createStartScreens } from './ui/startTap.js';
 import { sayGoOn, sayIAm } from './ui/greeting.js';
 import { fitScreen, blockZoom } from './ui/layout.js';
+import { bonusDate, bonusExtras, doorLines, playFromTap, bootsToFinished, midDay, frameRules } from './ui/bonusDoor.js';
 
 const IDLE_MS = 20000;
 const byId = (id) => document.getElementById(id);
@@ -57,11 +59,12 @@ async function boot() {
     location.reload();
   }
   function switchTo(gender) {
-    const midDay = ctx && !ctx.run.finished;
+    const wasMidDay = midDay(ctx);
     progress = switchChild(progress, gender);
     save();
-    reload(midDay ? AT_WARDROBE : '');
+    reload(wasMidDay ? AT_WARDROBE : '');
   }
+  const overScreenUp = () => byId('start').classList.contains('finished') && !byId('start').hidden;
   const ui = createUI({
     byId, content, gfx, voice, getKid,
     holdMs: dev.holdMs,
@@ -69,9 +72,13 @@ async function boot() {
     setLangMode: (mode) => { progress.langMode = mode; save(); },
     getProgress: () => progress,
     // The language button says the "day is over" line again when that screen is up.
-    getEndLine: () => (byId('start').classList.contains('finished') && !byId('start').hidden
+    getEndLine: () => (overScreenUp()
       ? endLine(content.curriculum, progress, pickDay(content.curriculum, progress, today()).isNew) : null),
     getFixed: () => ctx?.run.fixed ?? new Set(),
+    // The bonus day: the Book offers it only while the "day is over" screen is up, with the same date rule.
+    canPlayBonus: overScreenUp,
+    playBonus: playFromTap(voice, playBonus, showError),
+    bonusDate: () => bonusDate(dev, today()),
     settings: {
       set(name, value) {
         progress[name] = value;
@@ -139,11 +146,17 @@ async function boot() {
         if (idle > IDLE_MS) { idle = 0; voice.speak(LINE.arrow, ctx.vars()); }
       } else idle = 0;
       // The bike button shows only when every rule holds; it is a picture, never text.
-      const showBike = bikeButtonShown(ctx);
+      const basket = petInBasket(ctx);
+      const rules = frameRules(ctx.run, {
+        basket,
+        bikeShown: bikeButtonShown(ctx),
+        // On the hub map, the way to today's place blinks.
+        pulse: world.map.id !== ctx.day.place ? exitToward(world.maps, world.map.id, ctx.day.place)?.at ?? null : null,
+      });
+      const showBike = rules.showBike;
       if (bikeButton.hidden === showBike) bikeButton.hidden = !showBike;
       const look = ctx.kidLook();
       // Before the pet can fly it rides in the front basket (ride_pet_*), and Ba walks behind the child.
-      const basket = petInBasket(ctx);
       camera = drawWorld(context, world, pointers, {
         accent: accentFor(progress.gender),
         kid: (dir, step) => gfx.sprite('kid', { ...look, dir, frame: step }),
@@ -152,14 +165,13 @@ async function boot() {
           child: (dir, step) => gfx.sprite(basket ? 'ride_pet' : 'ride', { ...look, dir, frame: step }),
           dad: (dir, step) => gfx.sprite('dad', { dir, frame: step }),
         },
-        pet: ctx.run.hatched && !basket ? ctx.stage().sprite : null,
+        pet: rules.showPet ? ctx.stage().sprite : null,
+        hiddenNpcs: rules.hiddenNpcs,
         marks: [
           ...gateMarks(world.map, (needs) => passesGate(ctx.run.outfit, needs), (exit) => isOpen(ctx, exit)),
           ...ctx.run.marks,
         ],
-        // On the hub map, the way to today's place blinks.
-        pulse: world.map.id !== ctx.day.place && !ctx.run.finished
-          ? exitToward(world.maps, world.map.id, ctx.day.place)?.at : null,
+        pulse: rules.pulse,
         rain: ctx.day.weather === 'rain' && world.map.id !== 'bedroom',
       }, now);
     }
@@ -197,6 +209,7 @@ async function boot() {
   function finishedScreen() {
     redrawFinished = screens.finished({
       state: overState,
+      extras: bonusButtons,
       change: change(),
       onPlay({ replay }) {
         voice.unlockFromTap();
@@ -206,6 +219,21 @@ async function boot() {
       },
     });
     voice.speak(overState().line, {});
+    // The door line, said after the end line each time the screen comes up with a button.
+    for (const door of doorLines(bonusButtons())) voice.speak(door, {});
+  }
+  /** The picture buttons for today, asked again on every redraw (the date can change while the app is open). */
+  const bonusButtons = () => bonusExtras(content, progress, bonusDate(dev, today()), playFromTap(voice, playBonus, showError));
+  /** The bonus day (never saved as a lesson): its own context, then back to "day is over". */
+  async function playBonus(id) {
+    byId('start').hidden = true;
+    byId('start').classList.remove('finished');
+    redrawFinished = null;
+    ui.closeSheets();
+    ctx = createBonusContext({ content, bonusId: id, progress, ui, voice, world, save });
+    paused = false;
+    await runBonus(ctx);
+    finishedScreen();
   }
   async function play(dayId, options) {
     const day = content.days[dayId ?? pick().id];
@@ -249,7 +277,7 @@ async function boot() {
   }
   save();
   // Nothing new to play: wait on "play again" instead of restarting a day by itself.
-  if (!pick().isNew) finishedScreen();
+  if (bootsToFinished(dev, pick().isNew)) finishedScreen();
   else await play(undefined, atWardrobe ? { jobs: ['bed', 'wash'] } : {});
 }
 

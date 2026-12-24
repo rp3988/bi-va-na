@@ -7,17 +7,22 @@
  * Two children share a phone: the one playing is stored at the top level, the other one (once a
  * parent has switched) under `other`, inside the same key.
  */
+import { BONUS_ID_PATTERN, BONUS_DONE_MAX } from '../engine/bonusIds.js';
+
 export const KEY = 'bivana.progress.v1';
 
 export function freshProgress() {
   return {
     gender: null, langMode: 'vi-en', level: 2, controls: 'both', unlockAll: false,
     daysDone: [], lastNewDayDate: null, feeds: 0, friends: [], letters: [],
-    stuckCounts: {}, minutesPerDay: {}, coins: {},
+    stuckCounts: {}, minutesPerDay: {}, coins: {}, bonusDone: [],
   };
 }
 
 const isTexts = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string');
+// Bonus days played (contracts.js section 13): a short list of bonus ids, each played at least once.
+const isBonusIds = (v) => Array.isArray(v) && v.length <= BONUS_DONE_MAX
+  && v.every((x) => typeof x === 'string' && BONUS_ID_PATTERN.test(x));
 const isCounts = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
   && Object.values(v).every((n) => Number.isFinite(n) && n >= 0);
 
@@ -34,6 +39,7 @@ const CHECKS = {
   letters: isTexts,
   stuckCounts: isCounts,
   minutesPerDay: isCounts,
+  bonusDone: isBonusIds,
 };
 
 const isRecord = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -79,7 +85,8 @@ export function parseProgress(text) {
 /** Settings a parent chose belong to the phone, so they follow a switch. */
 const SHARED = ['langMode', 'level', 'controls', 'unlockAll'];
 
-const PLAYED = ['daysDone', 'lastNewDayDate', 'feeds', 'friends', 'letters', 'stuckCounts', 'minutesPerDay', 'coins'];
+const PLAYED = ['daysDone', 'lastNewDayDate', 'feeds', 'friends', 'letters', 'stuckCounts', 'minutesPerDay', 'coins',
+  'bonusDone'];
 const hasPlayed = (progress) => {
   const fresh = freshProgress();
   return PLAYED.some((key) => JSON.stringify(progress[key]) !== JSON.stringify(fresh[key]));

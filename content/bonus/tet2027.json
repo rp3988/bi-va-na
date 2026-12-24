@@ -1,0 +1,220 @@
+{
+  "id": "tet2027",
+  "title": {
+    "vi": "Tết ở nhà",
+    "en": "New Year at home"
+  },
+  "place": "bedroom",
+  "special": [],
+  "letter": {
+    "lines": [
+      "tet_letter_1",
+      "tet_letter_2"
+    ],
+    "slots": []
+  },
+  "keepsake": {
+    "picture": "lixi",
+    "letterLines": [
+      "tet_letter_1",
+      "tet_letter_2"
+    ]
+  },
+  "ui": {
+    "button": "ui_btn_tet",
+    "door": "tet_door",
+    "bookOpen": "tet_book_open",
+    "bookPlay": "tet_book_play"
+  },
+  "steps": [
+    {
+      "do": "fadeTo",
+      "map": "bedroom"
+    },
+    {
+      "do": "scene",
+      "pet": "hidden",
+      "add": [
+        {
+          "sprite": "hoamai",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "sprite": "caudoi",
+          "at": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "do": "say",
+      "lines": [
+        "tet_open",
+        "tet_lixi_arrive"
+      ]
+    },
+    {
+      "do": "readLetter"
+    },
+    {
+      "do": "talk",
+      "talk": {
+        "npc": "me",
+        "lines": [
+          "tet_me_mai"
+        ]
+      }
+    },
+    {
+      "do": "tapAction",
+      "action": "hang",
+      "art": "lixi",
+      "times": 3,
+      "done": "tet_hung"
+    },
+    {
+      "do": "scene",
+      "swap": {
+        "from": "hoamai",
+        "to": "hoamai_lixi"
+      }
+    },
+    {
+      "do": "scene",
+      "add": [
+        {
+          "sprite": "rong_tail",
+          "at": [
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "do": "say",
+      "lines": [
+        "tet_rong_peek",
+        "tet_me_huh",
+        "tet_kid_shh",
+        "tet_surprise"
+      ]
+    },
+    {
+      "do": "scene",
+      "remove": [
+        "rong_tail"
+      ]
+    },
+    {
+      "do": "say",
+      "lines": [
+        "tet_me_call"
+      ]
+    },
+    {
+      "do": "bedtime",
+      "sprite": "call_ba",
+      "lines": [
+        "tet_ba_call_1",
+        "tet_kid_wish",
+        "tet_ba_call_2"
+      ]
+    },
+    {
+      "do": "say",
+      "lines": [
+        "tet_me_basket"
+      ]
+    },
+    {
+      "do": "scene",
+      "add": [
+        {
+          "sprite": "dad_front0",
+          "at": [
+            7,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "do": "say",
+      "lines": [
+        "tet_dad_wrap"
+      ]
+    },
+    {
+      "do": "tapAction",
+      "action": "wrap",
+      "art": "banhtet",
+      "times": 3,
+      "done": "tet_dad_done"
+    },
+    {
+      "do": "say",
+      "lines": [
+        "tet_dad_fire"
+      ]
+    },
+    {
+      "do": "buildReply",
+      "reply": {
+        "line": "rp_tet",
+        "tiles": [
+          "w_chuc_sac",
+          "w_ba_huyen",
+          "w_nam_tet",
+          "w_moi_sac",
+          "w_vui"
+        ]
+      }
+    },
+    {
+      "do": "fadeTo",
+      "map": "bedroom",
+      "dim": true
+    },
+    {
+      "do": "scene",
+      "remove": [
+        "dad_front0"
+      ],
+      "hideNpcs": [
+        "me"
+      ],
+      "pet": "shown"
+    },
+    {
+      "do": "say",
+      "lines": [
+        "tet_night",
+        "tet_rong_out",
+        "tet_kid_rong"
+      ]
+    },
+    {
+      "do": "bedtime",
+      "lines": [
+        "tet_ba_night"
+      ]
+    },
+    {
+      "do": "keepsake",
+      "picture": "lixi",
+      "line": "tet_keep"
+    },
+    {
+      "do": "say",
+      "lines": [
+        "rg_sleep"
+      ]
+    }
+  ]
+}

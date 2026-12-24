@@ -18,7 +18,9 @@ export function createWordCard(root, { gfx, words, voice, speakLine }) {
     if (picture) card.append(copyCanvas(gfx.picture(picture), 'px wordpic'));
     root.replaceChildren(card);
     // A bike part word shows one tone mark for each marked syllable; tapping it says its name.
+    root.classList.remove('parts');
     if (word.kind === 'part') {
+      root.classList.add('parts');
       const tones = (word.marks ?? []).filter((mark) => TONE_MARKS[mark]);
       root.append(el('div', { className: 'tonerow' }, ...tones.map((mark) => {
         const button = el('button', {
@@ -35,6 +37,7 @@ export function createWordCard(root, { gfx, words, voice, speakLine }) {
   function close() {
     shown = null;
     root.hidden = true;
+    root.classList.remove('parts');
     root.replaceChildren();
   }
 

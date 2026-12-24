@@ -7,6 +7,9 @@ import { createOverlay } from './overlay.js';
 import { markOf } from '../engine/steps/fixSlot.js';
 import { stageFor } from '../state/petGrowth.js';
 import { pipRow } from './coinHud.js';
+import { uiNode } from './words.js';
+import { bonusViews } from './bonusDoor.js';
+import { BONUS_BUTTON_CLASS } from '../engine/bonusIds.js';
 
 const SWIPE_PX = 40;
 const DIAGRAM = { w: 64, h: 48 };
@@ -15,8 +18,12 @@ const LABEL_WIDTH = 30;
 const PICTURE = { left: 31, width: 38, top: 32.9, height: 34.2 };
 const NS = 'http://www.w3.org/2000/svg';
 
-/** Page data for the saved progress. Words and stickers count only from finished days. */
-export function bookPages(content, progress) {
+/**
+ * Page data for the saved progress. Words and stickers count only from finished days. A bonus day whose view
+ * says `page` adds one page after the items, before the pet's (`{ bonus, done, met: true }`); `date` is
+ * { today, assumeHatched } and `view` the rule (state/bonus.js), passed in so tests can stand in for it.
+ */
+export function bookPages(content, progress, date = {}, view) {
   const { story, words, curriculum, days } = content;
   const finished = curriculum.days.map((d) => days[d.id]).filter((d) => progress.daysDone.includes(d.id));
   // The bike page is for a child who has the bike (Day 12 done); for anyone else there is no such page.
@@ -37,7 +44,10 @@ export function bookPages(content, progress) {
     };
   });
   const hatched = progress.daysDone.length > 0;
-  return [...items, { pet: stageFor(story.pet.stages, progress.feeds, hatched), met: hatched }];
+  const bonusPages = bonusViews(content, progress, date, view)
+    .filter(({ view: seen }) => seen.page)
+    .map(({ entry, bonus, view: seen }) => ({ bonus, id: entry.id, done: seen.done, met: true }));
+  return [...items, ...bonusPages, { pet: stageFor(story.pet.stages, progress.feeds, hatched), met: hatched }];
 }
 
 /** An item drawn from a picture id has no portrait. */
@@ -45,6 +55,8 @@ const itemArt = (gfx, sprite) => (sprite.startsWith('pic_') ? gfx.picture(sprite
 
 export function createBook(root, deps, onClose) {
   const { content, gfx, lines, words, voice, speakLine, getLangMode, getProgress, getKid, coinHud } = deps;
+  // bonusView: the rule (state/bonus.js) unless a test stands in for it.
+  const { canPlayBonus, playBonus, bonusDate, bonusView } = deps;
   const overlay = createOverlay(root, onClose);
   let pages = [];
   let at = 0;
@@ -90,11 +102,38 @@ export function createBook(root, deps, onClose) {
     return [picture, el('div', { className: 'bookwords diagramgear' }, ...gear.map((part) => label(part.word)))];
   }
 
+  /**
+   * A bonus day's page: its picture (tap = the keepsake's letter lines), its name, a line saying whether it
+   * has been played, and a play button only while the "day is over" screen is up. No "missed" or date words.
+   */
+  function bonusNode(page) {
+    const { bonus } = page;
+    const box = el('div', { className: 'bookpage bonuspage' });
+    const name = lines[bonus.ui.button] ?? { vi: '', en: '' };
+    const picture = el('button', {
+      className: 'booktap', label: name[getLangMode() === 'en' ? 'en' : 'vi'] || name.vi,
+      onClick: () => speakFromTap(voice, () => bonus.keepsake.letterLines.forEach((id) => speakLine(id))),
+    }, copyCanvas(gfx.picture(bonus.keepsake.picture), 'px bookart'));
+    picture.dataset.bonusPage = page.id;
+    box.append(picture, ...named(name), uiNode('p', lines, page.done ? bonus.ui.bookPlay : bonus.ui.bookOpen, getLangMode(),
+      { className: 'emptytext' }));
+    if (canPlayBonus?.()) {
+      const play = el('button', {
+        className: `bigbutton ${BONUS_BUTTON_CLASS} bonusplay`,
+        onClick: () => { overlay.close(); playBonus(page.id); },
+      }, copyCanvas(gfx.picture(bonus.keepsake.picture), 'px bonuspic'), uiNode('span', lines, bonus.ui.button, getLangMode(),
+        { className: 'bonuslabel' }));
+      play.dataset.bonus = page.id;
+      box.append(play);
+    }
+    return box;
+  }
+
   function pageNode(page) {
+    if (page.bonus) return bonusNode(page);
     if (page.item?.kind === 'diagram') {
-      const box = el('div', { className: 'bookpage bikepage' }, ...diagramNode(page.item));
-      box.append(...named(page.item.name));
-      return box;
+      // The title comes first, so it is the top of the page on a short phone (QA W12 N3).
+      return el('div', { className: 'bookpage bikepage' }, el('div', { className: 'booktitle' }, ...named(page.item.name)), ...diagramNode(page.item));
     }
     const box = el('div', { className: page.met ? 'bookpage' : 'bookpage empty' });
     if (page.pet) {
@@ -147,7 +186,11 @@ export function createBook(root, deps, onClose) {
   }
 
   /** An empty page says so. */
-  const sayPage = () => { if (!pages[at].met) speakLine('ui_book_empty'); };
+  const sayPage = () => {
+    const page = pages[at];
+    if (page.bonus) speakLine(page.done ? page.bonus.ui.bookPlay : page.bonus.ui.bookOpen);
+    else if (!page.met) speakLine('ui_book_empty');
+  };
 
   function go(to) {
     if (to < 0 || to >= pages.length) return;
@@ -161,7 +204,7 @@ export function createBook(root, deps, onClose) {
     get open() { return overlay.open; },
     close: overlay.close,
     show() {
-      pages = bookPages(content, getProgress());
+      pages = bookPages(content, getProgress(), bonusDate?.(), bonusView);
       at = 0;
       overlay.show();
       draw();

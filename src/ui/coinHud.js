@@ -99,6 +99,7 @@ export function createCoinHud(root, screen, { gfx, content, voice, getLangMode, 
   let shownTotal = 0;
   let opened = false; // a money step is on: the row is there even before the first coin
   let counting = false;
+  let hushed = false; // a bonus day: no coins to show, so no row
   let lidBox = null;
   let bankButton = null;
 
@@ -114,7 +115,7 @@ export function createCoinHud(root, screen, { gfx, content, voice, getLangMode, 
     if (!bank) return;
     const n = total();
     const goal = goalNow === undefined ? savedGoal(content, getProgress()) : goalNow;
-    hud.hidden = !(opened || n > 0 || goal || earnedBefore());
+    hud.hidden = hushed || !(opened || n > 0 || goal || earnedBefore());
     if (hud.hidden) return;
     bankButton = el('button', {
       className: n > shownTotal ? 'bank-icon bump' : 'bank-icon',
@@ -191,6 +192,8 @@ export function createCoinHud(root, screen, { gfx, content, voice, getLangMode, 
     goal(goal) { goalNow = goal; draw(); },
     /** A day begins or has ended: show what is saved (until a money step says otherwise). */
     newDay() { live = null; opened = false; goalNow = undefined; lid(null); draw(); },
+    /** On: the row is out of sight until it is turned off again (then it shows what is saved, as before). */
+    quiet(on) { hushed = !!on; draw(); },
     draw, lid, fly, tap, total,
   };
 }

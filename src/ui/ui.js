@@ -16,11 +16,12 @@ import { createCoinHud } from './coinHud.js';
 import { createProsCons } from './prosCons.js';
 import { onLongPress } from './longPress.js';
 import { relabel } from './words.js';
-import { readCertExpiry } from '../engine/loadContent.js';
+import { readCertExpiry, readVersion } from '../engine/loadContent.js';
 import { el, wait } from './dom.js';
 
 export function createUI({
   byId, content, gfx, voice, getLangMode, setLangMode, getKid, getProgress, getFixed, getEndLine, settings, holdMs,
+  canPlayBonus, playBonus, bonusDate,
 }) {
   const screen = byId('screen');
   const { lines, words } = content;
@@ -46,6 +47,7 @@ export function createUI({
   const showJobs = createIconBar(byId('jobs'));
   const overlayDeps = {
     ...deps, content, getProgress, getFixed, getKid, settings, coinHud, readExpiry: () => readCertExpiry('./'),
+    readVersion: () => readVersion('./'), canPlayBonus, playBonus, bonusDate,
   };
   const book = createBook(byId('book'), overlayDeps, resume);
   const letterBox = createLetterBox(byId('letterbox'), overlayDeps, resume);
@@ -97,6 +99,11 @@ export function createUI({
       else coinHud.draw();
     },
     coinHud,
+    /** A bonus day is on (true) or over (false): no coin row and no job icons, since it has neither (spec section 4.2). */
+    bonusMode(on) {
+      coinHud.quiet(on);
+      showJobs.hide(on);
+    },
     prosCons: createProsCons(screen, deps),
     ...createPopups(screen, deps),
     async fade(change) {

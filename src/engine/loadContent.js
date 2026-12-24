@@ -33,7 +33,27 @@ export async function loadContent(base = './', read = (url) => fetch(url)) {
     }
     for (const exit of maps[id].exits ?? []) queue.push(exit.to);
   }
-  return { lines, audioIndex, curriculum, story, words, wardrobe, days, maps };
+  const bonus = await loadBonuses(curriculum.bonusDays, json);
+  return { lines, audioIndex, curriculum, story, words, wardrobe, days, maps, bonus };
+}
+
+/**
+ * Bonus days (contracts.js section 13): each entry's file goes in content.bonus[id]. A missing or
+ * unreadable file, or one that is not that bonus, leaves it out with a warning, never a boot failure.
+ */
+async function loadBonuses(entries, json) {
+  const bonus = {};
+  for (const entry of Array.isArray(entries) ? entries : []) {
+    try {
+      if (typeof entry?.id !== 'string' || !/^bonus\/[\w-]+\.json$/.test(entry.file)) throw new Error('not a usable entry');
+      const file = await json(`content/${entry.file}`);
+      if (file?.id !== entry.id || !Array.isArray(file.steps)) throw new Error('not that bonus');
+      bonus[entry.id] = file;
+    } catch (error) {
+      console.warn(`bonus ${entry?.id} left out: ${error.message}`);
+    }
+  }
+  return bonus;
 }
 
 /** When the home certificate runs out, or null. Only asked for when a parent looks. */
@@ -42,5 +62,20 @@ export async function readCertExpiry(base = './', read = (url) => fetch(url)) {
     return (await readJson(`${base}cert-expiry.json`, read)).serverCertExpires ?? null;
   } catch {
     return null;
+  }
+}
+
+/**
+ * The game version the phone is running, for the parent corner: the 16-hex id in sw.js (the active
+ * worker answers from its own cache, so this works offline). '\u2014' when unknown; never throws.
+ */
+export async function readVersion(base = './', read = (url) => fetch(url)) {
+  try {
+    const response = await read(`${base}sw.js`);
+    if (!response.ok) return '\u2014';
+    const found = /const VERSION = '([0-9a-f]{16})'/.exec(await response.text());
+    return found ? found[1] : '\u2014';
+  } catch {
+    return '\u2014';
   }
 }

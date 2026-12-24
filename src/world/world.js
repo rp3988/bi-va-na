@@ -138,6 +138,32 @@ export function createWorld(maps, { pathFinder = findPath } = {}) {
       return world.activate(here);
     },
 
+    /**
+     * Where Ba walks to while the child steps from `from` to `next`. Normally where the pet was. But if that is the
+     * child's new tile, or Ba would pass through the child on the way (the child turns back at a ride start or
+     * onto the pet), Ba stays or steps aside to a free tile, so the two never share a tile (QA W12 N1).
+     */
+    dadTarget(behind, next, from) {
+      const dad = world.dad;
+      const here = [dad.x, dad.y];
+      const apart = (to) => {
+        for (let i = 0; i <= 20; i += 1) {
+          const t = i / 20;
+          const h = [from[0] + (next[0] - from[0]) * t, from[1] + (next[1] - from[1]) * t];
+          const d = [here[0] + (to[0] - here[0]) * t, here[1] + (to[1] - here[1]) * t];
+          if (Math.abs(h[0] - d[0]) < 0.5 && Math.abs(h[1] - d[1]) < 0.5) return false;
+        }
+        return true;
+      };
+      const nominal = [behind.x, behind.y];
+      const free = ([x, y]) => !world.map.isBlocked(x, y) && !world.map.exitAt([x, y]) && !world.map.objectAt([x, y]);
+      const near = [here, ...Object.values(DIRS).map(([dx, dy]) => [here[0] + dx, here[1] + dy])]
+        .filter((c) => free(c) && apart(c))
+        .sort((p, q) => Math.abs(p[0] - nominal[0]) + Math.abs(p[1] - nominal[1]) - Math.abs(q[0] - nominal[0]) - Math.abs(q[1] - nominal[1]));
+      if (apart(nominal)) return nominal;
+      return near[0] ?? nominal;
+    },
+
     step(dir) {
       const { map, hero } = world;
       hero.dir = dir;
@@ -146,7 +172,8 @@ export function createWorld(maps, { pathFinder = findPath } = {}) {
       if (map.isBlocked(next[0], next[1])) return false;
       if (world.riding) {
         const behind = world.petInBasket() ? hero : world.follower;
-        world.dad = { x: behind.x, y: behind.y, fx: world.dad.x, fy: world.dad.y, dir };
+        const to = world.dadTarget(behind, next, [hero.x, hero.y]);
+        world.dad = { x: to[0], y: to[1], fx: world.dad.x, fy: world.dad.y, dir };
       }
       world.follower = { x: hero.x, y: hero.y, fx: world.follower.x, fy: world.follower.y, dir };
       world.move = { fx: hero.x, fy: hero.y, t: 0 };

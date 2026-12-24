@@ -15,4 +15,5 @@
   {"id": "d014", "week": 2, "file": "days/d014.json"}
 ],
 "weekDoneLines": { "1": "ui_week_done", "2": "ui_week2_done" },
-"stubs": [] }
+"stubs": [],
+"bonusDays": [{ "id": "tet2027", "file": "bonus/tet2027.json", "opens": "2027-02-05", "closes": "2027-02-20" }] }

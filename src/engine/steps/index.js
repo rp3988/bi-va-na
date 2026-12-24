@@ -29,6 +29,8 @@ import { run as bank } from './bank.js';
 import { run as fixBike } from './fixBike.js';
 import { run as getReady } from './getReady.js';
 import { run as nameParts } from './nameParts.js';
+import { run as scene } from './scene.js';
+import { run as keepsake } from './keepsake.js';
 
 export const STEPS = {
   say, walkTo, useObject, menuPick, gate, readLetter, hatchPet, encounter, fixSlot, feedPet,
@@ -36,4 +38,6 @@ export const STEPS = {
   help, setback, stackTower, tapAction,
   earnCoins, needWant, showGoal, prosCons, saveOrSpend, buyGoal, bank,
   fixBike, getReady, nameParts,
+  // Bonus days only (contracts.js section 13; the checker refuses them in a curriculum day).
+  scene, keepsake,
 };

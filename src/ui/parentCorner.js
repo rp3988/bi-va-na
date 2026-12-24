@@ -4,12 +4,15 @@ import { createOverlay } from './overlay.js';
 import { uiText } from './words.js';
 import { LINE } from '../engine/lineIds.js';
 
+/** Shown until the version is read, and when it cannot be. */
+const NO_VERSION = '\u2014';
 const VOICE = { ok: 'có / ready', missing: 'thiếu / missing', pending: 'đang tìm / checking' };
 
 export function createParentCorner(root, deps, onClose) {
-  const { content, voice, getProgress, settings, readExpiry, coinHud } = deps;
+  const { content, voice, getProgress, settings, readExpiry, readVersion, coinHud } = deps;
   const overlay = createOverlay(root, onClose);
   let expiry = '';
+  let version = NO_VERSION;
   // A script line in both languages, like the rest of this page.
   const both = (id) => uiText(content.lines ?? {}, id, 'vi-en').join(' / ');
 
@@ -102,7 +105,9 @@ export function createParentCorner(root, deps, onClose) {
         el('p', { text: 'Thêm giọng tiếng Việt (các bước cần kiểm tra lại): Cài đặt, Trợ năng, Nội dung được đọc, Giọng nói, Tiếng Việt, tải một giọng. Đóng hẳn trò chơi rồi mở lại.' }),
         el('p', { text: 'To add the Vietnamese voice (steps to be confirmed): Settings, Accessibility, Spoken Content, Voices, Vietnamese, download one. Then close the game fully and open it again.' }),
         el('p', { text: both('ui_tip_sound') })),
-      section('Xoá / Erase', reset)));
+      section('Xoá / Erase', reset),
+      // Plain parent-corner text like the voice status: no line id, no clip.
+      el('p', { className: 'versionline', text: `Phiên bản / Version: ${version}` })));
   }
 
   return {
@@ -122,6 +127,11 @@ export function createParentCorner(root, deps, onClose) {
         expiry = date ?? '';
         if (overlay.open && date) draw();
       });
+      version = NO_VERSION;
+      Promise.resolve(readVersion?.()).then((id) => {
+        version = id || NO_VERSION;
+        if (overlay.open) draw();
+      }, () => {});
     },
   };
 }
